@@ -6577,7 +6577,7 @@ window.SITE_CONFIG = {
         "gradientTop": "#FFFCFA",
         "gradientBottom": "#FFE5D5"
       },
-      "canvasHeight": 845,
+      "canvasHeight": 800,
       "title": "What Makes CRETECH *Different?*",
       "glass": { "opacity": 0.72, "blur": 20 },
       "cards": [
@@ -6586,21 +6586,21 @@ window.SITE_CONFIG = {
           "text": "You can speak directly with\nour team and discuss your\nproject without involving\nany outside agency or\nsalesperson.",
           "image": "assets/images/different/direct-team.jpg", "imageAlt": "Laptop showing CRETECH next to a glass team symbol",
           "tint": ["#F5F0F4", "#FDE1D0", "#FCD9BC"], "edge": "#FFC9A6",
-          "box": { "x": 61, "y": 200, "w": 389, "h": 560 }, "imageBox": { "x": 70, "y": 208, "w": 372, "h": 250 }
+          "box": { "x": 61, "y": 160, "w": 389, "h": 560 }, "imageBox": { "x": 70, "y": 168, "w": 372, "h": 250 }
         },
         {
           "title": "Flexible\nService Options",
           "text": "Choose individual services or\na complete range of services\naccording to your project\nrequirements and budget.",
           "image": "assets/images/different/flexible-services.jpg", "imageAlt": "Glass blocks with code, design, marketing and layers symbols",
           "tint": ["#DEDFF7", "#E1DEE6", "#EDE2ED"], "edge": "#C9CCF5",
-          "box": { "x": 483, "y": 200, "w": 391, "h": 560 }, "imageBox": { "x": 492, "y": 208, "w": 374, "h": 250 }
+          "box": { "x": 483, "y": 160, "w": 391, "h": 560 }, "imageBox": { "x": 492, "y": 168, "w": 374, "h": 250 }
         },
         {
           "title": "No Fixed\nPackages",
           "text": "Our pricing depends on the\ntype of work, project size and\nrequirements. We offer reasonable\nrates for both small and large\nprojects, keeping our pricing\naffordable without compromising\non quality.",
           "image": "assets/images/different/no-fixed-packages.jpg", "imageAlt": "Glass price tag with a rupee symbol beside gold coin stacks",
           "tint": ["#E0EEEE", "#E0E3E6", "#F1E4DC"], "edge": "#BFE3DF",
-          "box": { "x": 906, "y": 200, "w": 399, "h": 560 }, "imageBox": { "x": 915, "y": 208, "w": 382, "h": 250 },
+          "box": { "x": 906, "y": 160, "w": 399, "h": 560 }, "imageBox": { "x": 915, "y": 168, "w": 382, "h": 250 },
           "textSize": 20, "lineHeight": 1.15
         },
         {
@@ -6608,7 +6608,7 @@ window.SITE_CONFIG = {
           "text": "We discuss the work, price\nand payment details before\nstarting the project so\neverything is clear from\nthe beginning.",
           "image": "assets/images/different/clear-terms.jpg", "imageAlt": "Clipboard with three orange checkboxes and a black pen",
           "tint": ["#E8DDF7", "#E6D9EF", "#F2DADF"], "edge": "#DCC8F2",
-          "box": { "x": 1337, "y": 200, "w": 385, "h": 560 }, "imageBox": { "x": 1346, "y": 208, "w": 368, "h": 250 }
+          "box": { "x": 1337, "y": 160, "w": 385, "h": 560 }, "imageBox": { "x": 1346, "y": 168, "w": 368, "h": 250 }
         }
       ]
     },
