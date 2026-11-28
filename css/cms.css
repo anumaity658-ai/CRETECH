@@ -2401,15 +2401,15 @@ a.wk-btn:hover { transform: translateY(-2px); }
 }
 @media (prefers-reduced-motion: reduce) { .osv-dew, .osv-blobs i, .osv-pic::after { animation: none !important; } }
 
-/* ---------- Home: "Technologies We Use" (design canvas 1672 x 941; js/script.js sets --k) ---------- */
+/* ---------- Home: "Technologies We Use" (design canvas 1672 x 659; js/script.js sets --k) ---------- */
 /* ---------- section (all styles scoped to .tech-eco) ---------- */
 .tech-eco{--k:1;position:relative;width:100%;overflow:hidden;font-family:"DM Sans",Arial,sans-serif;color:#2a2226}
 .tech-eco *{box-sizing:border-box}
-.te-stage{position:relative;width:100%;height:calc(941px * var(--k))}
-.te-canvas{position:absolute;left:calc((100% - 1672px * var(--k)) / 2);top:0;width:1672px;height:941px;transform:scale(var(--k));transform-origin:0 0;
+.te-stage{position:relative;width:100%;height:calc(659px * var(--k))}
+.te-canvas{position:absolute;left:calc((100% - 1672px * var(--k)) / 2);top:0;width:1672px;height:659px;transform:scale(var(--k));transform-origin:0 0;
   background:radial-gradient(60% 55% at 50% 48%,#fdf4f0 0,#fbebe4 55%,#f8dfd2 100%)}
 .te-bg{position:absolute;inset:0;width:100%;height:100%}
-.te-title{position:absolute;left:0;right:0;top:44px;margin:0;text-align:center;font:800 64px/1 Montserrat,"DM Sans",Arial,sans-serif;letter-spacing:-1.2px;color:#3a0f2e}
+.te-title{position:absolute;left:0;right:0;top:37px;margin:0;text-align:center;font:800 64px/1 Montserrat,"DM Sans",Arial,sans-serif;letter-spacing:-1.2px;color:#3a0f2e}
 .te-title em{font-style:normal;color:#F47721}
 .te-title::before,.te-title::after{content:"";position:absolute;top:49px;width:146px;height:2px;border-radius:2px}
 .te-title::before{left:300px;background:linear-gradient(90deg,rgba(244,119,33,0),#F47721)}
@@ -2422,18 +2422,19 @@ a.wk-btn:hover { transform: translateY(-2px); }
 .te-badge{position:absolute;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#fff 0,#fff7f1 55%,#fde9dc 100%);box-shadow:0 10px 24px -8px rgba(214,120,70,.45),0 0 0 1px rgba(255,255,255,.9) inset}
 .te-badge svg{width:60px;height:60px}
+.te-badge{transform:scale(0.813)}
 .te-div{position:absolute;width:2px;height:58px;border-radius:2px;background:linear-gradient(#f3c3a2,rgba(243,195,162,.2))}
 .te-panel h3{position:absolute;margin:0;white-space:nowrap;font:700 29px/1 Montserrat,"DM Sans",Arial,sans-serif;letter-spacing:-.6px;color:#3a0f2e}
 .te-row{position:absolute;display:flex;gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.35);box-shadow:0 0 0 1px rgba(255,255,255,.7) inset}
-.te-tile{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:12px;
+.te-tile{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:12px;
   background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,250,246,.55));box-shadow:0 6px 14px -10px rgba(190,110,70,.45),0 0 0 1px rgba(255,255,255,.85) inset}
-.te-tile span{font:500 15.5px/1.12 "DM Sans",Arial,sans-serif;color:#2b2328;text-align:center;letter-spacing:-.1px}
-.te-logo{display:block;width:46px;height:46px}
+.te-tile span{font:500 12.9px/1.1 "DM Sans",Arial,sans-serif;color:#2b2328;text-align:center;letter-spacing:-.1px}
+.te-logo{display:block;width:35px;height:35px}
 .te-logo svg{display:block;width:100%;height:100%}
 .te-logo--php,.te-logo--woo{width:58px;height:34px}
 .te-logo--figma{width:30px}
 /* centre emblem */
-.te-center{position:absolute;left:600px;top:260px;width:480px;height:500px}
+.te-center{position:absolute;left:638.4px;top:165.1px;width:399.1px;height:415.8px}
 .te-emblem{display:block;width:100%;height:100%;overflow:visible}
 .te-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .te-dia{position:absolute;left:50%;width:280px;height:280px;margin-left:-140px;border-radius:52px;transform:rotate(45deg)}
