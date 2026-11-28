@@ -238,9 +238,7 @@ h1 em, h2 em, h3 em { color: var(--orange); font-style: italic; }
 .ft-services { padding-left: calc(73 * var(--u)); }
 .ft-follow { padding-left: calc(66 * var(--u)); }
 
-.ft-logo { display: block; width: calc(450 * var(--u)); margin: calc(10 * var(--u)) 0 0 calc(-2 * var(--u));
-  /* show only the letters of the original logo (its own "DIGITAL SOLUTIONS" line sits below and is clipped) */
-  aspect-ratio: 1020 / 165; overflow: hidden; line-height: 0; }
+.ft-logo { display: block; width: calc(450 * var(--u)); margin: calc(10 * var(--u)) 0 0 calc(-2 * var(--u)); line-height: 0; }
 .ft-logo img { display: block; width: 100%; height: auto; }
 .ft-tag { margin: calc(26 * var(--u)) 0 0; font: 800 calc(17.5 * var(--u))/1 var(--font-head); letter-spacing: .26em; text-transform: uppercase; white-space: nowrap; }
 .ft-text { max-width: calc(470 * var(--u)); margin: calc(42 * var(--u)) 0 0; font: 500 calc(28.5 * var(--u))/1.36 var(--font-body); color: #1d2224; }

@@ -374,7 +374,7 @@ button, input, select { font: inherit; color: inherit; }
 .auth-quote { margin: 0; font: 300 29.5px/1.12 var(--font); letter-spacing: -.02em; color: #fff; }
 .auth-quote em { font-style: italic; font-weight: 400; color: #ffb27a; }
 .auth-sub { max-width: 231px; margin: 14px 0 0; font: 400 12.5px/1.6 var(--font); color: rgba(246, 236, 228, .72); }
-.auth-mark { position: relative; z-index: 1; margin: 0; font: 500 12.5px/1 var(--font); letter-spacing: .24em; text-transform: uppercase; color: rgba(246, 236, 228, .55); }
+.auth-mark { position: relative; z-index: 1; margin: 0; font: 500 12.5px/1 var(--font); letter-spacing: .16em; white-space: nowrap; text-transform: uppercase; color: rgba(246, 236, 228, .55); }
 .orb { position: absolute; border-radius: 50%; pointer-events: none; }
 .o1 { right: -120px; bottom: -120px; width: 266px; height: 266px; border: 1px solid rgba(255, 178, 122, .28); }
 .o2 { right: -60px; bottom: -60px; width: 182px; height: 182px; border: 1px solid rgba(255, 178, 122, .22); }
@@ -791,7 +791,7 @@ button, input, select { font: inherit; color: inherit; }
 .auth-quote { margin: 0; font: 300 42px/1.12 var(--font); letter-spacing: -.02em; color: #fff; }
 .auth-quote em { font-style: italic; font-weight: 400; color: #ffb27a; }
 .auth-sub { max-width: 330px; margin: 20px 0 0; font: 400 16px/1.6 var(--font); color: rgba(246, 236, 228, .72); }
-.auth-mark { position: relative; z-index: 1; margin: 0; font: 500 12.5px/1 var(--font); letter-spacing: .24em; text-transform: uppercase; color: rgba(246, 236, 228, .55); }
+.auth-mark { position: relative; z-index: 1; margin: 0; font: 500 12.5px/1 var(--font); letter-spacing: .16em; white-space: nowrap; text-transform: uppercase; color: rgba(246, 236, 228, .55); }
 .orb { position: absolute; border-radius: 50%; pointer-events: none; }
 .o1 { right: -120px; bottom: -120px; width: 380px; height: 380px; border: 1px solid rgba(255, 178, 122, .28); }
 .o2 { right: -60px; bottom: -60px; width: 260px; height: 260px; border: 1px solid rgba(255, 178, 122, .22); }

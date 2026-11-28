@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 262" role="img" aria-label="Squared Creation">
-  <g fill="none" stroke="#1a1a1a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M106 58 A52 52 0 1 0 106 130"/>
-    <path d="M170 40 V148 M170 40 H222 A29 29 0 0 1 222 98 H170 M218 98 L262 148"/>
-    <path d="M325 42 H420 M325 94 H420 M325 146 H420" stroke="#F47721"/>
-    <path d="M470 42 H566 M518 42 V148"/>
-    <path d="M616 42 H712 M616 94 H712 M616 146 H712"/>
-    <path d="M861 58 A52 52 0 1 0 861 130"/>
-    <path d="M922 40 V148 M1012 40 V148 M922 94 H1012"/>
+ <g transform="translate(-169.61 -246.43) scale(0.80906)">
+  <g fill="none" stroke="#1a1a1a" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M330 358 H258 A27.5 27.5 0 0 0 258 413 H318 A27.5 27.5 0 0 1 318 468 H228"/>
+    <path d="M544 446 A65 65 0 1 0 503 478"/>
+    <path d="M486 422 L551 487" stroke="#F47721"/>
+    <path d="M640 358 V424 A46.5 46.5 0 0 0 733 424 V358"/>
+    <path d="M792 470 L853 358 L914 470 M813 432 H893"/>
+    <path d="M985 470 V358 H1052 A27 27 0 0 1 1052 412 H985 M1040 412 L1087 470"/>
+    <path d="M1155 361 H1275 M1155 414 H1275 M1155 467 H1275" stroke="#F47721"/>
+    <path d="M1342 470 V358 H1394 A56 56 0 0 1 1394 470 Z"/>
   </g>
-  <text x="510" y="246" text-anchor="middle" textLength="796" lengthAdjust="spacing" fill="#1a1a1a"
-        font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-size="31" font-weight="700">DIGITAL SOLUTIONS</text>
+  <g fill="#1a1a1a" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-size="62" font-weight="600" text-anchor="middle"><text x="462" y="586">C</text><text x="576" y="586">R</text><text x="686" y="586">E</text><text x="798" y="586">A</text><text x="900" y="586">T</text><text x="1000" y="586">I</text><text x="1104" y="586">O</text><text x="1220" y="586">N</text></g>
+ </g>
 </svg>

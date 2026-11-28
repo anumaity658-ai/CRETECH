@@ -9,7 +9,6 @@ window.SITE_CONFIG = {
     "email": "hello@squaredcreation.com",
     "phone": "+91 98765 43210",
     "location": "Noida, India",
-    "footerTagline": "Technology • Creativity • Growth",
     "footerText": "Technical and digital services for individuals, graduates, startups and businesses. From website and app development to design and digital marketing, we help turn ideas into practical work.",
     "_socialsNote": "Footer social icons. Put the real profile address in url; while url is \"#\" the icon shows without a link.",
     "socials": [
