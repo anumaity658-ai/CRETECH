@@ -4,7 +4,7 @@
  */
 declare(strict_types=1);
 
-defined('CRETECH_ADMIN') || exit;
+defined('SQUARED_CREATION_ADMIN') || exit;
 
 /* ---------- URLs ---------- */
 

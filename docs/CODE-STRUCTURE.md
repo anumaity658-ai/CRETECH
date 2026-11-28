@@ -1,7 +1,7 @@
 # Squared Creation website: code structure
 
 ```
-CRETECH_New/
+SquaredCreation/
 │
 ├── index.html                      # Homepage template (slots filled by JS)
 ├── about.html                      # About page
@@ -159,14 +159,14 @@ Saving first means no enquiry is lost if email is not configured.
 ## Run on your laptop
 
 ```
-cd CRETECH_New
+cd SquaredCreation
 php -S localhost:8000 router.php
 ```
 
 Open http://localhost:8000. Enquiries are saved locally, but email will not send
 unless PHP mail is configured.
 
-With XAMPP, copy the folder into `htdocs` and open `http://localhost/CRETECH_New/`
+With XAMPP, copy the folder into `htdocs` and open `http://localhost/SquaredCreation/`
 (the subfolder is detected automatically; mod_rewrite must be on).
 
 ## Before going live

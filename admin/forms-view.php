@@ -10,7 +10,7 @@
  */
 declare(strict_types=1);
 
-defined('CRETECH_ADMIN') || exit;
+defined('SQUARED_CREATION_ADMIN') || exit;
 
 const FORM_LABELS = [
     'title' => 'Heading', 'text' => 'Text', 'eyebrow' => 'Small label above heading', 'button' => 'Button', 'label' => 'Label',

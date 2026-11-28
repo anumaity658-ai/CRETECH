@@ -25,7 +25,7 @@ function admin_session_start(): void
     }
     $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-    session_name('cretech_admin');
+    session_name('squared_creation_admin');
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',

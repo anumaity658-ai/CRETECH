@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/cms.php';
 
-/** URL folder the site is served from: "/" on a domain, "/CRETECH_New/" in a XAMPP subfolder. */
+/** URL folder the site is served from: "/" on a domain, "/SquaredCreation/" in a XAMPP subfolder. */
 function url_base(): string
 {
     $base = app_env('SITE_BASE');

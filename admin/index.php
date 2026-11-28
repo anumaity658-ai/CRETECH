@@ -6,7 +6,7 @@
  */
 declare(strict_types=1);
 
-const CRETECH_ADMIN = true;
+const SQUARED_CREATION_ADMIN = true;
 
 require_once __DIR__ . '/../app/admin.php';
 require_once __DIR__ . '/../app/admin-forms.php';
