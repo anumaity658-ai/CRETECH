@@ -100,7 +100,8 @@ function view_head(string $title, string $bodyClass = ''): void
 <meta name="robots" content="noindex, nofollow">
 <title><?= h($title) ?> · Squared Creation Admin</title>
 <link rel="stylesheet" href="<?= h(asset('admin.css')) ?>">
-<link rel="icon" href="<?= h(site_base()) ?>/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="<?= h(site_base()) ?>/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="<?= h(site_base()) ?>/assets/images/favicon.svg?v=2" type="image/svg+xml">
 <script src="<?= h(asset('admin.js')) ?>" defer></script>
 </head>
 <body class="<?= h($bodyClass) ?>">
