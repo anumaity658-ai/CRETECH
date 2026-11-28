@@ -6897,7 +6897,7 @@ window.SITE_CONFIG = {
       "image": "assets/images/contact-page/contact-touch.jpg"
     },
     "details": [
-      { "title": "Call Us", "text": "+91 8800462341", "href": "tel:+918800462341", "icon": "assets/images/contact-page/ic-phone.png" },
+      { "title": "Call Us", "text": "+91 1234567890", "href": "tel:+911234567890", "icon": "assets/images/contact-page/ic-phone.png" },
       { "title": "Email Us", "text": "hello@squaredcreation.com", "href": "mailto:hello@squaredcreation.com", "icon": "assets/images/contact-page/ic-mail.png" },
       { "title": "Our Location", "text": "Noida, Uttar Pradesh, India", "href": "", "icon": "assets/images/contact-page/ic-pin.png" },
       { "title": "Our Availability", "text": "Monday – Saturday\n10:00 AM – 7:00 PM (IST)", "href": "", "icon": "assets/images/contact-page/ic-cal.png" }
