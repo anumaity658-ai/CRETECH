@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CRETECH — section and page styles
+   Squared Creation — section and page styles
    Homepage sections, services, service detail, process, contact, 404.
    Uses the tokens from style.css.
    ========================================================================== */
@@ -537,7 +537,7 @@
   .wb-card p { font-size: 14.5px; }
 }
 
-/* ---------- Home: "Why Choose CRETECH" ----------
+/* ---------- Home: "Why Choose Squared Creation" ----------
    Desktop recreates the 1670 x 941 reference: boxes, centre picture and connector lines sit at
    canvas px from content (sizes from content use calc(px / 1670 * 100vw)). Below 981px: stacked. */
 
@@ -619,7 +619,7 @@
   .wy-boxes { grid-template-columns: 1fr; }
 }
 
-/* ---------- Home: "What Makes CRETECH Different?" ----------
+/* ---------- Home: "What Makes Squared Creation Different?" ----------
    Desktop recreates the 1774 x 887 reference: four tinted glass cards at canvas px from
    content (sizes use calc(px / 1774 * 100vw)). Below 981px: 2 columns, then 1. */
 

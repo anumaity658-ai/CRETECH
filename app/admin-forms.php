@@ -50,7 +50,7 @@ function form_pages(): array
         'about' => [
             'banner' => [['about', 'banner'], 'Banner', 'Top of the About page.'],
             'intro' => [['about', 'intro'], 'Introduction', 'Short intro under the banner.'],
-            'why' => [['about', 'why'], 'Why CRETECH', 'Text, points and photo.'],
+            'why' => [['about', 'why'], 'Why Squared Creation', 'Text, points and photo.'],
             'belief' => [['about', 'belief'], 'Our Belief', 'Quote and paragraphs.'],
             'requirements' => [['about', 'requirements'], 'Built Around Real Requirements', 'List of items.'],
             'think' => [['about', 'think'], 'How We Think', 'Steps and background.'],

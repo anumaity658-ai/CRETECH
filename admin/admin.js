@@ -1,4 +1,4 @@
-/* CRETECH Admin: dropdowns, mobile sidebar, auto-saving selects. */
+/* Squared Creation Admin: dropdowns, mobile sidebar, auto-saving selects. */
 (function () {
   "use strict";
 

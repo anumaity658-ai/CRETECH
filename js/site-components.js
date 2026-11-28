@@ -400,7 +400,7 @@
       '<div class="wb-cards">' + cards.map(buildCard).join("") + "</div></div></section>";
   }
 
-  /* ---------- Homepage "Why Choose CRETECH" section ----------
+  /* ---------- Homepage "Why Choose Squared Creation" section ----------
      Desktop: a 1670 x 941 canvas (the background image). Six glass boxes, the centre picture
      and the connector lines / dots sit at canvas px from content. Smaller screens: stacked. */
 
@@ -446,7 +446,7 @@
       '<div class="wy-boxes">' + boxes.map(whyBox).join("") + "</div></div></section>";
   }
 
-  /* ---------- Homepage "What Makes CRETECH Different?" section ----------
+  /* ---------- Homepage "What Makes Squared Creation Different?" section ----------
      Desktop: a 1774 x 887 canvas (the background image) with four tinted glass cards at
      canvas px from content. Smaller screens: 2 columns, then 1. */
 

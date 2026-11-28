@@ -21,7 +21,7 @@ function url_base(): string
     return '/' . trim($base, '/') . (trim($base, '/') === '' ? '' : '/');
 }
 
-/** Full origin + base, e.g. https://cretech.in (no trailing slash). */
+/** Full origin + base, e.g. https://squaredcreation.com (no trailing slash). */
 function site_url(): string
 {
     $configured = app_env('SITE_URL');

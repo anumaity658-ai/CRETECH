@@ -1,11 +1,11 @@
-# CRETECH — Apache settings (Hostinger / XAMPP)
+# Squared Creation — Apache settings (Hostinger / XAMPP)
 
 Options -Indexes
 DirectoryIndex page.php
 AddDefaultCharset UTF-8
 
 # ---- Site URL ------------------------------------------------------------
-# On the live server, set the real address in .env (SITE_URL=https://cretech.in).
+# On the live server, set the real address in .env (SITE_URL=https://squaredcreation.com).
 # Optional: force HTTPS and drop "www" once SSL is active (uncomment both blocks).
 # RewriteCond %{HTTPS} off
 # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

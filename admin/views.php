@@ -98,7 +98,7 @@ function view_head(string $title, string $bodyClass = ''): void
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title><?= h($title) ?> · CRETECH Admin</title>
+<title><?= h($title) ?> · Squared Creation Admin</title>
 <link rel="stylesheet" href="<?= h(asset('admin.css')) ?>">
 <link rel="icon" href="<?= h(site_base()) ?>/assets/images/favicon.svg" type="image/svg+xml">
 <script src="<?= h(asset('admin.js')) ?>" defer></script>
@@ -109,7 +109,7 @@ function view_head(string $title, string $bodyClass = ''): void
 
 function logo(): string
 {
-    return '<img class="logo" src="' . h(site_base()) . '/assets/images/logo.svg" alt="CRETECH Digital Solutions" width="234" height="60">';
+    return '<img class="logo" src="' . h(site_base()) . '/assets/images/logo.svg" alt="Squared Creation" width="234" height="60">';
 }
 
 /** Soft peach waves (decoration). */
@@ -144,7 +144,7 @@ function view_page(string $page, array $me): void
     </nav>
     <div class="side-foot">
       <svg class="leaf" viewBox="0 0 120 120" aria-hidden="true"><path d="M20 108C30 60 60 26 108 14 102 64 70 98 20 108z" fill="#f9c39b" opacity=".55"/><path d="M20 108C46 74 70 50 100 22" fill="none" stroke="#f08a45" stroke-width="2" opacity=".55"/></svg>
-      <strong>CRETECH</strong>
+      <strong>Squared Creation</strong>
       <span>Admin Console</span>
     </div>
     <?= waves('side-waves') ?>
@@ -158,7 +158,7 @@ function view_page(string $page, array $me): void
         <svg class="sun" viewBox="0 0 140 80" aria-hidden="true"><defs><linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb24a"/><stop offset="1" stop-color="#f47721"/></linearGradient></defs><circle cx="86" cy="48" r="28" fill="url(#sunG)"/><path d="M0 70c22-14 40-20 62-12s40 6 78-6v28H0z" fill="#fbd3b5"/><path d="M0 76c30-10 56-12 80-6s40 4 60-2v12H0z" fill="#f8bf95"/></svg>
         <div>
           <h1><?= $page === 'dashboard' ? 'Welcome Back, ' . h(ucfirst($me['name'])) . '!' : h($pages[$page][0]) ?></h1>
-          <p><?= $page === 'dashboard' ? 'Manage and update your CRETECH website from here.' : h(page_intro($page)) ?></p>
+          <p><?= $page === 'dashboard' ? 'Manage and update your Squared Creation website from here.' : h(page_intro($page)) ?></p>
         </div>
       </div>
       <form class="search" action="<?= h(admin_url()) ?>" method="get" role="search">
@@ -675,16 +675,16 @@ function auth_shell(string $title, string $eyebrow, string $heading, string $lea
         <p class="auth-quote">Your website,<br><em>beautifully</em> in control.</p>
         <p class="auth-sub">Pages, services, images and enquiries — managed from one quiet place.</p>
       </div>
-      <p class="auth-mark">CRETECH · Admin Console</p>
+      <p class="auth-mark">Squared Creation · Admin Console</p>
       <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
     </section>
     <section class="auth-form">
-      <img class="auth-logo-sm" src="<?= h(site_base()) ?>/assets/images/logo.svg" alt="CRETECH Digital Solutions">
+      <img class="auth-logo-sm" src="<?= h(site_base()) ?>/assets/images/logo.svg" alt="Squared Creation">
       <p class="auth-eyebrow"><?= h($eyebrow) ?></p>
       <h1><?= h($heading) ?></h1>
       <p class="auth-lead"><?= h($lead) ?></p>
       <?php $body(); ?>
-      <p class="auth-foot"><?= icon('lock') ?> Secure, private area · <?= date('Y') ?> CRETECH</p>
+      <p class="auth-foot"><?= icon('lock') ?> Secure, private area · <?= date('Y') ?> Squared Creation</p>
     </section>
   </div>
 </main>
@@ -705,7 +705,7 @@ function auth_field(string $label, string $name, string $type, string $icon, str
 
 function view_login(?string $error, string $username): void
 {
-    auth_shell('Log in', 'Admin Panel', 'Welcome back', 'Sign in to manage the CRETECH website.', static function () use ($error, $username): void {
+    auth_shell('Log in', 'Admin Panel', 'Welcome back', 'Sign in to manage the Squared Creation website.', static function () use ($error, $username): void {
         ?>
         <?php if ($error): ?><p class="auth-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
         <form method="post" action="<?= h(admin_url('login')) ?>" class="auth-fields">

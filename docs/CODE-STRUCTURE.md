@@ -1,4 +1,4 @@
-# CRETECH website: code structure
+# Squared Creation website: code structure
 
 ```
 CRETECH_New/
@@ -106,21 +106,21 @@ All text, services, FAQs, steps and image links are in `content/site-config.js`.
   every marker. Images: `assets/images/build/`. Code: `homeBuild()` in
   js/site-components.js, styles under "What We Build" in css/cms.css. Below 981px it
   becomes a vertical timeline (line + numbered circles on the left).
-- "Why Choose CRETECH" (after "What We Build") is `home.whySection`: `background`,
+- "Why Choose Squared Creation" (after "What We Build") is `home.whySection`: `background`,
   `eyebrow`, `title`, `text`, `visual` (centre picture + its `box`), `line` (colour, width,
   dot colour) and six `boxes` (title, text, `box`, `node`, `line` = SVG path to the
   picture, optional `titleSize` / `textSize` / `lineHeight`; all px on the 1670 x 941
   canvas). In box texts `\n` is a line break on desktop only. The checklist words are
   part of the picture. Images: `assets/images/why/`. Code: `homeWhy()` in
-  js/site-components.js, styles under "Why Choose CRETECH" in css/cms.css. Below 981px:
+  js/site-components.js, styles under "Why Choose Squared Creation" in css/cms.css. Below 981px:
   heading, picture, then the boxes (2 columns, 1 on phones).
-- "What Makes CRETECH Different?" (after "Why Choose CRETECH") is `home.differentSection`:
+- "What Makes Squared Creation Different?" (after "Why Choose Squared Creation") is `home.differentSection`:
   `background`, `title`, `glass` (opacity 0-1 + blur px for every card) and four `cards` in
   display order (title, text, image, `tint` = 3 glass colours, `edge` colour, `box`,
   `imageBox`, optional `titleSize` / `textSize` / `lineHeight`; px on the 1774 x 887 canvas).
   Images: `assets/images/different/`. Code: `homeDifferent()` in js/site-components.js,
-  styles under "What Makes CRETECH Different?" in css/cms.css. Below 981px: 2 columns, 1 on phones.
-- "Our Working Process" (after "What Makes CRETECH Different?") is `home.processFlow`: `background`,
+  styles under "What Makes Squared Creation Different?" in css/cms.css. Below 981px: 2 columns, 1 on phones.
+- "Our Working Process" (after "What Makes Squared Creation Different?") is `home.processFlow`: `background`,
   `eyebrow`, `title`, `text`, `glass` (opacity + blur), `line` (colour + width) and four `cards` in
   display order (number, title, text, `tint`, `edge`, optional `titleColor` / `titleSize` / `textSize` /
   `lineHeight`, `box`, `node` + `line` = connector to the next card; px on the 1752 x 897 canvas).
@@ -171,7 +171,7 @@ With XAMPP, copy the folder into `htdocs` and open `http://localhost/CRETECH_New
 
 ## Before going live
 
-- Copy `.env.example` to `.env` and set `SITE_URL` (e.g. `https://cretech.in`) and `MAIL_TO`.
+- Copy `.env.example` to `.env` and set `SITE_URL` (e.g. `https://squaredcreation.com`) and `MAIL_TO`.
 - Update the domain in `robots.txt`.
 - Replace the demo phone number, social links and starter legal text in `content/site-config.js`.
 - Make sure `storage/` is writable by PHP.

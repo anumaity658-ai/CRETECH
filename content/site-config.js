@@ -2,11 +2,11 @@ window.SITE_CONFIG = {
   "_note": "Default content for the whole site. Keep this file strict JSON after 'window.SITE_CONFIG =' (double quotes, no comments, no trailing commas) because app/cms.php reads it on the server too. Text markup: *word* = orange italic, \\n = line break.",
 
   "site": {
-    "name": "CRETECH",
+    "name": "Squared Creation",
     "tagline": "DIGITAL SOLUTIONS",
     "logo": "assets/images/logo.svg",
     "logoLight": "assets/images/logo-white.svg",
-    "email": "hello@cretech.in",
+    "email": "hello@squaredcreation.com",
     "phone": "+91 98765 43210",
     "location": "Noida, India",
     "footerTagline": "Technology • Creativity • Growth",
@@ -55,18 +55,18 @@ window.SITE_CONFIG = {
   },
 
   "seo": {
-    "siteName": "CRETECH",
+    "siteName": "Squared Creation",
     "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
     "pages": {
-      "home": { "title": "CRETECH | Technology, Creativity & Growth", "description": "CRETECH offers website development, app development, UI/UX design, SEO, digital marketing and content services for individuals, startups and businesses." },
-      "about": { "title": "About CRETECH", "description": "CRETECH brings website development, design and digital services together to help people and businesses build a clear and useful online presence." },
-      "services": { "title": "Our Services | CRETECH", "description": "Website development, app development, UI/UX design, SEO, Google Ads, social media marketing, email setup, content writing and graphic design under one roof." },
-      "process": { "title": "Our Working Process | CRETECH", "description": "From your first idea to final delivery: see the seven clear stages CRETECH follows on every project." },
-      "contact": { "title": "Contact CRETECH", "description": "Have an idea? Tell CRETECH about your project and we will get back to you." },
-      "privacy-policy": { "title": "Privacy Policy | CRETECH", "description": "How CRETECH handles information shared through this website." },
-      "terms-and-conditions": { "title": "Terms & Conditions | CRETECH", "description": "Terms for using the CRETECH website and services." },
-      "disclaimer": { "title": "Disclaimer | CRETECH", "description": "Disclaimer for the CRETECH website." },
-      "not-found": { "title": "Page Not Found | CRETECH", "description": "The page you are looking for could not be found." }
+      "home": { "title": "Squared Creation | Technology, Creativity & Growth", "description": "Squared Creation offers website development, app development, UI/UX design, SEO, digital marketing and content services for individuals, startups and businesses." },
+      "about": { "title": "About Squared Creation", "description": "Squared Creation brings website development, design and digital services together to help people and businesses build a clear and useful online presence." },
+      "services": { "title": "Our Services | Squared Creation", "description": "Website development, app development, UI/UX design, SEO, Google Ads, social media marketing, email setup, content writing and graphic design under one roof." },
+      "process": { "title": "Our Working Process | Squared Creation", "description": "From your first idea to final delivery: see the seven clear stages Squared Creation follows on every project." },
+      "contact": { "title": "Contact Squared Creation", "description": "Have an idea? Tell Squared Creation about your project and we will get back to you." },
+      "privacy-policy": { "title": "Privacy Policy | Squared Creation", "description": "How Squared Creation handles information shared through this website." },
+      "terms-and-conditions": { "title": "Terms & Conditions | Squared Creation", "description": "Terms for using the Squared Creation website and services." },
+      "disclaimer": { "title": "Disclaimer | Squared Creation", "description": "Disclaimer for the Squared Creation website." },
+      "not-found": { "title": "Page Not Found | Squared Creation", "description": "The page you are looking for could not be found." }
     }
   },
 
@@ -171,15 +171,15 @@ window.SITE_CONFIG = {
         },
         "cta": {
           "title": "Build Your Website with",
-          "highlight": "CRETECH",
-          "text": "Your website should give visitors a clear understanding of who you are, what you offer and how they can connect with you. CRETECH helps turn your requirements into a practical website that supports your online presence.",
+          "highlight": "Squared Creation",
+          "text": "Your website should give visitors a clear understanding of who you are, what you offer and how they can connect with you. Squared Creation helps turn your requirements into a practical website that supports your online presence.",
           "button": { "label": "Get Started Today", "href": "contact?service=Website%20Development" }
         },
         "faq": {
           "title": "Frequently *Asked Questions*",
           "items": [
             {
-              "q": "What types of websites does CRETECH develop?",
+              "q": "What types of websites does Squared Creation develop?",
               "a": "We develop business, corporate, e-commerce, educational, blog and content, portfolio, landing page and service-based websites, planned around what your project needs."
             },
             {
@@ -261,7 +261,7 @@ window.SITE_CONFIG = {
               "tag": "p",
               "box": [69, 376, 417],
               "f": [12, 400, 14.5, "L"],
-              "text": "Mobile applications have become an important way for businesses and\norganisations to connect with their users. At CRETECH, we offer app\ndevelopment services for individuals, startups, small businesses and\norganisations that want to turn an idea into a practical application."
+              "text": "Mobile applications have become an important way for businesses and\norganisations to connect with their users. At Squared Creation, we offer app\ndevelopment services for individuals, startups, small businesses and\norganisations that want to turn an idea into a practical application."
             },
             { "t": "rect", "box": [69, 443, 42, 1.5], "bg": "#ff6a1a", "m": 0 },
             {
@@ -503,7 +503,7 @@ window.SITE_CONFIG = {
                   "tag": "p",
                   "box": [536, 1197, 255],
                   "f": [10.3, 400, 12.5, "L"],
-                  "text": "CRETECH helps you organise your idea,\nunderstand the required features and plan\nthe development process. Whether you are\nstarting with an initial concept or already have\na detailed requirement document, you can\nshare it with us."
+                  "text": "Squared Creation helps you organise your idea,\nunderstand the required features and plan\nthe development process. Whether you are\nstarting with an initial concept or already have\na detailed requirement document, you can\nshare it with us."
                 }
               ]
             },
@@ -567,7 +567,7 @@ window.SITE_CONFIG = {
               "box": [28, 1400, 968, 74],
               "kids": [
                 { "t": "txt", "tag": "h2", "box": [90, 1410, 197], "f": [19, 700, 23, "O"], "c": "#fff", "text": "Build Your App with" },
-                { "t": "txt", "tag": "p", "box": [90, 1431, 146], "f": [29, 800, 34, "O"], "c": "#ff7a1c", "text": "CRETECH" },
+                { "t": "txt", "tag": "p", "box": [90, 1431, 240], "f": [29, 800, 34, "O"], "c": "#ff7a1c", "text": "Squared Creation" },
                 { "t": "rect", "box": [345, 1421, 1, 32], "bg": "rgba(255,255,255,.45)", "m": 0 },
                 {
                   "t": "txt",
@@ -609,7 +609,7 @@ window.SITE_CONFIG = {
           "cols": [[57, 440], [534, 434]],
           "items": [
             {
-              "q": "What types of applications can CRETECH develop?",
+              "q": "What types of applications can Squared Creation develop?",
               "a": "We develop business, e-commerce, service booking, educational, personal and professional, customer-facing and internal business applications, planned around your requirements."
             },
             {
@@ -653,7 +653,7 @@ window.SITE_CONFIG = {
               "a": "Yes. New features can be planned and added later. We consider future development plans while choosing the technology for your app."
             },
             {
-              "q": "How can I get started with CRETECH?",
+              "q": "How can I get started with Squared Creation?",
               "a": "Share your app idea or requirement document with us through the contact form, email or phone. We will discuss your project and suggest a clear development plan."
             }
           ]
@@ -705,7 +705,7 @@ window.SITE_CONFIG = {
               "tag": "p",
               "box": [70, 409, 416],
               "f": [12, 400, 14.6, "L"],
-              "text": "A good digital product should not only look attractive but also be\neasy to understand and comfortable to use. At CRETECH, we provide\nUI/UX design services for individuals, startups, businesses and\norganisations that want to create clear, attractive and user-friendly\ndigital experiences."
+              "text": "A good digital product should not only look attractive but also be\neasy to understand and comfortable to use. At Squared Creation, we provide\nUI/UX design services for individuals, startups, businesses and\norganisations that want to create clear, attractive and user-friendly\ndigital experiences."
             },
             { "t": "rect", "box": [70, 493, 38, 1.6], "bg": "#ff6a1a", "m": 0 },
             {
@@ -989,7 +989,7 @@ window.SITE_CONFIG = {
                   "f": [20, 600, 23, "P", 0],
                   "c": "#fff",
                   "em": "#ff7a1c",
-                  "text": "Create a Better Digital\nExperience with *CRETECH*"
+                  "text": "Create a Better Digital\nExperience with *Squared Creation*"
                 },
                 {
                   "t": "txt",
@@ -1036,7 +1036,7 @@ window.SITE_CONFIG = {
               "a": "UI (User Interface) design focuses on the visual elements users see and interact with, such as layouts, colours, typography, buttons and icons. UX (User Experience) design focuses on how users interact with the product, including navigation, information flow and the ease of completing tasks."
             },
             {
-              "q": "Does CRETECH provide UI/UX design for websites and mobile applications?",
+              "q": "Does Squared Creation provide UI/UX design for websites and mobile applications?",
               "a": "Yes. We provide UI/UX design for websites, mobile apps, dashboards, landing pages, e-commerce stores and web applications, as well as website redesigns."
             },
             {
@@ -1105,7 +1105,7 @@ window.SITE_CONFIG = {
         "hero": {
           "eyebrow": "SEO Services",
           "title": "SEO Services to Improve\nYour Website’s\n*Search Visibility*",
-          "text": "Improve your website’s search presence, reach the right audience and build a stronger online foundation with CRETECH’s SEO services.",
+          "text": "Improve your website’s search presence, reach the right audience and build a stronger online foundation with Squared Creation’s SEO services.",
           "primary": {
             "label": "Get Started",
             "href": "contact?service=SEO%20Services"
@@ -1401,7 +1401,7 @@ window.SITE_CONFIG = {
                   "f": [20, 600, 23, "P", 0],
                   "c": "#fff",
                   "em": "#ff8a1c",
-                  "text": "Improve Your Website’s\nSearch Foundation with *CRETECH*"
+                  "text": "Improve Your Website’s\nSearch Foundation with *Squared Creation*"
                 },
                 {
                   "t": "txt",
@@ -1487,7 +1487,7 @@ window.SITE_CONFIG = {
               "a": "SEO aims to bring better visibility and more relevant traffic by helping search engines discover and understand your pages."
             },
             {
-              "q": "How can I start SEO services with CRETECH?",
+              "q": "How can I start SEO services with Squared Creation?",
               "a": "Share your website and business details with us through the contact form. We will review your requirements and suggest a suitable SEO approach."
             }
           ]
@@ -1861,7 +1861,7 @@ window.SITE_CONFIG = {
                   "f": [21, 700, 25, "O"],
                   "c": "#fff",
                   "em": "#ff9a1c",
-                  "text": "Promote Your Business with\nGoogle Ads and *CRETECH*"
+                  "text": "Promote Your Business with\nGoogle Ads and *Squared Creation*"
                 },
                 { "t": "rect", "box": [396, 1221, 1, 40], "bg": "rgba(255,255,255,.45)", "m": 0 },
                 {
@@ -1956,7 +1956,7 @@ window.SITE_CONFIG = {
               "a": "Yes. Share your account details with us and we will review your current campaigns and discuss the next steps."
             },
             {
-              "q": "How can I start Google Ads services with CRETECH?",
+              "q": "How can I start Google Ads services with Squared Creation?",
               "a": "Share your business details, target locations and goals with us. We will plan and manage a Google Ads campaign that suits your business."
             }
           ]
@@ -2003,7 +2003,7 @@ window.SITE_CONFIG = {
               "tag": "p",
               "box": [66, 373.5, 390],
               "f": [13, 400, 14.5, "L"],
-              "text": "Social media helps businesses communicate with customers,\nshare updates, promote services and build long-term\nrelationships. At CRETECH, we provide social media marketing\nservices for startups, small businesses, individuals and\norganisations that want a consistent and professional\nonline presence."
+              "text": "Social media helps businesses communicate with customers,\nshare updates, promote services and build long-term\nrelationships. At Squared Creation, we provide social media marketing\nservices for startups, small businesses, individuals and\norganisations that want a consistent and professional\nonline presence."
             },
             {
               "t": "img",
@@ -2394,7 +2394,7 @@ window.SITE_CONFIG = {
                   "f": [18.5, 600, 21.5, "P", 0],
                   "c": "#fff",
                   "em": "#ffa21c",
-                  "text": "Build a Consistent\nSocial Media Presence with *CRETECH*"
+                  "text": "Build a Consistent\nSocial Media Presence with *Squared Creation*"
                 },
                 {
                   "t": "txt",
@@ -2490,7 +2490,7 @@ window.SITE_CONFIG = {
               "a": "Social media marketing helps you build brand presence, engage your audience and stay consistent online. Results depend on your business, audience and platforms."
             },
             {
-              "q": "How can I start social media marketing with CRETECH?",
+              "q": "How can I start social media marketing with Squared Creation?",
               "a": "Share your business details, preferred platforms and content requirements with us. We will review your needs and discuss a suitable social media marketing plan."
             }
           ]
@@ -2554,7 +2554,7 @@ window.SITE_CONFIG = {
               "tag": "p",
               "box": [65, 370, 377],
               "f": [13, 500, 15.4, "L"],
-              "text": "Content helps people understand a business, its services\nand the information it wants to communicate. At CRETECH,\nwe provide content writing services for websites, blogs,\nsocial media and other digital platforms, with a focus on\nclarity, relevance and your brand's communication style."
+              "text": "Content helps people understand a business, its services\nand the information it wants to communicate. At Squared Creation,\nwe provide content writing services for websites, blogs,\nsocial media and other digital platforms, with a focus on\nclarity, relevance and your brand's communication style."
             },
             {
               "t": "img",
@@ -2948,7 +2948,7 @@ window.SITE_CONFIG = {
                   "f": [23, 700, 24, "O", -0.03],
                   "c": "#fff",
                   "em": "#ff7a1c",
-                  "text": "Clearly with *CRETECH*"
+                  "text": "Clearly with *Squared Creation*"
                 },
                 { "t": "rect", "box": [398, 1263, 1, 40], "bg": "rgba(255,255,255,.45)", "m": 0 },
                 {
@@ -2991,7 +2991,7 @@ window.SITE_CONFIG = {
           "cols": [[70, 420], [532, 420]],
           "items": [
             {
-              "q": "What types of content does CRETECH write?",
+              "q": "What types of content does Squared Creation write?",
               "a": "We write website content, SEO content, blogs and articles, business and brand content, social media content and captions, and other content for digital platforms."
             },
             {
@@ -3088,7 +3088,7 @@ window.SITE_CONFIG = {
               "tag": "p",
               "box": [63.5, 363, 387],
               "f": [13, 500, 16, "L"],
-              "text": "We create purpose-driven and brand-aligned visual\ncontent for websites, social media, marketing campaigns\nand other digital platforms. At CRETECH, we focus on\ndesigns that are clear, visually appealing and aligned\nwith your business goals."
+              "text": "We create purpose-driven and brand-aligned visual\ncontent for websites, social media, marketing campaigns\nand other digital platforms. At Squared Creation, we focus on\ndesigns that are clear, visually appealing and aligned\nwith your business goals."
             },
             {
               "t": "img",
@@ -3279,7 +3279,7 @@ window.SITE_CONFIG = {
               "cls": "flat",
               "box": [30, 854, 480, 136],
               "src": "assets/images/svc/graphic-design-creative-content/c5.jpg",
-              "alt": "Business card with the CRETECH logo and colour swatches",
+              "alt": "Business card with the Squared Creation logo and colour swatches",
               "kids": [
                 {
                   "t": "txt",
@@ -3485,7 +3485,7 @@ window.SITE_CONFIG = {
                   "f": [21, 700, 21, "O"],
                   "c": "#fff",
                   "em": "#ff7a1c",
-                  "text": "Give Your Brand a Clear\nVisual Identity with *CRETECH*"
+                  "text": "Give Your Brand a Clear\nVisual Identity with *Squared Creation*"
                 },
                 { "t": "rect", "box": [393, 1269, 1, 37], "bg": "rgba(255,255,255,.45)", "m": 0 },
                 {
@@ -3528,7 +3528,7 @@ window.SITE_CONFIG = {
           "cols": [[52, 438], [537, 435]],
           "items": [
             {
-              "q": "What types of graphic design services does CRETECH provide?",
+              "q": "What types of graphic design services does Squared Creation provide?",
               "a": "We design website banners, social media graphics, promotional creatives, business graphics, digital advertisements and presentation designs."
             },
             {
@@ -3572,7 +3572,7 @@ window.SITE_CONFIG = {
               "a": "Yes. Share your existing graphics and requirements with us, and we will discuss a suitable creative direction for the redesign."
             },
             {
-              "q": "How can I start a graphic design project with CRETECH?",
+              "q": "How can I start a graphic design project with Squared Creation?",
               "a": "Share your design idea, brand references and requirements with us. We will understand your needs and discuss a suitable creative direction."
             }
           ]
@@ -3964,7 +3964,7 @@ window.SITE_CONFIG = {
                   "f": [21, 700, 21.5, "O"],
                   "c": "#fff",
                   "em": "#ffb22a",
-                  "text": "Keep Your Website Secure\nand Recoverable with *CRETECH*"
+                  "text": "Keep Your Website Secure\nand Recoverable with *Squared Creation*"
                 },
                 {
                   "t": "txt",
@@ -4106,7 +4106,7 @@ window.SITE_CONFIG = {
               "tag": "p",
               "box": [63, 356, 295],
               "f": [12.5, 400, 15.5, "L"],
-              "text": "A website needs regular care to stay updated,\nsecure and fully functional. At CRETECH, we\nhandle content updates, technical checks and\nongoing support so your website continues\nto work properly and represent your business\naccurately."
+              "text": "A website needs regular care to stay updated,\nsecure and fully functional. At Squared Creation, we\nhandle content updates, technical checks and\nongoing support so your website continues\nto work properly and represent your business\naccurately."
             },
             {
               "t": "img",
@@ -4405,7 +4405,7 @@ window.SITE_CONFIG = {
                   "f": [21.5, 700, 23.7, "O", -0.01],
                   "c": "#fff",
                   "em": "#ff9a1a",
-                  "text": "Keep Your Website Updated\nand Reliable with *CRETECH*"
+                  "text": "Keep Your Website Updated\nand Reliable with *Squared Creation*"
                 },
                 {
                   "t": "txt",
@@ -4490,7 +4490,7 @@ window.SITE_CONFIG = {
               "a": "The cost depends on the website size, platform, update frequency and technical requirements. Custom plans can be discussed as per your needs."
             },
             {
-              "q": "How can I request website maintenance from CRETECH?",
+              "q": "How can I request website maintenance from Squared Creation?",
               "a": "Share your website URL and maintenance requirements with us. We will review your website and discuss a suitable maintenance approach."
             }
           ]
@@ -4991,7 +4991,7 @@ window.SITE_CONFIG = {
               "tag": "p",
               "box": [62.7, 348, 294],
               "f": [12.5, 400, 16, "L"],
-              "text": "A domain gives your website its online\naddress, and hosting provides the server\nenvironment to run it. At CRETECH, we help\nyou choose, set up and configure both for\na smooth and reliable website experience."
+              "text": "A domain gives your website its online\naddress, and hosting provides the server\nenvironment to run it. At Squared Creation, we help\nyou choose, set up and configure both for\na smooth and reliable website experience."
             },
             {
               "t": "img",
@@ -5290,7 +5290,7 @@ window.SITE_CONFIG = {
                   "f": [21.5, 700, 23, "O", -0.01],
                   "c": "#fff",
                   "em": "#ff9a1a",
-                  "text": "Get Your Website Online\nwith *CRETECH*"
+                  "text": "Get Your Website Online\nwith *Squared Creation*"
                 },
                 {
                   "t": "txt",
@@ -5729,7 +5729,7 @@ window.SITE_CONFIG = {
                   "f": [20, 700, 22, "O"],
                   "c": "#fff",
                   "em": "#ffb22a",
-                  "text": "Automate, Integrate and Grow\nYour Business with *CRETECH*"
+                  "text": "Automate, Integrate and Grow\nYour Business with *Squared Creation*"
                 },
                 {
                   "t": "txt",
@@ -6176,7 +6176,7 @@ window.SITE_CONFIG = {
                   "f": [21.5, 700, 23.4, "O", -0.01],
                   "c": "#fff",
                   "em": "#ff9a1a",
-                  "text": "Improve Your Website\nPerformance with *CRETECH*"
+                  "text": "Improve Your Website\nPerformance with *Squared Creation*"
                 },
                 {
                   "t": "txt",
@@ -6291,14 +6291,14 @@ window.SITE_CONFIG = {
         "secondary": { "label": "Explore Services", "href": "services" },
         "image": "assets/images/hero/hero-1.jpg",
         "imageSmall": "assets/images/hero/hero-1-mobile.jpg",
-        "imageAlt": "CRETECH services — website development, UI/UX design, SEO, content writing, Google Ads and graphics — around a smiling young woman working on a laptop",
+        "imageAlt": "Squared Creation services — website development, UI/UX design, SEO, content writing, Google Ads and graphics — around a smiling young woman working on a laptop",
         "focus": "84% center"
       },
       {
         "label": "Web · Apps · Marketing",
         "titleLines": ["Our Technology.", "Real Business"],
         "script": "Growth.",
-        "intro": "From website and app development to UI/UX design, SEO, digital marketing and content creation — CRETECH helps startups, individuals and businesses turn ideas into powerful online brands.",
+        "intro": "From website and app development to UI/UX design, SEO, digital marketing and content creation — Squared Creation helps startups, individuals and businesses turn ideas into powerful online brands.",
         "primary": { "label": "Start Your Project", "href": "contact" },
         "secondary": { "label": "Explore Services", "href": "services" },
         "image": "assets/images/hero/hero-2.jpg",
@@ -6311,7 +6311,7 @@ window.SITE_CONFIG = {
         "label": "Digital Marketing • SEO • Brand Growth",
         "titleLines": ["Make Your Brand Seen.", "Make Your Business"],
         "script": "Grow.",
-        "intro": "From SEO and social media to content creation and paid campaigns — CRETECH helps your business reach the right audience, build online visibility and turn attention into real growth.",
+        "intro": "From SEO and social media to content creation and paid campaigns — Squared Creation helps your business reach the right audience, build online visibility and turn attention into real growth.",
         "primary": { "label": "Grow Your Business", "href": "contact" },
         "secondary": { "label": "Explore Marketing Services", "href": "services" },
         "image": "assets/images/hero/hero-3.jpg",
@@ -6364,10 +6364,10 @@ window.SITE_CONFIG = {
         },
         {
           "kind": "Our Own Website",
-          "title": "CRETECH",
-          "text": "The website you are on right now is our own brand, CRETECH. Every part of it from the UI/UX design and page layouts to the admin panel structure, content, images and graphics was planned and create by us. CRETECH reflects creativity, technology and thoughtful digital solutions all in one platform. We bring the same vision, commitment and responsibility to every project we create for our clients.",
+          "title": "Squared Creation",
+          "text": "The website you are on right now is our own brand, Squared Creation. Every part of it from the UI/UX design and page layouts to the admin panel structure, content, images and graphics was planned and create by us. Squared Creation reflects creativity, technology and thoughtful digital solutions all in one platform. We bring the same vision, commitment and responsibility to every project we create for our clients.",
           "image": "assets/images/work/cretech.jpg",
-          "url": "cretech.in",
+          "url": "squaredcreation.com",
           "link": { "label": "You Are Here ✓", "href": "" },
           "done": ["UI/UX Design", "Website Development", "Admin Panel", "Testing", "SEO: On-page · Off-page · Technical", "Social Media Marketing", "Content Writing", "Images & Graphics"]
         }
@@ -6384,7 +6384,7 @@ window.SITE_CONFIG = {
       "eyebrow": "Services for Everyone",
       "title": "For Every Step\nOf *Your Journey*",
       "paragraphs": [
-        "Whether you are starting with an idea, building your career, running a small business or managing an established organisation you can approach CRETECH for the services you need.",
+        "Whether you are starting with an idea, building your career, running a small business or managing an established organisation you can approach Squared Creation for the services you need.",
         "We believe good technical and digital services should not be limited to a particular group of people. Our aim is to understand each client’s requirements and suggest suitable services according to their needs and budget."
       ],
       "cards": [
@@ -6511,7 +6511,7 @@ window.SITE_CONFIG = {
       ]
     },
     "whySection": {
-      "_note": "\"Why Choose CRETECH\". Positions are px on the 1670 x 941 desktop canvas (the background image size): box = glass box, line = SVG path from the box to the centre picture, node = the dot at the box end. titleSize / textSize / textWidth (optional) are px on the same canvas, lineHeight (optional) a multiplier. In box texts \n is a line break on desktop only (phones wrap normally). The checklist words are part of the centre picture; changing them needs a new picture.",
+      "_note": "\"Why Choose Squared Creation\". Positions are px on the 1670 x 941 desktop canvas (the background image size): box = glass box, line = SVG path from the box to the centre picture, node = the dot at the box end. titleSize / textSize / textWidth (optional) are px on the same canvas, lineHeight (optional) a multiplier. In box texts \n is a line break on desktop only (phones wrap normally). The checklist words are part of the centre picture; changing them needs a new picture.",
       "background": {
         "image": "assets/images/why/why-bg.jpg",
         "imageSmall": "assets/images/why/why-bg-mobile.jpg",
@@ -6519,12 +6519,12 @@ window.SITE_CONFIG = {
         "gradientTop": "#FFF6EE",
         "gradientBottom": "#FFE8D9"
       },
-      "eyebrow": "5. Why Choose CRETECH?",
+      "eyebrow": "5. Why Choose Squared Creation?",
       "title": "A Practical Approach to *Every Project*",
       "text": "We take time to understand your needs and focus on work that makes sense for your project.\nEvery client has different requirements and we treat each project accordingly.",
       "visual": {
         "image": "assets/images/why/project-folder.jpg",
-        "imageAlt": "CRETECH project folder with a Project Approach checklist: Understand, Plan, Develop, Deliver, a growth chart note, a CRETECH mug, a notebook and a pen",
+        "imageAlt": "Squared Creation project folder with a Project Approach checklist: Understand, Plan, Develop, Deliver, a growth chart note, a Squared Creation mug, a notebook and a pen",
         "checklist": ["Understand", "Plan", "Develop", "Deliver"],
         "box": { "x": 510, "y": 295, "w": 665, "h": 585 }
       },
@@ -6569,7 +6569,7 @@ window.SITE_CONFIG = {
       ]
     },
     "differentSection": {
-      "_note": "\"What Makes CRETECH Different?\". Cards show in this order. box / imageBox are px on the 1774 x 887 desktop canvas (the background image size); canvasHeight = shown height of that canvas (lower = less space under the cards). tint = three glass colours (top, middle, bottom), edge = the coloured glass edge. glass = transparency (0-1) and blur (px) for all cards. titleSize / textSize / lineHeight optional (canvas px). \\n in titles and texts is a line break on desktop only.",
+      "_note": "\"What Makes Squared Creation Different?\". Cards show in this order. box / imageBox are px on the 1774 x 887 desktop canvas (the background image size); canvasHeight = shown height of that canvas (lower = less space under the cards). tint = three glass colours (top, middle, bottom), edge = the coloured glass edge. glass = transparency (0-1) and blur (px) for all cards. titleSize / textSize / lineHeight optional (canvas px). \\n in titles and texts is a line break on desktop only.",
       "background": {
         "image": "assets/images/different/different-bg.jpg",
         "imageSmall": "assets/images/different/different-bg-mobile.jpg",
@@ -6578,13 +6578,13 @@ window.SITE_CONFIG = {
         "gradientBottom": "#FFE5D5"
       },
       "canvasHeight": 800,
-      "title": "What Makes CRETECH *Different?*",
+      "title": "What Makes Squared Creation *Different?*",
       "glass": { "opacity": 0.72, "blur": 20 },
       "cards": [
         {
           "title": "No Third-Party\nInvolvement",
           "text": "You can speak directly with\nour team and discuss your\nproject without involving\nany outside agency or\nsalesperson.",
-          "image": "assets/images/different/direct-team.jpg", "imageAlt": "Laptop showing CRETECH next to a glass team symbol",
+          "image": "assets/images/different/direct-team.jpg", "imageAlt": "Laptop showing Squared Creation next to a glass team symbol",
           "tint": ["#F5F0F4", "#FDE1D0", "#FCD9BC"], "edge": "#FFC9A6",
           "box": { "x": 61, "y": 160, "w": 389, "h": 560 }, "imageBox": { "x": 70, "y": 168, "w": 372, "h": 250 }
         },
@@ -6676,7 +6676,7 @@ window.SITE_CONFIG = {
       "glass": { "opacity": 0.6, "blur": 20 },
       "button": { "color": "#FF7900", "background": "#FFFFFF" },
       "items": [
-        { "number": "01.", "q": "What services does CRETECH provide?", "a": "CRETECH provides website development, app development, UI/UX design, SEO, Google Ads, social media marketing, email creation, content writing, graphic design & many more services.", "tint": ["#FCE3D6", "#FDE0CF"], "edge": "#FFC7A6", "glassImage": "assets/images/faq/faq-row-1.png" },
+        { "number": "01.", "q": "What services does Squared Creation provide?", "a": "Squared Creation provides website development, app development, UI/UX design, SEO, Google Ads, social media marketing, email creation, content writing, graphic design & many more services.", "tint": ["#FCE3D6", "#FDE0CF"], "edge": "#FFC7A6", "glassImage": "assets/images/faq/faq-row-1.png" },
         { "number": "02.", "q": "Can I request only one service?", "a": "Yes. You can contact us for an individual service without taking all our services together.", "tint": ["#EEDCFB", "#E6D3FA"], "edge": "#CDB4F5", "glassImage": "assets/images/faq/faq-row-2.png" },
         { "number": "03.", "q": "Do you work with students and fresh graduates?", "a": "Yes. We welcome individuals, students and graduates who need personal websites, portfolios, professional email setups or other technical services.", "tint": ["#DDF2F2", "#D6EEEE"], "edge": "#AEE0E0", "glassImage": "assets/images/faq/faq-row-3.png" },
         { "number": "04.", "q": "Do you work with small businesses and startups?", "a": "Yes. We work with individuals, startups, small businesses, companies and organisations based on their project requirements.", "tint": ["#FCE3D6", "#FDE0CF"], "edge": "#FFC7A6", "glassImage": "assets/images/faq/faq-row-4.png" },
@@ -6758,20 +6758,20 @@ window.SITE_CONFIG = {
   "about": {
     "_note": "About page, section by section in page order. Icons: team, sprout, chart, bulb, target, laptop, handplant, trust, responsibility, creativity, quality. \\n = line break on desktop, *word* = orange.",
     "banner": {
-      "eyebrow": "About CRETECH",
+      "eyebrow": "About Squared Creation",
       "title": "Technology, Creativity &\nIdeas That Move Forward.",
       "text": "We bring technical skills, creative thinking and digital solutions together to help individuals and businesses build their online presence and turn their ideas into practical work.",
       "image": "assets/images/about/about-banner.jpg"
     },
     "intro": {
       "title": "A Digital Partner for\nIdeas, Projects and Businesses",
-      "text": "Every project begins with an idea. Some people want to build their first website, some want to take their business online, while others need technical support to improve the way they work. CRETECH was created to make these digital requirements easier to approach — with clear communication, practical suggestions and work that is done properly."
+      "text": "Every project begins with an idea. Some people want to build their first website, some want to take their business online, while others need technical support to improve the way they work. Squared Creation was created to make these digital requirements easier to approach — with clear communication, practical suggestions and work that is done properly."
     },
     "why": {
-      "title": "Why CRETECH Exists",
-      "lead": "CRETECH was founded with a simple purpose — to make reliable and practical digital solutions accessible to more people.",
-      "text": "We know that individuals, students, startups and businesses often have ideas and goals, but turning them into a working digital platform can feel complicated or out of reach. CRETECH bridges this gap by bringing technical skills, creative thinking and a clear, approachable process together.",
-      "image": "assets/images/about/about-why.jpg", "imageAlt": "CRETECH office building at sunset",
+      "title": "Why Squared Creation Exists",
+      "lead": "Squared Creation was founded with a simple purpose — to make reliable and practical digital solutions accessible to more people.",
+      "text": "We know that individuals, students, startups and businesses often have ideas and goals, but turning them into a working digital platform can feel complicated or out of reach. Squared Creation bridges this gap by bringing technical skills, creative thinking and a clear, approachable process together.",
+      "image": "assets/images/about/about-why.jpg", "imageAlt": "Squared Creation office building at sunset",
       "points": [
         { "icon": "team", "title": "Make technology\neasier to use" },
         { "icon": "sprout", "title": "Support ideas\nat every stage" },
@@ -6809,10 +6809,10 @@ window.SITE_CONFIG = {
     "people": {
       "title": "People Behind the Projects",
       "paragraphs": [
-        "Behind every project at CRETECH is a small, dedicated team that genuinely enjoys working with ideas, solving problems and creating useful digital work.",
+        "Behind every project at Squared Creation is a small, dedicated team that genuinely enjoys working with ideas, solving problems and creating useful digital work.",
         "We are developers, designers, writers and digital specialists who work together, share ideas and focus on what each client actually needs. For us, it is not just about completing a project, but about building something that serves a real purpose."
       ],
-      "image": "assets/images/about/about-people.jpg", "imageAlt": "CRETECH team working together around a laptop"
+      "image": "assets/images/about/about-people.jpg", "imageAlt": "Squared Creation team working together around a laptop"
     },
     "partner": {
       "title": "More Than a Service Provider",
@@ -6899,7 +6899,7 @@ window.SITE_CONFIG = {
     },
     "details": [
       { "title": "Call Us", "text": "+91 8800462341", "href": "tel:+918800462341", "icon": "assets/images/contact-page/ic-phone.png" },
-      { "title": "Email Us", "text": "hello@cretech.in", "href": "mailto:hello@cretech.in", "icon": "assets/images/contact-page/ic-mail.png" },
+      { "title": "Email Us", "text": "hello@squaredcreation.com", "href": "mailto:hello@squaredcreation.com", "icon": "assets/images/contact-page/ic-mail.png" },
       { "title": "Our Location", "text": "Noida, Uttar Pradesh, India", "href": "", "icon": "assets/images/contact-page/ic-pin.png" },
       { "title": "Our Availability", "text": "Monday – Saturday\n10:00 AM – 7:00 PM (IST)", "href": "", "icon": "assets/images/contact-page/ic-cal.png" }
     ],
@@ -6918,18 +6918,18 @@ window.SITE_CONFIG = {
   "legal": {
     "privacy-policy": {
       "title": "Privacy Policy",
-      "intro": "Information about using the CRETECH website and services.",
-      "body": ["This page should explain what information is collected through the website enquiry form, how it is used, how long it is retained and how visitors can contact CRETECH about their information. Replace this starter text with a policy reviewed for your business and applicable laws."]
+      "intro": "Information about using the Squared Creation website and services.",
+      "body": ["This page should explain what information is collected through the website enquiry form, how it is used, how long it is retained and how visitors can contact Squared Creation about their information. Replace this starter text with a policy reviewed for your business and applicable laws."]
     },
     "terms-and-conditions": {
       "title": "Terms & Conditions",
-      "intro": "Information about using the CRETECH website and services.",
-      "body": ["Use of this website is subject to the terms published by CRETECH. Project scope, pricing, payment schedule, delivery timeline, revisions, ownership and support should be agreed in writing before work begins. Replace this starter text with your final business terms."]
+      "intro": "Information about using the Squared Creation website and services.",
+      "body": ["Use of this website is subject to the terms published by Squared Creation. Project scope, pricing, payment schedule, delivery timeline, revisions, ownership and support should be agreed in writing before work begins. Replace this starter text with your final business terms."]
     },
     "disclaimer": {
       "title": "Disclaimer",
-      "intro": "Information about using the CRETECH website and services.",
-      "body": ["The information on this website is provided for general information about CRETECH services. Project outcomes and timelines depend on the agreed scope and client requirements. Replace this starter text with your final disclaimer."]
+      "intro": "Information about using the Squared Creation website and services.",
+      "body": ["The information on this website is provided for general information about Squared Creation services. Project outcomes and timelines depend on the agreed scope and client requirements. Replace this starter text with your final disclaimer."]
     }
   },
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * CRETECH Admin Panel — front controller.
+ * Squared Creation Admin Panel — front controller.
  *   /admin            dashboard (login first)
  *   /admin?p=<page>   one of the pages in admin_pages()
  */

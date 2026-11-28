@@ -18,7 +18,7 @@
   var params = new URLSearchParams(window.location.search);
 
   if (!data) {
-    console.error("CRETECH: no site data found.");
+    console.error("Squared Creation: no site data found.");
     return;
   }
 

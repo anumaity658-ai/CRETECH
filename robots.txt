@@ -5,4 +5,4 @@ Disallow: /app/
 Disallow: /storage/
 
 # Change the domain below if the live address is different.
-Sitemap: https://cretech.in/sitemap.xml
+Sitemap: https://squaredcreation.com/sitemap.xml
