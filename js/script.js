@@ -37,6 +37,7 @@
     var services = C.homeServices(h.servicesSection, data.services);
 
     var work = C.homeWork(h.workSection);
+    var tech = C.homeTech(h.techSection);
     var journey = C.homeJourney(h.journeySection);
     var build = C.homeBuild(h.buildSection);
     var why = C.homeWhy(h.whySection);
@@ -44,7 +45,7 @@
     var process = C.homeFlow(h.processFlow, "flow-process");
     var faqSection = C.homeFaq(h.faqSection);
 
-    return heroHtml + services + work + journey + build + why + different + process + faqSection + C.cta(data);
+    return heroHtml + services + work + tech + journey + build + why + different + process + faqSection + C.cta(data);
   };
 
   pages.services = function () {
@@ -186,6 +187,14 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);
     var fitTimer;
     window.addEventListener("resize", function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitText, 150); });
+  }
+
+  /* ---------- "Technologies We Use": scale the 1672px design canvas to the section width ---------- */
+  var techEco = document.querySelector(".tech-eco");
+  if (techEco) {
+    var fitTech = function () { techEco.style.setProperty("--k", Math.min(1, techEco.clientWidth / 1672).toFixed(4)); };
+    fitTech();
+    window.addEventListener("resize", fitTech);
   }
 
   /* ---------- Mobile menu ---------- */

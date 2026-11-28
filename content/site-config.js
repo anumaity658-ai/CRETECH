@@ -6509,6 +6509,198 @@ window.SITE_CONFIG = {
         }
       ]
     },
+    "techSection": {
+      "_note": "Technologies We Use (after Our Work). 6 panels in fixed positions: left = panels 1-3, right = panels 4-6. Each item: logo (key from the built-in logo set in js/site-components.js), label, optional width.",
+      "title": "Technologies We *Use*",
+      "centerName": "Squared\nCreation",
+      "panels": [
+        {
+          "title": "Website Development",
+          "icon": "web",
+          "rows": [
+            [
+              {
+                "logo": "html5",
+                "label": "HTML5"
+              },
+              {
+                "logo": "css3",
+                "label": "CSS3"
+              },
+              {
+                "logo": "js",
+                "label": "JavaScript"
+              },
+              {
+                "logo": "php",
+                "label": "PHP",
+                "width": 1.25
+              },
+              {
+                "logo": "mysql",
+                "label": "MySQL"
+              }
+            ],
+            [
+              {
+                "logo": "wordpress",
+                "label": "WordPress"
+              },
+              {
+                "logo": "shopify",
+                "label": "Shopify"
+              },
+              {
+                "logo": "woo",
+                "label": "WooCommerce",
+                "width": 1.25
+              },
+              {
+                "logo": "laravel",
+                "label": "Laravel"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Modern Web / Apps",
+          "icon": "layers",
+          "rows": [
+            [
+              {
+                "logo": "react",
+                "label": "React"
+              },
+              {
+                "logo": "next",
+                "label": "Next.js"
+              },
+              {
+                "logo": "node",
+                "label": "Node.js"
+              },
+              {
+                "logo": "flutter",
+                "label": "Flutter"
+              },
+              {
+                "logo": "react",
+                "label": "React Native",
+                "width": 1.15
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Design",
+          "icon": "pen",
+          "rows": [
+            [
+              {
+                "logo": "figma",
+                "label": "Figma"
+              },
+              {
+                "logo": "ps",
+                "label": "Adobe Photoshop"
+              },
+              {
+                "logo": "ai",
+                "label": "Adobe Illustrator"
+              },
+              {
+                "logo": "canva",
+                "label": "Canva"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Marketing & SEO",
+          "icon": "chart",
+          "rows": [
+            [
+              {
+                "logo": "gads",
+                "label": "Google Ads"
+              },
+              {
+                "logo": "ganalytics",
+                "label": "Google Analytics"
+              },
+              {
+                "logo": "gsc",
+                "label": "Google Search Console",
+                "width": 1.25
+              }
+            ],
+            [
+              {
+                "logo": "gbp",
+                "label": "Google Business Profile",
+                "width": 1.1
+              },
+              {
+                "logo": "meta",
+                "label": "Meta Ads"
+              },
+              {
+                "logo": "semrush",
+                "label": "SEMrush"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Hosting & Tools",
+          "icon": "cloud",
+          "rows": [
+            [
+              {
+                "logo": "hostinger",
+                "label": "Hostinger"
+              },
+              {
+                "logo": "cpanel",
+                "label": "cPanel"
+              },
+              {
+                "logo": "cloudflare",
+                "label": "Cloudflare"
+              },
+              {
+                "logo": "github",
+                "label": "GitHub"
+              },
+              {
+                "logo": "ssl",
+                "label": "SSL"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Automation",
+          "icon": "gear",
+          "rows": [
+            [
+              {
+                "logo": "whatsapp",
+                "label": "WhatsApp Business API"
+              },
+              {
+                "logo": "zapier",
+                "label": "Zapier"
+              },
+              {
+                "logo": "razorpay",
+                "label": "Razorpay"
+              }
+            ]
+          ]
+        }
+      ]
+    },
     "whySection": {
       "_note": "\"Why Choose Squared Creation\". Positions are px on the 1670 x 941 desktop canvas (the background image size): box = glass box, line = SVG path from the box to the centre picture, node = the dot at the box end. titleSize / textSize / textWidth (optional) are px on the same canvas, lineHeight (optional) a multiplier. In box texts \n is a line break on desktop only (phones wrap normally). The checklist words are part of the centre picture; changing them needs a new picture.",
       "background": {

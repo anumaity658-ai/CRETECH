@@ -2400,3 +2400,66 @@ a.wk-btn:hover { transform: translateY(-2px); }
   .osv-go { width: 26px; height: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .osv-dew, .osv-blobs i, .osv-pic::after { animation: none !important; } }
+
+/* ---------- Home: "Technologies We Use" (design canvas 1672 x 941; js/script.js sets --k) ---------- */
+/* ---------- section (all styles scoped to .tech-eco) ---------- */
+.tech-eco{--k:1;position:relative;width:100%;overflow:hidden;font-family:"DM Sans",Arial,sans-serif;color:#2a2226}
+.tech-eco *{box-sizing:border-box}
+.te-stage{position:relative;width:100%;height:calc(941px * var(--k))}
+.te-canvas{position:absolute;left:calc((100% - 1672px * var(--k)) / 2);top:0;width:1672px;height:941px;transform:scale(var(--k));transform-origin:0 0;
+  background:radial-gradient(60% 55% at 50% 48%,#fff6ef 0,#fdeee3 55%,#f9e1d2 100%)}
+.te-bg{position:absolute;inset:0;width:100%;height:100%}
+.te-title{position:absolute;left:0;right:0;top:44px;margin:0;text-align:center;font:800 70px/1 Manrope,"DM Sans",Arial,sans-serif;letter-spacing:-1.6px;color:#3a0f2e}
+.te-title em{font-style:normal;color:#F47721}
+.te-title::before,.te-title::after{content:"";position:absolute;top:49px;width:146px;height:2px;border-radius:2px}
+.te-title::before{left:300px;background:linear-gradient(90deg,rgba(244,119,33,0),#F47721)}
+.te-title::after{left:1228px;background:linear-gradient(90deg,#F47721,rgba(244,119,33,0))}
+.te-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* panels */
+.te-panel{position:absolute;border-radius:44px;background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,247,240,.38));
+  border:1.5px solid rgba(255,255,255,.9);box-shadow:0 18px 40px -18px rgba(214,120,70,.35),0 2px 0 rgba(255,255,255,.7) inset,0 -10px 30px rgba(255,214,190,.25) inset;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.te-badge{position:absolute;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#fff 0,#fff7f1 55%,#fde9dc 100%);box-shadow:0 10px 24px -8px rgba(214,120,70,.45),0 0 0 1px rgba(255,255,255,.9) inset}
+.te-badge svg{width:50px;height:50px}
+.te-div{position:absolute;width:2px;height:58px;border-radius:2px;background:linear-gradient(#f3c3a2,rgba(243,195,162,.2))}
+.te-panel h3{position:absolute;margin:0;white-space:nowrap;font:800 31px/1 Manrope,"DM Sans",Arial,sans-serif;letter-spacing:-.4px;color:#3a0f2e}
+.te-row{position:absolute;display:flex;gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.35);box-shadow:0 0 0 1px rgba(255,255,255,.7) inset}
+.te-tile{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,250,246,.55));box-shadow:0 6px 14px -10px rgba(190,110,70,.45),0 0 0 1px rgba(255,255,255,.85) inset}
+.te-tile span{font:500 15px/1.12 "DM Sans",Arial,sans-serif;color:#2b2328;text-align:center;letter-spacing:-.1px}
+.te-logo{display:block;width:42px;height:42px}
+.te-logo svg{display:block;width:100%;height:100%}
+.te-logo--php,.te-logo--woo{width:58px;height:34px}
+.te-logo--figma{width:30px}
+/* centre emblem */
+.te-center{position:absolute;left:620px;top:268px;width:436px;height:470px}
+.te-dia{position:absolute;left:50%;width:280px;height:280px;margin-left:-140px;border-radius:52px;transform:rotate(45deg)}
+.te-dia.d3{top:118px;background:linear-gradient(135deg,#ffd9b8,#f7a565);opacity:.55;filter:blur(1px);box-shadow:0 30px 60px -10px rgba(244,119,33,.55)}
+.te-dia.d2{top:84px;background:linear-gradient(135deg,rgba(255,240,226,.9),rgba(250,196,150,.75));border:2px solid rgba(255,214,170,.9);box-shadow:0 0 30px rgba(255,180,110,.6)}
+.te-dia.d1{top:52px;width:282px;height:282px;margin-left:-141px;border-radius:54px;
+  background:linear-gradient(135deg,rgba(255,255,255,.92) 0,rgba(255,246,238,.78) 45%,rgba(255,226,203,.7) 100%);
+  border:3px solid rgba(255,226,190,.95);
+  box-shadow:0 0 0 8px rgba(255,255,255,.35),0 0 0 9.5px rgba(246,190,140,.8),0 0 40px 6px rgba(255,190,130,.75),0 -6px 20px rgba(255,255,255,.9) inset,0 18px 40px rgba(244,140,70,.35) inset}
+.te-dia.d1::after{content:"";position:absolute;inset:14px;border-radius:46px;border:1.5px solid rgba(255,255,255,.85);
+  background:linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,0) 45%)}
+.te-sc{position:absolute;left:50%;top:104px;width:172px;margin-left:-86px;filter:drop-shadow(0 6px 6px rgba(120,40,20,.25))}
+.te-name{position:absolute;left:0;right:0;top:225px;margin:0;text-align:center;font:800 50px/.93 Manrope,"DM Sans",Arial,sans-serif;letter-spacing:-1.2px;color:#3a0f2e}
+/* ---------- tablet & phone: stacked, same order ---------- */
+@media (max-width: 999px){
+  .te-stage{height:auto}
+  .te-canvas{position:relative;width:auto;height:auto;transform:none;padding:34px 16px 40px}
+  .te-bg,.te-links{display:none}
+  .te-title{position:relative;top:0;font-size:clamp(32px,8vw,54px);margin-bottom:18px}
+  .te-title::before,.te-title::after{display:none}
+  .te-center{position:relative;left:50%;top:auto;margin:0 0 10px -218px;transform:scale(.72);transform-origin:50% 0;height:340px}
+  .te-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .te-panel{position:relative;left:auto!important;top:auto!important;width:auto!important;height:auto!important;padding:20px 18px 18px;border-radius:30px}
+  .te-badge{position:absolute;left:16px!important;top:14px!important;width:58px;height:58px}
+  .te-badge svg{width:30px;height:30px}
+  .te-div{display:none}
+  .te-panel h3{position:relative;left:auto!important;top:auto!important;margin:12px 0 18px 70px;font-size:23px;white-space:normal}
+  .te-row{position:relative;left:auto!important;top:auto!important;width:auto!important;height:auto!important;flex-wrap:wrap;margin-top:8px}
+  .te-tile{flex:1 1 84px!important;padding:12px 6px}
+  .te-tile span{font-size:13.5px}
+}
