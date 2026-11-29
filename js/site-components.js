@@ -108,6 +108,8 @@
     var src = first ? ' src="' : ' data-src="';
     var srcset = first ? ' srcset="' : ' data-srcset="';
     var img = '<picture class="hero-media">' +
+      // imagePhone = tall portrait photo (1080x2100) used on phones up to 600px wide
+      (slide.imagePhone ? '<source media="(max-width: 600px)"' + srcset + esc(slide.imagePhone) + '">' : "") +
       (slide.imageSmall ? '<source media="(max-width: 760px)"' + srcset + esc(slide.imageSmall) + '">' : "") +
       "<img" + src + esc(slide.image) + '" alt="' + esc(slide.imageAlt) + '" width="2400" height="1080"' +
       // focus = which part of the photo stays in view on phones, e.g. "84% center"

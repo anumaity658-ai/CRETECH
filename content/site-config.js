@@ -6290,6 +6290,7 @@ window.SITE_CONFIG = {
         "secondary": { "label": "Explore Services", "href": "services" },
         "image": "assets/images/hero/hero-1.jpg",
         "imageSmall": "assets/images/hero/hero-1-mobile.jpg",
+        "imagePhone": "assets/images/hero/hero-1-phone.jpg",
         "imageAlt": "Squared Creation services — website development, UI/UX design, SEO, content writing, Google Ads and graphics — around a smiling young woman working on a laptop",
         "focus": "84% center"
       },
@@ -6302,6 +6303,7 @@ window.SITE_CONFIG = {
         "secondary": { "label": "Explore Services", "href": "services" },
         "image": "assets/images/hero/hero-2.jpg",
         "imageSmall": "assets/images/hero/hero-2-mobile.jpg",
+        "imagePhone": "assets/images/hero/hero-2-phone.jpg",
         "imageAlt": "Young developer with headphones working at a desk, with glowing panels for website development, app development, UI/UX design, code and growth",
         "focus": "62% center",
         "zoomFrom": "right center"
@@ -6315,6 +6317,7 @@ window.SITE_CONFIG = {
         "secondary": { "label": "Explore Marketing Services", "href": "services" },
         "image": "assets/images/hero/hero-3.jpg",
         "imageSmall": "assets/images/hero/hero-3-mobile.jpg",
+        "imagePhone": "assets/images/hero/hero-3-phone.jpg",
         "imageAlt": "Glass globe with a rising orange growth arrow, a target, an SEO magnifying glass and Google, Instagram, Facebook and YouTube icons",
         "focus": "76% center"
       }
@@ -6710,7 +6713,7 @@ window.SITE_CONFIG = {
         "gradientTop": "#FFF6EE",
         "gradientBottom": "#FFE8D9"
       },
-      "eyebrow": "5. Why Choose Squared Creation?",
+      "eyebrow": "Why Choose Squared Creation?",
       "title": "A Practical Approach to *Every Project*",
       "text": "We take time to understand your needs and focus on work that makes sense for your project.\nEvery client has different requirements and we treat each project accordingly.",
       "visual": {

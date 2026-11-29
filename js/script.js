@@ -348,3 +348,21 @@
     });
   }
 })();
+
+// Phones: dots under the swipeable "Our Work" row on the homepage, showing which card is in view.
+window.addEventListener("load", function () {
+  var row = document.querySelector('body[data-page="home"] .wk-grid');
+  if (!row || row.children.length < 2) return;
+  var dots = document.createElement("div");
+  dots.className = "zm-dots";
+  dots.setAttribute("aria-hidden", "true");
+  for (var i = 0; i < row.children.length; i++) dots.appendChild(document.createElement("i"));
+  row.after(dots);
+  var mark = function () {
+    var c = row.scrollLeft + row.clientWidth / 2, k = 0, best = 1e9;
+    [].forEach.call(row.children, function (el, i) { var d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (d < best) { best = d; k = i; } });
+    [].forEach.call(dots.children, function (d, i) { d.classList.toggle("on", i === k); });
+  };
+  row.addEventListener("scroll", mark, { passive: true });
+  mark();
+});

@@ -2466,3 +2466,144 @@ a.wk-btn:hover { transform: translateY(-2px); }
   .te-tile{flex:1 1 84px!important;padding:12px 6px}
   .te-tile span{font-size:13.5px}
 }
+
+/* PHONE VIEW (max-width 600px): homepage keeps the desktop look, scaled to phone size.
+   Laptop and tablet are not affected. Footer rules apply on every page. */
+@media (max-width: 600px) {
+  /* HERO: like desktop - the photo fills the whole banner, text sits on the photo's empty wall */
+  body[data-page="home"] .hero-slider { display: block !important; height: auto !important; aspect-ratio: 1080 / 2100; max-height: none; }
+  body[data-page="home"] .hero-slide { position: absolute !important; inset: 0 !important; display: block !important; background: none !important; }
+  body[data-page="home"] .hero-media { position: absolute !important; inset: 0 !important; flex: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  body[data-page="home"] .hero-media::after { display: none !important; }
+  body[data-page="home"] .hero-media img { object-fit: cover; object-position: center bottom !important; transform-origin: center bottom !important; }
+  body[data-page="home"] .hero-slider.is-ready .hero-slide.is-active .hero-media img { transform: scale(1.03) !important; }
+  body[data-page="home"] .hero-content { position: absolute !important; left: 0 !important; right: 0 !important; top: 0 !important; width: auto !important; padding: 96px 6% 0 !important; }
+  body[data-page="home"] .hero-label { font-size: 11px !important; letter-spacing: .12em !important; }
+  body[data-page="home"] .hero-buttons { flex-wrap: nowrap !important; gap: 10px !important; }
+  body[data-page="home"] .hero-buttons a { padding-left: 10px !important; padding-right: 10px !important; font-size: 12px !important; gap: 6px !important; white-space: nowrap; }
+
+  /* SERVICES: desktop = 4 cards per row -> 2 per row, same glass cards */
+  body[data-page="home"] .home-services { padding: 34px 16px 70px !important; }
+  body[data-page="home"] .svc-head { gap: 14px !important; }
+  body[data-page="home"] .svc-head h2 { font-size: 27px !important; }
+  body[data-page="home"] .svc-head p { font-size: 13.5px !important; }
+  body[data-page="home"] .svc-all { padding: 10px 16px !important; font-size: 13px !important; }
+  body[data-page="home"] .svc-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+  body[data-page="home"] .svc-card { border-radius: 14px !important; }
+  body[data-page="home"] .svc-media { aspect-ratio: 1.45 / 1 !important; }
+  body[data-page="home"] .svc-body { grid-template-columns: auto 1fr !important; column-gap: 8px !important; align-items: center !important; padding: 10px 10px 40px 10px !important; }
+  body[data-page="home"] .svc-text { display: contents; }
+  body[data-page="home"] .svc-text h3, body[data-page="home"] .svc-text p { position: relative; z-index: 1; }
+  body[data-page="home"] .svc-icon { width: 20px !important; height: 20px !important; padding-right: 7px !important; }
+  body[data-page="home"] .svc-text h3 { margin: 0 !important; font-size: 13.5px !important; line-height: 1.12 !important; white-space: normal !important; }
+  body[data-page="home"] .svc-text p { grid-column: 1 / -1; margin-top: 7px !important; font-size: 11.5px !important; line-height: 1.32 !important; text-wrap: pretty; }
+  body[data-page="home"] .svc-arrow { width: 24px !important; height: 24px !important; right: 10px !important; bottom: 10px !important; border-width: 1.5px !important; }
+
+  /* OUR WORK: desktop = 3 project cards side by side -> same cards side by side, swipe */
+  body[data-page="home"] .wk-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px !important;
+    margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important; width: 100vw !important; max-width: none !important;
+    padding: 6px 16px 12px !important; scroll-padding: 0 16px; scrollbar-width: none; grid-template-columns: none !important; }
+  body[data-page="home"] .wk-grid::-webkit-scrollbar { display: none; }
+  body[data-page="home"] .wk-grid > * { flex: 0 0 84% !important; scroll-snap-align: start; margin: 0 !important; width: auto !important; }
+  body[data-page="home"] .wk-grid p { font-size: 13px !important; line-height: 1.5 !important; }
+  body[data-page="home"] .zm-dots { display: flex; justify-content: center; gap: 6px; margin: 6px 0 0; }
+  body[data-page="home"] .zm-dots i { width: 7px; height: 7px; border-radius: 9px; background: rgba(240, 120, 40, .25); transition: width .25s, background .25s; }
+  body[data-page="home"] .zm-dots i.on { width: 20px; background: #f07828; }
+
+  /* TECHNOLOGIES: desktop = emblem in the middle, 3 panels left + 3 right -> same two columns, emblem on top */
+  body[data-page="home"] .te-canvas { padding: 30px 10px 34px !important; }
+  body[data-page="home"] .te-title { font-size: 28px !important; margin-bottom: 6px !important; }
+  body[data-page="home"] .te-center { width: 480px !important; height: 500px !important; transform: scale(.44) !important; margin: 0 0 -276px -240px !important; }
+  body[data-page="home"] .te-grid { grid-template-columns: 1fr 1fr !important; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: 10px 8px !important; }
+  body[data-page="home"] .te-panel { padding: 10px 7px 8px !important; border-radius: 16px !important; }
+  body[data-page="home"] .te-badge { left: 8px !important; top: 8px !important; width: 30px !important; height: 30px !important; }
+  body[data-page="home"] .te-badge svg { width: 16px !important; height: 16px !important; }
+  body[data-page="home"] .te-panel h3 { margin: 2px 0 8px 34px !important; min-height: 30px; display: flex; align-items: center; font-size: 12.5px !important; line-height: 1.15 !important; }
+  body[data-page="home"] .te-row { gap: 4px !important; margin-top: 4px !important; }
+  body[data-page="home"] .te-tile { flex: 1 1 44px !important; padding: 7px 2px 6px !important; gap: 3px !important; border-radius: 9px !important; }
+  body[data-page="home"] .te-logo { width: 22px !important; height: 22px !important; }
+  body[data-page="home"] .te-logo--php, body[data-page="home"] .te-logo--woo { width: 36px !important; height: 21px !important; }
+  body[data-page="home"] .te-tile span { font-size: 9px !important; line-height: 1.1 !important; }
+
+  /* JOURNEY: desktop landscape cards (text left, person right) on the road photo -> same cards, smaller */
+  body[data-page="home"] .jr-stage { padding: 40px 16px 36px !important; }
+  body[data-page="home"] .jr-intro h2 { font-size: 30px !important; margin: 12px 0 12px !important; }
+  body[data-page="home"] .jr-text { font-size: 13.5px !important; line-height: 1.5 !important; }
+  body[data-page="home"] .jr-milestones { margin: 16px 0 16px !important; gap: 6px 8px !important; }
+  body[data-page="home"] .jr-pin-label, body[data-page="home"] .jr-pin[data-side] .jr-pin-label { padding: 5px 11px !important; font-size: 12px !important; }
+  body[data-page="home"] .jr-cards { gap: 12px !important; }
+  body[data-page="home"] .jr-card { min-height: 188px !important; border-radius: 16px !important; }
+  body[data-page="home"] .jr-copy { padding: 12px 0 46px 14px !important; }
+  body[data-page="home"] .jr-icon { width: 38px !important; height: 34px !important; border-radius: 10px !important; }
+  body[data-page="home"] .jr-copy h3 { margin: 8px 0 5px !important; font-size: 16px !important; }
+  body[data-page="home"] .jr-copy p { font-size: 12px !important; line-height: 1.38 !important; }
+  body[data-page="home"] .jr-card-cta { right: 10px !important; bottom: 10px !important; padding: 6px 9px 6px 12px !important; font-size: 11.5px !important; }
+
+  /* WHAT WE BUILD: desktop = 8 cards on a winding orange path with numbered markers -> 2 columns, markers on the path */
+  body[data-page="home"] .build .wb-stage { padding-bottom: 70px !important; }
+  body[data-page="home"] .wb-intro h2 { font-size: 27px !important; }
+  body[data-page="home"] .wb-text { font-size: 13.5px !important; }
+  body[data-page="home"] .wb-cards { grid-template-columns: 1fr 1fr !important; gap: 16px 22px !important; padding-left: 0 !important; margin-top: 26px !important; }
+  body[data-page="home"] .wb-cards::before { left: 50% !important; top: 10px !important; bottom: -40px !important; width: 4px !important; margin-left: -2px; }
+  body[data-page="home"] .wb-card { padding: 10px 10px 14px !important; border-radius: 16px !important; }
+  body[data-page="home"] .wb-card:nth-child(even) { transform: translateY(46px); }
+  body[data-page="home"] .wb-img { width: 74% !important; max-height: 64px !important; margin: 0 auto 6px !important; }
+  body[data-page="home"] .wb-num { top: 22px !important; width: 28px !important; height: 28px !important; font-size: 11.5px !important; border-width: 2px !important; z-index: 2; }
+  body[data-page="home"] .wb-card:nth-child(odd) .wb-num { left: auto !important; right: -26px !important; }
+  body[data-page="home"] .wb-card:nth-child(even) .wb-num { left: -26px !important; }
+  body[data-page="home"] .wb-card h3 { font-size: 13.5px !important; line-height: 1.15 !important; }
+  body[data-page="home"] .wb-bar { margin: 7px 0 !important; }
+  body[data-page="home"] .wb-card p { font-size: 11.5px !important; line-height: 1.38 !important; }
+
+  /* WHY CHOOSE: desktop = folder picture in the middle, 3 boxes left + 3 right -> same two columns */
+  body[data-page="home"] .wy-intro h2 { font-size: 27px !important; }
+  body[data-page="home"] .wy-text { font-size: 13.5px !important; }
+  body[data-page="home"] .wy-visual { width: 80% !important; margin: 4px auto 10px !important; display: block; }
+  body[data-page="home"] .wy-boxes { display: grid !important; grid-template-columns: 1fr 1fr !important; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: 10px 8px !important; }
+  body[data-page="home"] .wy-box { padding: 12px 10px !important; }
+  body[data-page="home"] .wy-box h3 { font-size: 13.5px !important; line-height: 1.15 !important; }
+  body[data-page="home"] .wy-bar { width: 36px !important; margin: 7px 0 !important; }
+  body[data-page="home"] .wy-box p { font-size: 11.5px !important; line-height: 1.38 !important; }
+
+  /* DIFFERENT: desktop = 4 cards in a row -> 2 x 2 */
+  body[data-page="home"] .df-title { font-size: 26px !important; }
+  body[data-page="home"] .df-cards { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  body[data-page="home"] .df-img { height: 112px !important; object-fit: cover; }
+  body[data-page="home"] .df-copy { padding: 10px 10px 14px !important; }
+  body[data-page="home"] .df-copy h3 { font-size: 14px !important; line-height: 1.15 !important; }
+  body[data-page="home"] .df-bar { width: 36px !important; margin: 7px 0 !important; }
+  body[data-page="home"] .df-copy p { font-size: 11.5px !important; line-height: 1.38 !important; }
+
+  /* PROCESS: desktop = 4 glass cards going up and down -> 2 x 2, same zig-zag */
+  body[data-page="home"] .fl-intro h2 { font-size: 27px !important; }
+  body[data-page="home"] .fl-text { font-size: 13.5px !important; }
+  body[data-page="home"] .fl-cards { grid-template-columns: 1fr 1fr !important; gap: 14px 10px !important; padding-left: 0 !important; margin-bottom: 44px !important; }
+  body[data-page="home"] .fl-cards::before, body[data-page="home"] .fl-num::before { display: none !important; }
+  body[data-page="home"] .fl-card { padding: 14px 12px 16px !important; }
+  body[data-page="home"] .fl-card:nth-child(even) { transform: translateY(40px); }
+  body[data-page="home"] .fl-num { font-size: 24px !important; }
+  body[data-page="home"] .fl-card h3 { font-size: 14.5px !important; line-height: 1.15 !important; }
+  body[data-page="home"] .fl-bar { width: 40px !important; margin: 8px 0 10px !important; }
+  body[data-page="home"] .fl-card p { font-size: 11.5px !important; line-height: 1.4 !important; }
+
+  /* FAQ: same glass rows, a bit tighter */
+  body[data-page="home"] .fx-intro h2 { font-size: 28px !important; }
+  body[data-page="home"] .fx-text { font-size: 13px !important; line-height: 1.25 !important; }
+  body[data-page="home"] .fx-num { font-size: 17px !important; }
+  body[data-page="home"] .fx-q { padding-top: 8px !important; padding-bottom: 8px !important; }
+
+  /* CTA */
+  body[data-page="home"] .cta h2 { font-size: 24px !important; }
+
+  /* FOOTER: desktop = 4 columns -> brand on top, Quick Links + Services side by side, Follow Us */
+  .ft-cols { display: grid !important; grid-template-columns: .8fr 1.2fr !important; gap: 22px 14px !important; }
+  .ft-brand, .ft-follow { grid-column: 1 / -1; }
+  .ft-logo img { width: 210px !important; height: auto !important; }
+  .ft-text { font-size: 13px !important; }
+  .ft-cols h3 { font-size: 16px !important; }
+  .ft-cols li, .ft-cols li a { font-size: 12.5px !important; }
+  .ft-quick ul, .ft-services ul { gap: 8px !important; }
+}
+
+.zm-dots { display: none; }
+@media (max-width: 600px) { body[data-page="home"] .zm-dots { display: flex; } }
