@@ -2648,3 +2648,81 @@ a.wk-btn:hover { transform: translateY(-2px); }
   body[data-page="home"] .hero-content { position: relative !important; top: auto !important; left: auto !important; right: auto !important; z-index: 2;
     margin-top: -36px !important; padding: 0 6% 18px !important; }
 }
+
+/* RESPONSIVE (all pages): keep the desktop composition on phones with readable sizes; footer text on small laptops. */
+
+/* ---------- Phones (up to 600px) ---------- */
+@media (max-width: 600px) {
+  /* SERVICES page: desktop 3 cards per row -> 2 per row (was 1 big card per screen) */
+  .svp-grid { gap: 12px !important; }
+  .svp-card, .svp-grid.last-2 .svp-card:nth-last-child(-n+2), .svp-grid.last-1 .svp-card:last-child {
+    width: calc((100% - 12px) / 2) !important; aspect-ratio: 292 / 340 !important; min-height: 0 !important; border-radius: 12px !important; }
+  .svp-body { left: 10px !important; right: 10px !important; bottom: 10px !important; }
+  .svp-go { width: 26px !important; height: 26px !important; right: 9px !important; bottom: 10px !important; }
+  .svp-body .svp-num { font-size: 11px !important; }
+  .svp-body h2 { font-size: 14px !important; line-height: 1.15 !important; }
+  .svp-body p { font-size: 11.5px !important; line-height: 1.35 !important; padding-right: 30px; }
+
+  /* PROCESS page: desktop 4 + 3 cards -> 2 per row (was 1 square card per screen) */
+  .pp-row, .pp-row-1, .pp-row-2 { gap: 12px !important; }
+  .pp-row-2 { margin-top: 12px !important; }
+  .pp-card, .pp-row-2 .pp-card { width: calc((100% - 12px) / 2) !important; aspect-ratio: 224 / 300 !important; }
+  .pp-card-body .pp-num { font-size: 16px !important; }
+  .pp-card-body h2 { font-size: 14px !important; line-height: 1.15 !important; }
+  .pp-card-body { left: 10px !important; right: 9px !important; bottom: 10px !important; }
+  .pp-card-body p { font-size: 11.5px !important; line-height: 1.35 !important; padding-right: 26px !important; }
+  .pp-go { width: 26px !important; height: 26px !important; }
+  /* the three points sit side by side, like desktop */
+  .pp-points { flex-direction: row !important; gap: 8px !important; }
+  .pp-point { flex: 1 1 0 !important; min-width: 0; padding: 10px 9px !important; }
+  .pp-point b { font-size: 12.5px !important; line-height: 1.2 !important; }
+  .pp-point span { font-size: 11.5px !important; line-height: 1.35 !important; }
+  .pp-faq-img { height: 220px !important; }
+
+  /* ABOUT page: the three icon points stay in one row with dividers, like desktop */
+  .ab-points { grid-template-columns: repeat(3, 1fr) !important; gap: 0 !important; }
+  .ab-points li { padding: 0 6px !important; }
+  .ab-points li + li { border-left: 1px solid rgba(25, 28, 29, .18) !important; }
+  .ab-points b { font-size: 12.5px !important; }
+
+  /* CONTACT page: 3 feature cards in one row, contact details 2 x 2, like desktop */
+  .ct-features { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+  .ct-features .ct-glass { flex-direction: column !important; align-items: center !important; text-align: center; padding: 12px 6px !important; gap: 8px !important; }
+  .ct-features .ct-glass h3 { font-size: 13px !important; line-height: 1.2 !important; }
+  .ct-features .ct-glass p { font-size: 11.5px !important; line-height: 1.35 !important; }
+  .ct-features .ct-glass > :first-child { width: 46px !important; height: 46px !important; flex: none !important; }
+  .ct-details { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  .ct-details .ct-glass { flex-direction: column !important; align-items: flex-start !important; padding: 12px 10px !important; gap: 8px !important; }
+  .ct-details .ct-glass h3 { font-size: 14px !important; }
+  .ct-details .ct-glass p, .ct-details .ct-glass a { font-size: 11.5px !important; line-height: 1.4 !important; }
+  .ct-details .ct-glass:nth-child(2) p { font-size: 10.6px !important; letter-spacing: -.01em; }
+  .ct-details .ct-glass > :first-child { width: 44px !important; height: 44px !important; flex: none !important; }
+
+  /* WEBSITE DEVELOPMENT page: 8 website types, desktop one row -> 4 per row (was 2) */
+  .wd-type-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 7px !important; }
+  .wd-type { padding: 10px 3px !important; min-height: 0 !important; }
+  .wd-type svg { width: 28px !important; height: 28px !important; }
+  .wd-type b { font-size: 11px !important; white-space: normal !important; text-align: center; }
+  /* body text the same size as the rest of the site */
+  [class^="wd-"] > p, .wd-intro-copy p, .wd-brand-copy p, .wd-resp-copy p, .wd-ux-copy p, .wd-info-copy p { font-size: 14.5px !important; line-height: 1.55 !important; }
+  .wd-q summary, .wd-q p { font-size: 14px !important; }
+  .osv-text { font-size: 12.5px !important; }
+
+  /* OTHER SERVICE pages (app, SEO, content...): body text the same size as the rest of the site */
+  .cv-t.tp { font-size: 14.5px !important; line-height: 1.55 !important; }
+  .cv-q summary { font-size: 14.5px !important; }
+  .cv-q p { font-size: 14px !important; }
+}
+
+/* ---------- Small laptops / landscape tablets (981-1200px): footer text was 10px ---------- */
+@media (min-width: 981px) and (max-width: 1200px) {
+  .ft-text, .ft-cols li, .ft-cols li a, .ft-cols li span, .ft-copy, .ft-legal a { font-size: 12.5px !important; }
+}
+@media (max-width: 600px) {
+  /* SERVICES cards: a slightly deeper shade at the bottom so the white text stays readable on the smaller cards */
+  .svp-card::before { background: linear-gradient(155deg, rgba(255,255,255,.22) 0%, transparent 40%), linear-gradient(0deg, rgba(36, 14, 34, .82) 0%, rgba(36, 14, 34, .5) 42%, transparent 68%) !important; }
+  /* WEBSITE DEVELOPMENT process: 5 steps, desktop one row -> 3 + 2 */
+  .wd-steps { gap: 8px !important; }
+  .wd-step { flex: 0 0 calc((100% - 16px) / 3) !important; }
+  .wd-step-arrow, .wd-steps > i, .wd-steps > svg { display: none !important; }
+}
