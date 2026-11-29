@@ -2733,3 +2733,10 @@ a.wk-btn:hover { transform: translateY(-2px); }
   .wd-step { flex: 0 0 calc((100% - 16px) / 3) !important; }
   .wd-step-arrow, .wd-steps > i, .wd-steps > svg { display: none !important; }
 }
+
+/* PHONE HERO spacing: text a little lower (towards the middle) on every slide; shorter intro lines keep clear of the picture.
+   Small phones keep the original offset so nothing leaves the banner. */
+@media (max-width: 600px) {
+  body[data-page="home"] .hero-content { padding-top: clamp(84px, calc(84px + (100vw - 340px) * .52), 110px) !important; }
+  body[data-page="home"] .hero-intro { max-width: 37vw !important; }
+}
