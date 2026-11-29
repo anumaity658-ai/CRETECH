@@ -2635,18 +2635,25 @@ a.wk-btn:hover { transform: translateY(-2px); }
     background: linear-gradient(180deg, rgba(253, 244, 235, 0), #fdf4eb); }
 }
 
-/* PHONE HERO (max-width 600px): the full phone photo is shown uncut, and the text sits
-   below it on the plain background (not on top of the photo). */
+/* PHONE HERO (max-width 600px): like the laptop banner - text on the left over the empty wall,
+   the picture's subject on the right. Phone pictures are 1080 x 1620; the empty floor at the bottom is cut off. */
 @media (max-width: 600px) {
-  body[data-page="home"] .hero-slider { display: grid !important; height: auto !important; aspect-ratio: auto !important; background: #fdf4eb !important; }
+  body[data-page="home"] .hero-slider { display: block !important; height: auto !important; aspect-ratio: 1080 / 1480 !important; background: #f2c9b0 !important; }
   body[data-page="home"] .hero-slider::before { display: none !important; }
-  body[data-page="home"] .hero-slide { position: relative !important; inset: auto !important; grid-area: 1 / 1; display: flex !important; flex-direction: column !important; }
-  body[data-page="home"] .hero-media { position: relative !important; inset: auto !important; display: block; width: 100%; aspect-ratio: 1080 / 2100; overflow: hidden; }
-  body[data-page="home"] .hero-media img { position: static !important; display: block; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center bottom !important; transform: none !important; }
-  body[data-page="home"] .hero-media::after { content: "" !important; display: block !important; position: absolute !important; left: 0; right: 0; bottom: 0; top: auto !important; height: 110px; z-index: 1;
+  body[data-page="home"] .hero-slide { position: absolute !important; inset: 0 !important; display: block !important; }
+  body[data-page="home"] .hero-media { position: absolute !important; inset: 0 !important; }
+  body[data-page="home"] .hero-media img { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center top !important; transform: none !important; }
+  body[data-page="home"] .hero-media::after { content: "" !important; display: block !important; position: absolute !important; left: 0; right: 0; bottom: 0; top: auto !important; height: 70px; z-index: 1;
     background: linear-gradient(180deg, rgba(253, 244, 235, 0), #fdf4eb) !important; }
-  body[data-page="home"] .hero-content { position: relative !important; top: auto !important; left: auto !important; right: auto !important; z-index: 2;
-    margin-top: -36px !important; padding: 0 6% 18px !important; }
+  body[data-page="home"] .hero-content { position: absolute !important; z-index: 2; top: 0 !important; left: 0 !important; right: auto !important; width: 55% !important; margin: 0 !important; padding: 84px 0 0 6% !important; }
+  body[data-page="home"] .hero-label { font-size: 10px !important; letter-spacing: .1em !important; }
+  body[data-page="home"] .hero-line { font-size: 25px !important; line-height: 1.08 !important; white-space: normal !important; }
+  body[data-page="home"] .hero-script { font-size: 44px !important; }
+  body[data-page="home"] .hero-intro { width: auto !important; min-height: 0 !important; }
+  body[data-page="home"] .hero-intro { margin-top: 8px !important; font-size: 12.5px !important; line-height: 1.42 !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  body[data-page="home"] .hero-buttons { flex-direction: column !important; align-items: flex-start !important; flex-wrap: nowrap !important; gap: 8px !important; margin-top: 14px !important; }
+  body[data-page="home"] .hero-buttons a { padding: 9px 13px !important; font-size: 12px !important; white-space: nowrap; }
+  body[data-page="home"] .hero-stats { display: none !important; }
 }
 
 /* RESPONSIVE (all pages): keep the desktop composition on phones with readable sizes; footer text on small laptops. */
