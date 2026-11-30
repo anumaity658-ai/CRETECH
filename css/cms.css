@@ -2740,3 +2740,6 @@ a.wk-btn:hover { transform: translateY(-2px); }
   body[data-page="home"] .hero-content { padding-top: clamp(84px, calc(84px + (100vw - 340px) * .52), 110px) !important; }
   body[data-page="home"] .hero-intro { max-width: 37vw !important; }
 }
+
+/* Hero story animation layer (js/hero-story.js) drawn over the hero photos */
+.hm-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
