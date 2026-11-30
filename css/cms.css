@@ -2869,3 +2869,6 @@ a.wk-btn:hover { transform: translateY(-2px); }
   .hab-panel::before { left: clamp(10px, 1vw, 16px); }
   .hab-panel::after { right: clamp(10px, 1vw, 16px); }
 }
+
+/* About illustration animation layer (js/about-story.js) */
+.abx-canvas { position: absolute; z-index: 1; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 13%, #000 87%, transparent 100%), linear-gradient(180deg, transparent 0, #000 11%, #000 85%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 13%, #000 87%, transparent 100%), linear-gradient(180deg, transparent 0, #000 11%, #000 85%, transparent 100%); mask-composite: intersect; }

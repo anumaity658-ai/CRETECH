@@ -101,16 +101,18 @@
   var MAXC = Math.max.apply(null, CHARS);
   // types the code so it fills the whole screen: the last line "// live" sits at the very bottom
   var drawCode = function (g, sc, t, speed) {
-    var p = sc.pane, typed = Math.min(TOTAL, Math.floor(t / (speed || 34)));
+    var T = sc.codeT, p = T ? { x: 0, y: 0, w: T.w, h: T.h } : sc.pane, typed = Math.min(TOTAL, Math.floor(t / (speed || 34)));
     var pad = p.h * .035, lh = (p.h - pad * 2) / CODE.length, fs = Math.min(lh / 1.2, (p.w - pad * 2) / (MAXC * .6));
-    g.save(); rr(g, p, 6); g.fillStyle = "rgba(16,12,26,.94)"; g.fill(); g.clip();
-    g.font = "600 " + fs + "px Consolas, 'Courier New', monospace"; g.textBaseline = "middle";
+    g.save();
+    if (T) { g.translate(T.x, T.y); g.transform(1, T.b, T.c, 1, 0, 0); g.beginPath(); g.rect(0, 0, T.w, T.h); g.clip(); }
+    else { rr(g, p, 6); g.fillStyle = "rgba(16,12,26,.94)"; g.fill(); g.clip(); }
+    g.font = "800 " + fs + "px Consolas, 'Courier New', monospace"; g.textBaseline = "middle"; g.lineWidth = fs * .06; g.lineJoin = "round";
     var left = typed, cx = p.x + pad, cy = p.y + pad + lh / 2;
     for (var li = 0; li < CODE.length && left > 0; li++) {
       var x = p.x + pad, y = p.y + pad + lh * (li + .5);
       for (var pi = 0; pi < CODE[li].length && left > 0; pi++) {
         var txt = CODE[li][pi][0].slice(0, left); left -= txt.length;
-        g.fillStyle = COL[CODE[li][pi][1]]; g.shadowColor = COL[CODE[li][pi][1]]; g.shadowBlur = 6; g.fillText(txt, x, y); x += g.measureText(txt).width;
+        g.fillStyle = g.strokeStyle = COL[CODE[li][pi][1]]; g.shadowColor = "rgba(10,6,18,.9)"; g.shadowBlur = 4; g.strokeText(txt, x, y); g.fillText(txt, x, y); x += g.measureText(txt).width;
       }
       cx = x; cy = y;
     }
@@ -167,6 +169,7 @@
 
 
   /* ================= extra positions for styles B and C ================= */
+  S[2].d.codeT = { x: 1258, y: 398, w: 114, h: 226, b: -.02, c: -.2 }; S[2].p.codeT = { x: 737, y: 1172, w: 94, h: 168, b: -.06, c: -.27 };
   S[2].d.preview = R(1300, 383, 1493, 528); S[2].d.keys = R(1121, 646, 1402, 676);
   S[2].p.preview = R(803, 1172, 948, 1310); S[2].p.keys = R(580, 1390, 850, 1425);
   S[3].d.globe = [1680, 440]; S[3].p.globe = [770, 880];
