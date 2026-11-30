@@ -2892,3 +2892,5 @@ a.wk-btn:hover { transform: translateY(-2px); }
   font: 700 11.5px/1 var(--font-body); color: #fff; background: rgba(20, 16, 14, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: opacity .3s; }
 .wk-card:hover .wk-view::after { opacity: 0; }
 @media (hover: none) { .wk-view::after { display: none; } }
+.wk-view.wk-still .wk-page { height: 100%; object-fit: cover; object-position: top; }
+.wk-view.wk-still::after { display: none; }

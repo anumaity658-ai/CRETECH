@@ -334,10 +334,13 @@
       var l = p.link || {}, ext = /^https?:/i.test(l.href || "");
       var btn = l.label ? (l.href ? '<a class="wk-btn" href="' + link(l.href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(l.label) + "</a>"
         : '<span class="wk-btn">' + esc(l.label) + "</span>") : "";
+      // whole-page picture: scrollImage, or the same file with "-full" (work/x.jpg -> work/x-full.jpg);
+      // if that file is missing the normal screenshot is shown instead (data-still)
+      var full = p.scrollImage || (/assets\/images\/work\/[a-z0-9-]+\.jpg$/.test(p.image || "") ? p.image.replace(/\.jpg$/, "-full.jpg") : "");
       return '<article class="wk-card">' +
         '<div class="wk-browser"><div class="wk-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(p.url) + "</span></div>" +
-        (p.scrollImage
-          ? '<div class="wk-view"><img class="wk-page" src="' + esc(p.scrollImage) + '" alt="' + esc(p.title) + ' website" loading="lazy" decoding="async"></div>'
+        (full
+          ? '<div class="wk-view"><img class="wk-page" src="' + esc(full) + '" data-still="' + esc(image(p.image, 1200)) + '" alt="' + esc(p.title) + ' website" loading="lazy" decoding="async"></div>'
           : '<img src="' + esc(image(p.image, 1200)) + '" alt="' + esc(p.title) + ' website" loading="lazy" decoding="async">') + "</div>" +
         '<div class="wk-body"><p class="wk-kind">' + esc(p.kind) + "</p><h3>" + esc(p.title) + '</h3><p class="wk-desc">' + esc(p.text) + "</p>" +
         '<p class="wk-did">' + esc(s.doneLabel) + '</p><ul class="wk-tags">' + (p.done || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +

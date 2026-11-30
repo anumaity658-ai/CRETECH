@@ -28,8 +28,11 @@
     }
     [].forEach.call(document.querySelectorAll(".wk-view"), function (view) {
       var card = view.closest(".wk-card"), page = view.querySelector(".wk-page");
-      if (!card || !page || reduce) return;
-      var dist = function () { return Math.max(0, page.offsetHeight - view.clientHeight); };
+      if (!card || !page) return;
+      // no whole-page picture on the server: show the normal screenshot, no scrolling
+      page.addEventListener("error", function () { if (page.dataset.still && page.src.indexOf(page.dataset.still) < 0) { page.src = page.dataset.still; view.classList.add("wk-still"); } });
+      if (reduce) return;
+      var dist = function () { return view.classList.contains("wk-still") ? 0 : Math.max(0, page.offsetHeight - view.clientHeight); };
       var to = function (y, ms) { page.style.transition = "transform " + ms + "ms cubic-bezier(.45,.05,.35,1)"; page.style.transform = "translateY(" + (-y) + "px)"; };
       var time = function () { return 8000; }; // whole page in 8 seconds: calm and readable
       var down = function () { to(dist(), time()); }, up = function () { to(0, 1100); };
