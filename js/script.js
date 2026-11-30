@@ -34,6 +34,7 @@
     var h = data.home;
     var heroHtml = C.heroSlider(h.heroSlides, h.heroStats);
 
+    var about = C.homeAbout(h.aboutSection);
     var services = C.homeServices(h.servicesSection, data.services);
 
     var work = C.homeWork(h.workSection);
@@ -45,7 +46,7 @@
     var process = C.homeFlow(h.processFlow, "flow-process");
     var faqSection = C.homeFaq(h.faqSection);
 
-    return heroHtml + services + work + tech + journey + build + why + different + process + faqSection + C.cta(data);
+    return heroHtml + about + services + work + tech + journey + build + why + different + process + faqSection + C.cta(data);
   };
 
   pages.services = function () {

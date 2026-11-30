@@ -2743,3 +2743,104 @@ a.wk-btn:hover { transform: translateY(-2px); }
 
 /* Hero story animation layer (js/hero-story.js) drawn over the hero photos */
 .hm-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- Home: About block under the hero (homeAbout in js/site-components.js) ----------
+   Laptop: illustration left (~35%), text right; benefits glass panel + button below on the right.
+   Tablet: same two columns, panel full width. Phone: label, heading, picture, text, benefits stacked. */
+.home-about {
+  --hab-brown: #572319; --hab-ink: #28201d; --hab-o: #f36a12; --hab-o2: #c4410f;
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(26px, 2.6vw, 52px) 0 clamp(80px, 8vw, 150px);
+  background:
+    radial-gradient(ellipse 26% 52% at 18% 42%, rgba(253, 228, 212, .95), rgba(253, 236, 226, .6) 55%, transparent 80%),
+    radial-gradient(ellipse 40% 50% at 90% 10%, rgba(255, 255, 255, .8), transparent 70%),
+    linear-gradient(180deg, #fff7f1 0%, #fdeee3 60%, #fce9dc 100%);
+}
+.hab-waves { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(90px, 13vw, 240px); }
+.hab-in { position: relative; max-width: 1560px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 56px); }
+.hab-top { display: grid; grid-template-columns: 35fr 65fr; gap: clamp(16px, 2.4vw, 46px); align-items: center; }
+.hab-visual img {
+  display: block; width: 100%; height: auto; object-fit: contain;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 13%, #000 87%, transparent 100%), linear-gradient(180deg, transparent 0, #000 11%, #000 85%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, transparent 0, #000 13%, #000 87%, transparent 100%), linear-gradient(180deg, transparent 0, #000 11%, #000 85%, transparent 100%);
+          mask-composite: intersect;
+}
+.hab-copy { min-width: 0; }
+.hab-label {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 clamp(8px, .8vw, 14px);
+  font: 800 clamp(11.5px, .9vw, 16px)/1 var(--font-head); letter-spacing: .06em; text-transform: uppercase; color: var(--hab-brown);
+}
+.hab-label::before, .hab-label::after { content: ""; flex: 0 1 clamp(40px, 7vw, 120px); height: 1px; background: rgba(87, 35, 25, .35); }
+.hab-copy h2 { margin: 0; font: 400 clamp(28px, 3.1vw, 58px)/1.08 "DM Serif Display", Georgia, "Times New Roman", serif; letter-spacing: -.01em; color: var(--hab-brown); }
+.hab-copy h2 em { font-style: normal; color: var(--hab-o); }
+.hab-copy p { margin: 0; font-size: clamp(14px, 1.02vw, 18.5px); line-height: 1.5; color: var(--hab-ink); }
+.hab-intro { margin-top: clamp(10px, 1vw, 16px) !important; max-width: 64em; }
+.hab-highlight {
+  display: inline-block; margin: clamp(12px, 1.1vw, 18px) 0 !important; padding: .3em 1em .34em;
+  border-radius: 40px; border: 1px solid rgba(255, 255, 255, .7);
+  background: linear-gradient(90deg, rgba(249, 196, 160, .75), rgba(252, 225, 206, .55) 70%, rgba(253, 233, 220, .3));
+  box-shadow: 0 6px 16px rgba(220, 120, 60, .12);
+  font: italic 800 clamp(17px, 1.7vw, 31px)/1.2 var(--font-head) !important; letter-spacing: -.015em; color: #9c2a10 !important;
+}
+.hab-paras { display: flex; flex-direction: column; gap: clamp(10px, .9vw, 15px); max-width: 64em; }
+.hab-tagline { margin-top: clamp(12px, 1.2vw, 20px) !important; font: italic 800 clamp(15px, 1.25vw, 22px)/1.35 var(--font-head) !important; color: #a8310f !important; }
+
+.hab-bottom { margin: clamp(14px, 1.6vw, 30px) 0 0 24%; }
+.hab-btitle { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.4vw, 24px); margin: 0 0 clamp(14px, 1.4vw, 24px);
+  font: 800 clamp(16px, 1.55vw, 28px)/1.15 var(--font-head); letter-spacing: .01em; text-transform: uppercase; color: var(--hab-brown); text-align: center; }
+.hab-btitle em { font-style: normal; color: var(--hab-o); }
+.hab-btitle b { font: inherit; }
+.hab-btitle span { flex: 0 1 clamp(30px, 6vw, 110px); height: 1.5px; background: rgba(87, 35, 25, .45); }
+.hab-row { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 28px); }
+.hab-panel {
+  flex: 1; display: grid; grid-template-columns: repeat(3, 1fr);
+  padding: clamp(14px, 1.4vw, 26px) 0; border-radius: clamp(14px, 1.2vw, 20px);
+  background: linear-gradient(160deg, rgba(255, 252, 248, .55), rgba(255, 238, 226, .38));
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, .75); box-shadow: 0 14px 34px rgba(205, 115, 55, .14), inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.hab-benefit { padding: 0 clamp(14px, 1.5vw, 28px); }
+.hab-benefit + .hab-benefit { border-left: 1px solid rgba(87, 35, 25, .12); }
+.hab-benefit h3 { margin: 0 0 clamp(6px, .6vw, 10px); font: 800 clamp(14px, 1.02vw, 18px)/1.25 var(--font-head); color: var(--hab-brown); }
+.hab-benefit h3 span { color: var(--hab-o); }
+.hab-benefit p { margin: 0; font-size: clamp(13px, .86vw, 15.5px); line-height: 1.5; color: #3b302b; }
+.hab-btn {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: clamp(12px, 1vw, 17px) clamp(18px, 1.6vw, 28px); border-radius: 8px;
+  background: linear-gradient(160deg, rgba(255, 246, 238, .7), rgba(253, 228, 210, .55));
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(243, 106, 18, .45); box-shadow: 0 10px 24px rgba(205, 110, 50, .16), inset 0 1px 0 rgba(255, 255, 255, .8);
+  font: 800 clamp(14px, 1.05vw, 18.5px)/1 var(--font-head); color: var(--hab-brown); white-space: nowrap; transition: transform .2s, box-shadow .2s, background .2s;
+}
+.hab-btn svg { width: 1.15em; height: 1.15em; color: var(--hab-o2); transition: transform .2s; }
+.hab-btn:hover { transform: translateY(-2px); background: rgba(255, 240, 228, .85); box-shadow: 0 14px 28px rgba(205, 110, 50, .22); }
+.hab-btn:hover svg { transform: translateX(3px); }
+
+@media (max-width: 1100px) {
+  .hab-top { grid-template-columns: 40fr 60fr; }
+  .hab-bottom { margin-left: 0; }
+  .hab-row { flex-direction: column; align-items: center; }
+  .hab-panel { width: 100%; }
+}
+@media (max-width: 760px) {
+  .home-about { padding-top: 28px; }
+  .hab-top { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .hab-copy { display: contents; }
+  .hab-label { order: 1; margin-left: auto; margin-right: auto; }
+  .hab-copy h2 { order: 2; text-align: center; font-size: clamp(27px, 7.4vw, 36px); }
+  .hab-visual { order: 3; width: min(100%, 440px); margin: 6px auto 0; }
+  .hab-intro { order: 4; margin-top: 6px !important; }
+  .hab-highlight { order: 5; align-self: flex-start; font-size: 18px !important; }
+  .hab-paras { order: 6; }
+  .hab-tagline { order: 7; }
+  .hab-copy p { font-size: 15px; line-height: 1.55; }
+  .hab-btitle { font-size: 17px; }
+  .hab-btitle span { flex-basis: 24px; }
+  .hab-panel { grid-template-columns: 1fr; padding: 4px 0; }
+  .hab-benefit { padding: 16px 18px; }
+  .hab-benefit + .hab-benefit { border-left: 0; border-top: 1px solid rgba(87, 35, 25, .12); }
+  .hab-benefit h3 { font-size: 16px; }
+  .hab-benefit p { font-size: 14px; }
+  .hab-btn { width: 100%; max-width: 360px; font-size: 15px; }
+}

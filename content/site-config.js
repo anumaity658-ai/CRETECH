@@ -6322,6 +6322,28 @@ window.SITE_CONFIG = {
         "focus": "76% center"
       }
     ],
+    "aboutSection": {
+      "_note": "About block right under the hero banner. image = the illustration on the left (any size, it is shown whole). *word* = orange.",
+      "image": "assets/images/about-home/about-visual.jpg",
+      "imageAlt": "Squared Creation: websites, apps, SEO, ads, social media and design brought together",
+      "label": "About Squared Creation",
+      "title": "Your Digital Work. *One Creative Team.*",
+      "intro": "A business needs more than just an online presence. It needs a website that represents its work. A design that people notice. Content that explains its services and marketing that helps it reach the right people.",
+      "highlight": "At Squared Creation, we bring these things together.",
+      "paragraphs": [
+        "We work on websites and mobile apps. We create designs and write content that gives your business a clear voice. We also help businesses build their online presence through SEO, Google Ads and social media marketing.",
+        "Every project starts with a conversation. We take time to understand your business and your requirements before getting started. Our team stays connected with you during the work. From the first discussion to the final delivery, you know everything about your project.",
+        "We believe good digital work should look right and work right. It should also make your business easier to connect with."
+      ],
+      "tagline": "One team. Creative thinking. Digital work that feels right for your business.",
+      "benefitsTitle": "A Better Way to *Work Together*",
+      "benefits": [
+        { "title": "Everything in One Place", "text": "Websites, apps, designs, content and digital marketing. Get the services you need from one team instead of managing different people for every task." },
+        { "title": "Clear Work. Clear Communication.", "text": "We discuss the work and cost before starting. You stay informed about the progress and know what is happening at every stage." },
+        { "title": "Built Around Your Business", "text": "Your business has its own goals and needs. We plan each project around your requirements instead of using the same ready-made approach for everyone." }
+      ],
+      "button": { "label": "Know More About Us", "href": "about" }
+    },
     "servicesSection": {
       "title": "What We Can Do *for You*",
       "text": "From building websites and mobile applications to creating your online presence, we provide technical and digital services under one roof.",

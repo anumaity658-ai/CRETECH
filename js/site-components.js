@@ -194,6 +194,45 @@
       '<span class="circle-arrow" aria-hidden="true">↗</span></div></a>';
   }
 
+  /* ---------- Homepage About block (right under the hero) ----------
+     Left: the illustration (home.aboutSection.image, replaceable in the admin, shown whole).
+     Right: label, heading, paragraphs, highlight strip, tagline. Below: three benefits in one glass panel + button. */
+  function homeAbout(section) {
+    if (!section || !section.title) return "";
+    var paras = (section.paragraphs || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+    var benefits = (section.benefits || []).map(function (b, i) {
+      return '<div class="hab-benefit"><h3><span>' + ("0" + (i + 1)).slice(-2) + ".</span> " + esc(b.title) + "</h3><p>" + esc(b.text) + "</p></div>";
+    }).join("");
+    var btn = section.button && section.button.label
+      ? '<a class="hab-btn" href="' + link(section.button.href) + '">' + esc(section.button.label) +
+        ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' : "";
+    var visual = section.image ? '<div class="hab-visual"><img src="' + esc(section.image) + '" alt="' + esc(section.imageAlt || "") + '" loading="lazy" decoding="async"></div>' : "";
+    return '<section class="home-about">' +
+      '<svg class="hab-waves" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true"><defs>' +
+        '<linearGradient id="habW1" x1="0" x2="1"><stop offset="0" stop-color="#f9c9a6"/><stop offset=".5" stop-color="#fde4d2"/><stop offset="1" stop-color="#f7b98f"/></linearGradient>' +
+        '<linearGradient id="habW2" x1="0" x2="1"><stop offset="0" stop-color="#f47a2c"/><stop offset=".45" stop-color="#f9a56a" stop-opacity=".7"/><stop offset="1" stop-color="#f36a12"/></linearGradient>' +
+        '<linearGradient id="habW3" x1="0" x2="1"><stop offset="0" stop-color="#fff7f1" stop-opacity=".9"/><stop offset="1" stop-color="#fde9dc" stop-opacity=".95"/></linearGradient></defs>' +
+        '<path d="M0 150C220 90 420 200 700 160S1180 60 1600 120V260H0Z" fill="url(#habW1)" opacity=".75"/>' +
+        '<path d="M0 205C260 150 520 235 820 200S1300 130 1600 175V260H0Z" fill="url(#habW2)" opacity=".85"/>' +
+        '<path d="M0 232C300 200 600 255 900 228S1350 196 1600 215V260H0Z" fill="url(#habW3)"/>' +
+        '<path d="M0 150C220 90 420 200 700 160S1180 60 1600 120" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></svg>' +
+      '<div class="hab-in">' +
+        '<div class="hab-top">' + visual +
+          '<div class="hab-copy">' +
+            (section.label ? '<p class="hab-label">' + esc(section.label) + "</p>" : "") +
+            "<h2>" + rich(section.title) + "</h2>" +
+            (section.intro ? '<p class="hab-intro">' + esc(section.intro) + "</p>" : "") +
+            (section.highlight ? '<p class="hab-highlight">' + esc(section.highlight) + "</p>" : "") +
+            '<div class="hab-paras">' + paras + "</div>" +
+            (section.tagline ? '<p class="hab-tagline">' + esc(section.tagline) + "</p>" : "") +
+          "</div>" +
+        "</div>" +
+        (benefits ? '<div class="hab-bottom">' +
+          (section.benefitsTitle ? '<h3 class="hab-btitle"><span aria-hidden="true"></span><b>' + rich(section.benefitsTitle) + '</b><span aria-hidden="true"></span></h3>' : "") +
+          '<div class="hab-row"><div class="hab-panel">' + benefits + "</div>" + btn + "</div></div>" : "") +
+      "</div></section>";
+  }
+
   /* ---------- Homepage "What We Can Do for You" section ---------- */
 
   // Orange outline icons for the homepage service cards (24x24 grid, coloured by CSS)
@@ -1220,7 +1259,7 @@
   window.SiteComponents = {
     esc: esc, rich: rich, link: link, image: image, button: button, brand: brand,
     header: header, footer: footer, heroSlider: heroSlider, subHero: subHero, sectionHeading: sectionHeading,
-    serviceCard: serviceCard, homeServices: homeServices, homeWork: homeWork, homeTech: homeTech, homeJourney: homeJourney, homeBuild: homeBuild, homeWhy: homeWhy, homeDifferent: homeDifferent, homeFlow: homeFlow, homeFaq: homeFaq, aboutPage: aboutPage, servicesPage: servicesPage, processPage: processPage, contactPage: contactPage, serviceHero: serviceHero, serviceLanding: serviceLanding, serviceCanvas: serviceCanvas, otherServices: otherServices, plainCard: plainCard, faqItem: faqItem, processSteps: processSteps,
+    serviceCard: serviceCard, homeAbout: homeAbout, homeServices: homeServices, homeWork: homeWork, homeTech: homeTech, homeJourney: homeJourney, homeBuild: homeBuild, homeWhy: homeWhy, homeDifferent: homeDifferent, homeFlow: homeFlow, homeFaq: homeFaq, aboutPage: aboutPage, servicesPage: servicesPage, processPage: processPage, contactPage: contactPage, serviceHero: serviceHero, serviceLanding: serviceLanding, serviceCanvas: serviceCanvas, otherServices: otherServices, plainCard: plainCard, faqItem: faqItem, processSteps: processSteps,
     cta: cta, notice: notice
   };
 })();

@@ -37,6 +37,7 @@ function form_pages(): array
     return [
         'home' => [
             'hero' => [['home', 'heroSlides'], 'Hero Slider', 'The big sliding banner at the top.'],
+            'about' => [['home', 'aboutSection'], 'About (under the banner)', 'Illustration, heading, paragraphs, three points and button.'],
             'services' => [['home', 'servicesSection'], 'Our Services', 'Service cards under the banner.'],
             'work' => [['home', 'workSection'], 'Our Work', 'The project cards.'],
             'journey' => [['home', 'journeySection'], 'Our Journey', 'Who we work with.'],
