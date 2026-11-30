@@ -330,7 +330,10 @@
   function homeWork(section) {
     if (!section || !(section.projects || []).length) return "";
     var s = section;
-    var cards = s.projects.map(function (p) {
+    // the site itself is never shown as one of its own projects
+    var self = String(location.hostname || "").replace(/^www./, "");
+    var list = s.projects.filter(function (p) { return !self || String(p.url || "").replace(/^www./, "") !== self; });
+    var cards = list.map(function (p) {
       var l = p.link || {}, ext = /^https?:/i.test(l.href || "");
       var btn = l.label ? (l.href ? '<a class="wk-btn" href="' + link(l.href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(l.label) + "</a>"
         : '<span class="wk-btn">' + esc(l.label) + "</span>") : "";
@@ -349,7 +352,7 @@
     var b = s.button || {};
     return '<section class="wk-sec"><div class="wk-wrap"><div class="wk-head"><div><p class="wk-eyebrow">' + esc(s.eyebrow) + "</p><h2>" + rich(s.title) + '</h2><p class="wk-lead">' + esc(s.text) + "</p></div>" +
       (b.label ? '<a class="wk-btn wk-ghost" href="' + link(b.href) + '">' + esc(b.label) + "</a>" : "") + "</div>" +
-      '<div class="wk-grid">' + cards + "</div></div></section>";
+      '<div class="wk-grid" style="--wk-n:' + Math.min(3, list.length) + '">' + cards + "</div></div></section>";
   }
 
   function homeJourney(section) {

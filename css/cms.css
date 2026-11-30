@@ -2894,3 +2894,6 @@ a.wk-btn:hover { transform: translateY(-2px); }
 @media (hover: none) { .wk-view::after { display: none; } }
 .wk-view.wk-still .wk-page { height: 100%; object-fit: cover; object-position: top; }
 .wk-view.wk-still::after { display: none; }
+
+/* Our Work: as many columns as projects (2 projects = 2 wide cards), max 3 */
+@media (min-width: 981px) { .wk-grid { grid-template-columns: repeat(var(--wk-n, 3), 1fr); gap: 32px; } }

@@ -6387,16 +6387,6 @@ window.SITE_CONFIG = {
           "url": "hindu.international",
           "link": { "label": "View Live Website ↗", "href": "https://hindu.international/" },
           "done": ["UI/UX Design", "Website Development", "Admin Panel", "Testing", "SEO: On-page · Off-page · Technical", "Social Media Marketing", "Content Writing", "Images & Graphics"]
-        },
-        {
-          "kind": "Our Own Website",
-          "title": "Squared Creation",
-          "text": "The website you are on right now is our own brand, Squared Creation. Every part of it from the UI/UX design and page layouts to the admin panel structure, content, images and graphics was planned and create by us. Squared Creation reflects creativity, technology and thoughtful digital solutions all in one platform. We bring the same vision, commitment and responsibility to every project we create for our clients.",
-          "image": "assets/images/work/squared-creation.jpg",
-          "scrollImage": "assets/images/work/squared-creation-full.jpg",
-          "url": "squaredcreation.com",
-          "link": { "label": "You Are Here ✓", "href": "" },
-          "done": ["UI/UX Design", "Website Development", "Admin Panel", "Testing", "SEO: On-page · Off-page · Technical", "Social Media Marketing", "Content Writing", "Images & Graphics"]
         }
       ]
     },
