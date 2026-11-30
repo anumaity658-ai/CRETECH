@@ -2872,3 +2872,23 @@ a.wk-btn:hover { transform: translateY(-2px); }
 
 /* About illustration animation layer (js/about-story.js) */
 .abx-canvas { position: absolute; z-index: 1; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 13%, #000 87%, transparent 100%), linear-gradient(180deg, transparent 0, #000 11%, #000 85%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 13%, #000 87%, transparent 100%), linear-gradient(180deg, transparent 0, #000 11%, #000 85%, transparent 100%); mask-composite: intersect; }
+
+/* Home "What We Can Do": cards come in from a soft 3D tilt (js/home-fx.js adds .sx-on / .sx-in);
+   on hover the card tilts to the mouse and a warm light follows it. */
+.sx-on .home-services .svc-grid { perspective: 1100px; }
+.sx-on .home-services .svc-card { position: relative; opacity: 0; filter: blur(6px); transform: rotateX(18deg) translateY(30px); transform-origin: 50% 100%;
+  transition: opacity .8s ease var(--d), filter .8s ease var(--d), transform .9s cubic-bezier(.2, .8, .2, 1) var(--d); }
+.sx-on .home-services .svc-card.sx-in { opacity: 1; filter: none; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.sx-on .home-services .svc-card.sx-in:hover { transition: transform .15s ease-out, box-shadow .3s; box-shadow: 0 26px 46px rgba(170, 95, 40, .28); }
+.sx-light { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .3s; mix-blend-mode: soft-light;
+  background: radial-gradient(circle 160px at var(--mx, 50%) var(--my, 50%), rgba(255, 230, 200, .55), transparent 70%); }
+.home-services .svc-card:hover .sx-light { opacity: 1; }
+.sx-on .home-services .svc-card:hover .svc-icon { filter: drop-shadow(0 0 6px rgba(255, 140, 40, .9)); }
+
+/* Home "Our Work": the whole website (scrollImage) inside the 16:10 browser window; it scrolls on hover */
+.wk-view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #fff; }
+.wk-browser .wk-view .wk-page { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: fill; will-change: transform; }
+.wk-view::after { content: "\2195  Hover to explore"; position: absolute; right: 10px; bottom: 10px; padding: 6px 11px; border-radius: 20px;
+  font: 700 11.5px/1 var(--font-body); color: #fff; background: rgba(20, 16, 14, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: opacity .3s; }
+.wk-card:hover .wk-view::after { opacity: 0; }
+@media (hover: none) { .wk-view::after { display: none; } }

@@ -1,0 +1,41 @@
+// Homepage effects (laptop + phone; nothing moves for "reduce motion"):
+// - What We Can Do: cards come in sharp from a soft 3D tilt; on hover a card tilts to the mouse and a warm light follows it.
+// - Our Work: the whole website scrolls slowly inside the browser frame while the card is hovered (on phones when it comes into view).
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, touch = matchMedia("(hover: none)").matches;
+  var onView = function (els, cb, th) {
+    if (!("IntersectionObserver" in window)) { els.forEach(cb); return; }
+    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { cb(e.target); io.unobserve(e.target); } }); }, { threshold: th || .15 });
+    els.forEach(function (e) { io.observe(e); });
+  };
+  var start = function () {
+    var cards = [].slice.call(document.querySelectorAll(".home-services .svc-card"));
+    if (cards.length && !reduce) {
+      document.documentElement.classList.add("sx-on");
+      cards.forEach(function (c, i) {
+        c.style.setProperty("--d", (i % 4) * 90 + Math.floor(i / 4) * 120 + "ms");
+        var sh = document.createElement("span"); sh.className = "sx-light"; sh.setAttribute("aria-hidden", "true"); c.appendChild(sh);
+        if (!touch) {
+          c.addEventListener("pointermove", function (e) {
+            var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+            c.style.setProperty("--rx", ((.5 - y) * 10).toFixed(2) + "deg"); c.style.setProperty("--ry", ((x - .5) * 12).toFixed(2) + "deg");
+            c.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+          });
+          c.addEventListener("pointerleave", function () { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
+        }
+      });
+      onView(cards, function (c) { c.classList.add("sx-in"); });
+    }
+    [].forEach.call(document.querySelectorAll(".wk-view"), function (view) {
+      var card = view.closest(".wk-card"), page = view.querySelector(".wk-page");
+      if (!card || !page || reduce) return;
+      var dist = function () { return Math.max(0, page.offsetHeight - view.clientHeight); };
+      var to = function (y, ms) { page.style.transition = "transform " + ms + "ms cubic-bezier(.45,.05,.35,1)"; page.style.transform = "translateY(" + (-y) + "px)"; };
+      var time = function () { return 8000; }; // whole page in 8 seconds: calm and readable
+      var down = function () { to(dist(), time()); }, up = function () { to(0, 1100); };
+      if (touch) onView([card], function () { var loop = function () { down(); setTimeout(function () { up(); setTimeout(loop, 1800); }, time() + 1400); }; loop(); }, .5);
+      else { card.addEventListener("pointerenter", down); card.addEventListener("pointerleave", up); }
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

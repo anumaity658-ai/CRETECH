@@ -6361,7 +6361,7 @@ window.SITE_CONFIG = {
       ]
     },
     "workSection": {
-      "_note": "Our Work section (after What We Can Do for You). Each project: image, url (shown in the browser bar), href, kind, title, text, done (chips), button. Leave href empty for no link.",
+      "_note": "Our Work section (after What We Can Do for You). Each project: image, scrollImage (the whole page as one tall picture, 960 px wide, it scrolls inside the card on hover), url (shown in the browser bar), href, kind, title, text, done (chips), button. Leave href empty for no link.",
       "eyebrow": "Our Work",
       "title": "Real Projects, *Built End to End*",
       "text": "Websites we planned, designed, wrote and developed from start to finish.",
@@ -6373,6 +6373,7 @@ window.SITE_CONFIG = {
           "title": "National Detectives",
           "text": "A complete website for a private detective agency in India. The purpose of the website is to provide people with investigation services from corporate and personal investigations to surveillance services, with complete confidentiality. We handled the entire project, including website design and development, admin panel, SEO optimisation and social media management.",
           "image": "assets/images/work/national-detectives.jpg",
+          "scrollImage": "assets/images/work/national-detectives-full.jpg",
           "url": "nationaldetectives.in",
           "link": { "label": "View Live Website ↗", "href": "https://nationaldetectives.in/" },
           "done": ["UI/UX Design", "Website Development", "Admin Panel", "Testing", "SEO: On-page · Off-page · Technical", "Social Media Marketing", "Content Writing", "Images & Graphics"]
@@ -6382,6 +6383,7 @@ window.SITE_CONFIG = {
           "title": "Hindu.International",
           "text": "Hindu.International is a digital spiritual website that connects people with Hindu traditions, religious practices and spiritual services. It providing Hindu rituals and religious services virtually while also promoting donation initiatives and spiritual awareness. We handled the project end to end, including website design and development, admin panel, content writing, SEO, digital promotion and social media marketing.",
           "image": "assets/images/work/hindu-international.jpg",
+          "scrollImage": "assets/images/work/hindu-international-full.jpg",
           "url": "hindu.international",
           "link": { "label": "View Live Website ↗", "href": "https://hindu.international/" },
           "done": ["UI/UX Design", "Website Development", "Admin Panel", "Testing", "SEO: On-page · Off-page · Technical", "Social Media Marketing", "Content Writing", "Images & Graphics"]
@@ -6391,6 +6393,7 @@ window.SITE_CONFIG = {
           "title": "Squared Creation",
           "text": "The website you are on right now is our own brand, Squared Creation. Every part of it from the UI/UX design and page layouts to the admin panel structure, content, images and graphics was planned and create by us. Squared Creation reflects creativity, technology and thoughtful digital solutions all in one platform. We bring the same vision, commitment and responsibility to every project we create for our clients.",
           "image": "assets/images/work/squared-creation.jpg",
+          "scrollImage": "assets/images/work/squared-creation-full.jpg",
           "url": "squaredcreation.com",
           "link": { "label": "You Are Here ✓", "href": "" },
           "done": ["UI/UX Design", "Website Development", "Admin Panel", "Testing", "SEO: On-page · Off-page · Technical", "Social Media Marketing", "Content Writing", "Images & Graphics"]

@@ -336,7 +336,9 @@
         : '<span class="wk-btn">' + esc(l.label) + "</span>") : "";
       return '<article class="wk-card">' +
         '<div class="wk-browser"><div class="wk-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(p.url) + "</span></div>" +
-        '<img src="' + esc(image(p.image, 1200)) + '" alt="' + esc(p.title) + ' website" loading="lazy" decoding="async"></div>' +
+        (p.scrollImage
+          ? '<div class="wk-view"><img class="wk-page" src="' + esc(p.scrollImage) + '" alt="' + esc(p.title) + ' website" loading="lazy" decoding="async"></div>'
+          : '<img src="' + esc(image(p.image, 1200)) + '" alt="' + esc(p.title) + ' website" loading="lazy" decoding="async">') + "</div>" +
         '<div class="wk-body"><p class="wk-kind">' + esc(p.kind) + "</p><h3>" + esc(p.title) + '</h3><p class="wk-desc">' + esc(p.text) + "</p>" +
         '<p class="wk-did">' + esc(s.doneLabel) + '</p><ul class="wk-tags">' + (p.done || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
         btn + "</div></article>";
