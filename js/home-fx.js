@@ -35,8 +35,13 @@
       var dist = function () { return view.classList.contains("wk-still") ? 0 : Math.max(0, page.offsetHeight - view.clientHeight); };
       var to = function (y, ms) { page.style.transition = "transform " + ms + "ms cubic-bezier(.45,.05,.35,1)"; page.style.transform = "translateY(" + (-y) + "px)"; };
       var time = function () { return 8000; }; // whole page in 8 seconds: calm and readable
-      var down = function () { to(dist(), time()); }, up = function () { to(0, 1100); };
-      if (touch) onView([card], function () { var loop = function () { down(); setTimeout(function () { up(); setTimeout(loop, 1800); }, time() + 1400); }; loop(); }, .5);
+      // going down takes 8 s; going back up takes 3 s. A click on the picture switches direction.
+      var atBottom = false, loopTimer = null;
+      var down = function () { atBottom = true; view.classList.add("wk-down"); to(dist(), time()); };
+      var up = function () { atBottom = false; view.classList.remove("wk-down"); to(0, 3000); };
+      view.style.cursor = "pointer";
+      view.addEventListener("click", function () { clearTimeout(loopTimer); if (atBottom) up(); else down(); });
+      if (touch) onView([card], function () { var loop = function () { down(); loopTimer = setTimeout(function () { up(); loopTimer = setTimeout(loop, 3800); }, time() + 1400); }; loop(); }, .5);
       else { card.addEventListener("pointerenter", down); card.addEventListener("pointerleave", up); }
     });
   };

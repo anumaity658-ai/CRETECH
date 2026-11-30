@@ -2897,3 +2897,8 @@ a.wk-btn:hover { transform: translateY(-2px); }
 
 /* Our Work: as many columns as projects (2 projects = 2 wide cards), max 3 */
 @media (min-width: 981px) { .wk-grid { grid-template-columns: repeat(var(--wk-n, 3), 1fr); gap: 32px; } }
+/* Our Work hint: "click to go up" while the page has scrolled down */
+.wk-view.wk-down::after { content: "\2191  Click to go up"; opacity: 1 !important; }
+@media (hover: none) { .wk-view.wk-down::after { display: block; } }
+/* sharper text in the scrolling page pictures */
+.wk-browser .wk-view .wk-page { image-rendering: -webkit-optimize-contrast; }
