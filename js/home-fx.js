@@ -62,6 +62,20 @@
     cards.forEach(function (c, i) { c.addEventListener("mouseenter", function () { light(i); }); });
     st.addEventListener("mouseleave", function () { light(-1); });
   };
-  var startAll = function () { start(); journey(); };
+  // What We Build: the 3D objects float softly (CSS); hover / tap a card and its object pops up.
+  // Every few seconds a soft light runs along the orange line from 01 to the flag.
+  var build = function () {
+    var st = document.querySelector(".build .wb-stage"); if (!st) return;
+    var cards = [].slice.call(st.querySelectorAll(".wb-card"));
+    cards.forEach(function (c, i) { c.style.setProperty("--i", i);
+      c.addEventListener("click", function () { cards.forEach(function (o) { if (o !== c) o.classList.remove("wb-pop"); }); c.classList.toggle("wb-pop"); }); });
+    var svg = st.querySelector(".wb-path"), main = svg && svg.querySelectorAll("path[d]")[1];
+    if (reduce || !main || !main.animate) return;
+    var L = main.getTotalLength(), run = main.cloneNode(); run.setAttribute("class", "wb-run"); run.removeAttribute("stroke");
+    run.style.strokeDasharray = "110 " + (L + 110); main.parentNode.insertBefore(run, main.nextSibling);
+    var anim = run.animate([{ strokeDashoffset: 110 }, { strokeDashoffset: -L, offset: .5 }, { strokeDashoffset: -L }], { duration: 7000, iterations: Infinity, delay: 1500 });
+    if ("IntersectionObserver" in window) { anim.pause(); new IntersectionObserver(function (e) { if (e[0].isIntersecting) anim.play(); else anim.pause(); }).observe(st); }
+  };
+  var startAll = function () { start(); journey(); build(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startAll); else startAll();
 })();
