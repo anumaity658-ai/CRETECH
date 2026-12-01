@@ -6407,7 +6407,7 @@ window.SITE_CONFIG = {
       "cards": [
         {
           "icon": "globe", "title": "For Every\nIndustry",
-          "text": "Every industry has different digital needs. From healthcare and education to retail and e-commerce, we provide websites, applications, design and digital solutions suited to different types of work.",
+          "text": "Every industry has different digital needs. From healthcare and education to retail and e-commerce, we build solutions that fit your work.",
           "image": "assets/images/journey/industry.jpg", "imageAlt": "Glowing globe with healthcare, education, e-commerce, travel and hospitality icons above a laptop",
           "cta": { "label": "Get Started", "href": "contact" },
           "box": { "x": 63, "y": 563, "w": 425, "h": 292 }, "photoAt": 58.6
