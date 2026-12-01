@@ -76,6 +76,21 @@
     var anim = run.animate([{ strokeDashoffset: 110 }, { strokeDashoffset: -L, offset: .5 }, { strokeDashoffset: -L }], { duration: 7000, iterations: Infinity, delay: 1500 });
     if ("IntersectionObserver" in window) { anim.pause(); new IntersectionObserver(function (e) { if (e[0].isIntersecting) anim.play(); else anim.pause(); }).observe(st); }
   };
-  var startAll = function () { start(); journey(); build(); };
+  // Why Choose Us (laptop): when the section comes into view the lines draw out from the centre picture
+  // to each box one by one, then the box appears.
+  var why = function () {
+    var st = document.querySelector(".wy-stage"), svg = st && st.querySelector(".wy-lines");
+    if (!svg || reduce || matchMedia("(max-width: 980px)").matches || !("IntersectionObserver" in window)) return;
+    var all = [].slice.call(svg.querySelectorAll("path"));
+    var mains = all.filter(function (p) { return !p.getAttribute("opacity"); }), glows = all.filter(function (p) { return p.getAttribute("opacity"); });
+    [].forEach.call(st.querySelectorAll(".wy-box"), function (b, i) { b.style.setProperty("--i", i); });
+    all.forEach(function (p) { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+    st.classList.add("wy-fx");
+    var io = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; io.disconnect(); st.classList.add("wy-go");
+      mains.forEach(function (p, i) { [p, glows[i]].forEach(function (q) { if (q) { q.style.transition = "stroke-dashoffset 1s ease " + (i * .35) + "s"; q.style.strokeDashoffset = 0; } }); });
+    }, { threshold: .3 });
+    io.observe(st);
+  };
+  var startAll = function () { start(); journey(); build(); why(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startAll); else startAll();
 })();
