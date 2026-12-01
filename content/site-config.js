@@ -6410,7 +6410,7 @@ window.SITE_CONFIG = {
           "text": "Every industry has different digital needs. From healthcare and education to retail and e-commerce, we provide websites, applications, design and digital solutions suited to different types of work.",
           "image": "assets/images/journey/industry.jpg", "imageAlt": "Glowing globe with healthcare, education, e-commerce, travel and hospitality icons above a laptop",
           "cta": { "label": "Get Started", "href": "contact" },
-          "box": { "x": 63, "y": 558, "w": 425, "h": 312 }, "photoAt": 61
+          "box": { "x": 63, "y": 563, "w": 425, "h": 292 }, "photoAt": 58.6
         },
         {
           "icon": "user", "title": "For Individuals &\nFreelancers",
