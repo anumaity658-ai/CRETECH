@@ -91,6 +91,12 @@
     }, { threshold: .3 });
     io.observe(st);
   };
-  var startAll = function () { start(); journey(); build(); why(); };
+  // Home About: the thin rail on the left starts where the first paragraph starts.
+  var aboutRail = function () {
+    var copy = document.querySelector(".home-about .hab-copy"), intro = copy && copy.querySelector(".hab-intro"); if (!intro) return;
+    var set = function () { copy.style.setProperty("--rt", intro.offsetTop + 4 + "px"); };
+    set(); addEventListener("load", set); addEventListener("resize", set);
+  };
+  var startAll = function () { start(); journey(); build(); why(); aboutRail(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startAll); else startAll();
 })();
