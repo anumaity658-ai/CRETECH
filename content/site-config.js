@@ -6728,7 +6728,7 @@ window.SITE_CONFIG = {
         "gradientTop": "#FFF6EE",
         "gradientBottom": "#FFE8D9"
       },
-      "eyebrow": "Why Choose Us?",
+      "eyebrow": "Why Choose Us",
       "title": "A Practical Approach to *Every Project*",
       "text": "We take time to understand your needs and focus on work that makes sense for your project.\nEvery client has different requirements and we treat each project accordingly.",
       "visual": {
