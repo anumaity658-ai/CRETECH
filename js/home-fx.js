@@ -45,5 +45,23 @@
       else { card.addEventListener("pointerenter", down); card.addEventListener("pointerleave", up); }
     });
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  // Journey: the road pins become one step line under the text (01 Learn ... 05 Achieve).
+  // Hover / tap a step or a card: that card lights up, the others go soft.
+  var journey = function () {
+    var st = document.querySelector(".jr-stage"); if (!st || st.querySelector(".jr-steps")) return;
+    var pins = [].slice.call(st.querySelectorAll(".jr-pin")), cards = [].slice.call(st.querySelectorAll(".jr-card"));
+    if (!pins.length) return;
+    var bar = document.createElement("ol"); bar.className = "jr-steps";
+    bar.innerHTML = pins.map(function (p, i) { var l = p.querySelector(".jr-pin-label"), n = l ? l.textContent.replace(/^\s*\d+\s*/, "").trim() : "";
+      return '<li class="jr-step"><span>' + String(i + 1).padStart(2, "0") + "</span><b>" + n + "</b></li>"; }).join("");
+    (st.querySelector(".jr-intro") || st).appendChild(bar); st.classList.add("jr-steps-on");
+    var steps = [].slice.call(bar.children);
+    var light = function (i) { cards.forEach(function (c, k) { c.classList.toggle("jr-lit", k === i); c.classList.toggle("jr-soft", i > -1 && k !== i); });
+      steps.forEach(function (s, k) { s.classList.toggle("on", k === i); }); };
+    steps.forEach(function (s, i) { s.addEventListener("mouseenter", function () { light(i); }); s.addEventListener("click", function () { light(i); }); });
+    cards.forEach(function (c, i) { c.addEventListener("mouseenter", function () { light(i); }); });
+    st.addEventListener("mouseleave", function () { light(-1); });
+  };
+  var startAll = function () { start(); journey(); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startAll); else startAll();
 })();

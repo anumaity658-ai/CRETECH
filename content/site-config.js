@@ -6406,11 +6406,11 @@ window.SITE_CONFIG = {
       ],
       "cards": [
         {
-          "icon": "graduation", "title": "For Students &\nGraduates",
-          "text": "Build your personal portfolio, showcase your projects, create a professional online identity or discuss your own website and application ideas.",
-          "image": "assets/images/journey/students.jpg", "imageAlt": "Smiling student holding an orange notebook",
+          "icon": "globe", "title": "For Every\nIndustry",
+          "text": "Every industry has different digital needs. From healthcare and education to retail and e-commerce, we provide websites, applications, design and digital solutions suited to different types of work.",
+          "image": "assets/images/journey/industry.jpg", "imageAlt": "Glowing globe with healthcare, education, e-commerce, travel and hospitality icons above a laptop",
           "cta": { "label": "Get Started", "href": "contact" },
-          "box": { "x": 63, "y": 563, "w": 425, "h": 292 }, "photoAt": 58.6
+          "box": { "x": 63, "y": 558, "w": 425, "h": 312 }, "photoAt": 61
         },
         {
           "icon": "user", "title": "For Individuals &\nFreelancers",

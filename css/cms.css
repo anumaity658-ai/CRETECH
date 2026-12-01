@@ -2902,3 +2902,26 @@ a.wk-btn:hover { transform: translateY(-2px); }
 @media (hover: none) { .wk-view.wk-down::after { display: block; } }
 /* sharper text in the scrolling page pictures */
 .wk-browser .wk-view .wk-page { image-rendering: -webkit-optimize-contrast; }
+
+/* Journey: the road pins are replaced by one clean step line under the text.
+   Hover / tap a step (or a card) and its card lights up, the others go soft. */
+.jr-stage.jr-steps-on .jr-milestones { display: none !important; }
+.jr-card { transition: opacity .4s, transform .4s, box-shadow .4s; }
+.jr-card.jr-lit { transform: translateY(-6px); box-shadow: 0 0 0 3px #f47721, 0 22px 40px rgba(244, 119, 33, .3); }
+.jr-card.jr-soft { opacity: .5; }
+.jr-steps { position: relative; display: flex; justify-content: space-between; list-style: none; margin: 16px 0 0; padding: 0; max-width: 440px; }
+.jr-steps::before { content: ""; position: absolute; left: 14px; right: 14px; top: 11px; height: 2px; background: linear-gradient(90deg, #ffc58f, #f47721); }
+.jr-step { position: relative; display: flex; align-items: center; gap: 5px; padding-right: 6px; border-radius: 20px; background: rgba(255, 248, 242, .95); cursor: pointer; }
+.jr-step span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: 800 10px/1 var(--font-body, sans-serif); color: #f47721; background: #fff; border: 2px solid #f47721; transition: .3s; }
+.jr-step b { font: 700 12.5px/1 var(--font-body, sans-serif); color: #3a2a20; transition: color .3s; }
+.jr-step.on span, .jr-step:hover span { color: #fff; background: #f47721; box-shadow: 0 0 0 5px rgba(244, 119, 33, .2); }
+.jr-step.on b { color: #f47721; }
+@media (max-width: 980px) { .jr-steps { max-width: none; } .jr-step b { font-size: 11.5px; } }
+/* laptop: the step line scales with the canvas, so it never touches the first card */
+@media (min-width: 981px) {
+  .jr-steps { margin-top: .8vw; max-width: 30.5vw; }
+  .jr-steps::before { top: .76vw; }
+  .jr-step { gap: .35vw; }
+  .jr-step span { width: 1.53vw; height: 1.53vw; min-width: 18px; min-height: 18px; font-size: max(.7vw, 9px); }
+  .jr-step b { font-size: max(.87vw, 10.5px); }
+}
