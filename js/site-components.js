@@ -748,11 +748,11 @@
 
   // The banner (hero) picture of a card's own detail page, so each card shows the same picture as its banner.
   function serviceBanner(href, services) {
-    var m = /^\/?services\/([a-z0-9-]+)\/?$/.exec(String(href || ""));
-    if (!m) return "";
+    // card link: new address "website-development-services" or the old "services/website-development"
+    var h = String(href || "").replace(/^\/+|\/+$/g, ""), m = /^services\/([a-z0-9-]+)$/.exec(h);
     for (var i = 0; i < (services || []).length; i++) {
       var s = services[i];
-      if (s.slug === m[1]) return s.heroImage || (s.page && s.page.hero && s.page.hero.image) || (s.hero && s.hero.image) || "";
+      if (m ? s.slug === m[1] : svcPath(s.slug) === h) return s.heroImage || (s.page && s.page.hero && s.page.hero.image) || (s.hero && s.hero.image) || "";
     }
     return "";
   }
