@@ -3036,3 +3036,9 @@ a.wk-btn:hover { transform: translateY(-2px); }
 .wd-q summary, .cv-q summary { height: auto !important; min-height: 52px !important; padding-top: 8px !important; padding-bottom: 8px !important; line-height: 1.3 !important; }
 .pp-faq-list summary { display: flex; align-items: center; min-height: 52px; }
 .wd-faq-col, .cv-faq-col, .pp-faq-list { row-gap: 11px !important; }
+
+/* SERVICE pages, phones: the process steps row (sliding boxes) keeps its own text size so the text stays inside the boxes
+   (the bigger phone body-text size above was making it spill out) */
+@media (max-width: 600px) {
+  .cv-grp .cv-t.tp { font-size: calc(var(--fs) * var(--k, 1) * var(--u)) !important; line-height: calc(var(--lh) * var(--u)) !important; }
+}
