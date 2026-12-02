@@ -26,18 +26,22 @@ function seo_meta(array $route, array $data): array
     $meta = $pages[$route['page']] ?? $pages['home'] ?? [];
     $title = (string) ($meta['title'] ?? $data['site']['name'] ?? '');
     $description = (string) ($meta['description'] ?? '');
+    $keywords = (string) ($meta['keywords'] ?? '');
     $image = (string) ($data['seo']['image'] ?? '');
 
     if ($route['service'] !== null) {
         $service = $route['service'];
-        $title = ($service['seoTitle'] ?? '') ?: $service['title'] . ' | ' . ($data['site']['name'] ?? '');
+        $title = ($service['seoTitle'] ?? '') ?: $service['title'] . ' Services | ' . ($data['site']['name'] ?? '');
         $description = ($service['seoDescription'] ?? '') ?: ($service['summary'] ?? $service['short'] ?? '');
-        $image = (string) ($service['image'] ?? $image);
+        $keywords = (string) ($service['seoKeywords'] ?? '');
+        // share picture: the service banner (what the page shows first)
+        $image = (string) (($service['page']['hero']['image'] ?? '') ?: ($service['image'] ?? $image));
     }
 
     return [
         'title' => seo_strip_markup($title),
         'description' => seo_strip_markup($description),
+        'keywords' => seo_strip_markup($keywords),
         'canonical' => absolute_url($route['path']),
         'image' => $image !== '' ? seo_image($image) : '',
         'type' => $route['page'] === 'home' ? 'website' : 'article',
@@ -55,46 +59,90 @@ function seo_schema(array $route, array $data): array
     ), static fn ($url) => str_starts_with($url, 'http')));
 
     $locationParts = array_map('trim', explode(',', (string) ($site['location'] ?? '')));
+    $serviceList = array_values(array_filter($data['services'] ?? [], static fn ($s) => !empty($s['slug']) && empty($s['draft'])));
+    $plain = static fn ($t) => seo_strip_markup(str_replace("\n", ' ', (string) $t));
+
+    // the business: a professional service company (local business type) in Noida, serving all of India
     $organization = array_filter([
-        '@type' => 'Organization',
+        '@type' => ['Organization', 'ProfessionalService'],
         '@id' => $home . '#organization',
         'name' => $site['name'] ?? '',
         'url' => $home,
+        'logo' => !empty($site['logo']) ? absolute_url((string) $site['logo']) : null,
+        'image' => !empty($data['seo']['image']) ? seo_image((string) $data['seo']['image']) : null,
+        'description' => $plain($site['footerText'] ?? ''),
+        'slogan' => $site['tagline'] ?? null,
         'email' => $site['email'] ?? null,
         'telephone' => $site['phone'] ?? null,
+        'priceRange' => '₹₹',
         'address' => count($locationParts) > 1 ? [
             '@type' => 'PostalAddress',
             'addressLocality' => $locationParts[0],
-            'addressCountry' => end($locationParts),
+            'addressRegion' => 'Uttar Pradesh',
+            'addressCountry' => 'IN',
+        ] : null,
+        'areaServed' => ['@type' => 'Country', 'name' => 'India'],
+        'contactPoint' => !empty($site['email']) ? [
+            '@type' => 'ContactPoint', 'contactType' => 'customer service', 'email' => $site['email'],
+            'telephone' => $site['phone'] ?? null, 'areaServed' => 'IN', 'availableLanguage' => ['English', 'Hindi'],
+        ] : null,
+        'knowsAbout' => array_map(static fn ($s) => $plain($s['title']), $serviceList) ?: null,
+        'hasOfferCatalog' => $serviceList ? [
+            '@type' => 'OfferCatalog', 'name' => 'Digital and technical services',
+            'itemListElement' => array_map(static fn ($s) => [
+                '@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $plain($s['title']), 'url' => absolute_url(service_path((string) $s['slug']))],
+            ], $serviceList),
         ] : null,
         'sameAs' => $sameAs ?: null,
     ]);
 
     $graph = [$organization];
+    $graph[] = ['@type' => 'WebSite', '@id' => $home . '#website', 'name' => $site['name'] ?? '', 'url' => $home, 'inLanguage' => 'en-IN', 'publisher' => ['@id' => $home . '#organization']];
 
+    // the page itself (About / Contact get their own page types)
+    $meta = seo_meta($route, $data);
+    if ($route['status'] === 200) {
+        $graph[] = [
+            '@type' => ['about' => 'AboutPage', 'contact' => 'ContactPage', 'services' => 'CollectionPage'][$route['page']] ?? 'WebPage',
+            '@id' => $meta['canonical'] . '#webpage', 'url' => $meta['canonical'], 'name' => $meta['title'], 'description' => $meta['description'],
+            'inLanguage' => 'en-IN', 'isPartOf' => ['@id' => $home . '#website'], 'about' => ['@id' => $home . '#organization'],
+        ];
+    }
+
+    // questions and answers shown on the page -> FAQ rich results
+    $faqs = [];
     if ($route['page'] === 'home') {
-        $graph[] = ['@type' => 'WebSite', '@id' => $home . '#website', 'name' => $site['name'] ?? '', 'url' => $home, 'publisher' => ['@id' => $home . '#organization']];
-        $faqs = $data['home']['faq']['items'] ?? [];
-        if ($faqs) {
-            $graph[] = [
-                '@type' => 'FAQPage',
-                'mainEntity' => array_map(static fn ($f) => [
-                    '@type' => 'Question',
-                    'name' => $f['q'],
-                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
-                ], $faqs),
-            ];
-        }
+        $faqs = $data['home']['faqSection']['items'] ?? $data['home']['faq']['items'] ?? [];
+    } elseif ($route['page'] === 'process') {
+        $faqs = $data['processPage']['faq']['items'] ?? [];
+    } elseif ($route['service'] !== null) {
+        $faqs = $route['service']['page']['faq']['items'] ?? [];
+    }
+    $faqs = array_values(array_filter($faqs, static fn ($f) => !empty($f['q']) && !empty($f['a'])));
+    if ($faqs) {
+        $graph[] = [
+            '@type' => 'FAQPage',
+            'mainEntity' => array_map(static fn ($f) => [
+                '@type' => 'Question',
+                'name' => $plain($f['q']),
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $plain($f['a'])],
+            ], $faqs),
+        ];
     }
 
     if ($route['service'] !== null) {
-        $graph[] = [
+        $graph[] = array_filter([
             '@type' => 'Service',
-            'name' => $route['service']['title'],
-            'description' => $route['service']['summary'] ?? '',
+            '@id' => absolute_url($route['path']) . '#service',
+            'name' => $plain($route['service']['title']),
+            'serviceType' => $plain($route['service']['title']),
+            'description' => $meta['description'],
             'url' => absolute_url($route['path']),
+            'image' => $meta['image'] ?: null,
             'provider' => ['@id' => $home . '#organization'],
-        ];
+            'areaServed' => ['@type' => 'Country', 'name' => 'India'],
+            'audience' => ['@type' => 'BusinessAudience', 'audienceType' => 'Startups, small businesses, companies and individuals'],
+        ]);
     }
 
     if ($route['page'] !== 'home' && $route['status'] === 200) {
@@ -123,8 +171,11 @@ function seo_head(array $route, array $data): string
     $tags = [
         '<title>' . h($m['title']) . '</title>',
         '<meta name="description" content="' . h($m['description']) . '">',
-        '<meta name="robots" content="' . h($m['robots']) . '">',
+        '<meta name="robots" content="' . h($m['robots'] === 'index, follow' ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : $m['robots']) . '">',
     ];
+    if (($m['keywords'] ?? '') !== '') {
+        $tags[] = '<meta name="keywords" content="' . h($m['keywords']) . '">';
+    }
     if ($route['status'] === 200) {
         $tags[] = '<link rel="canonical" href="' . h($m['canonical']) . '">';
     }
@@ -133,7 +184,10 @@ function seo_head(array $route, array $data): string
     $tags[] = '<meta property="og:title" content="' . h($m['title']) . '">';
     $tags[] = '<meta property="og:description" content="' . h($m['description']) . '">';
     $tags[] = '<meta property="og:url" content="' . h($m['canonical']) . '">';
+    $tags[] = '<meta property="og:locale" content="en_IN">';
     $tags[] = '<meta name="twitter:card" content="summary_large_image">';
+    $tags[] = '<meta name="twitter:title" content="' . h($m['title']) . '">';
+    $tags[] = '<meta name="twitter:description" content="' . h($m['description']) . '">';
     if ($m['image'] !== '') {
         $tags[] = '<meta property="og:image" content="' . h($m['image']) . '">';
         $tags[] = '<meta name="twitter:image" content="' . h($m['image']) . '">';
