@@ -3020,7 +3020,8 @@ a.wk-btn:hover { transform: translateY(-2px); }
   --fq-g: url("../assets/images/faq/faq-row-1.png");
   overflow: visible !important; background: none !important; box-shadow: none !important; border-radius: 0 !important;
   border-width: 0 !important; border-style: solid !important; border-color: transparent !important;
-  border-image-source: var(--fq-g); border-image-slice: 30 40 fill; border-image-width: 18px 24px; border-image-outset: 7px; border-image-repeat: stretch;
+  border-image-source: var(--fq-g); border-image-slice: 30 40 fill; border-image-width: 18px 24px; border-image-outset: 10px; border-image-repeat: stretch;
+  clip-path: inset(0 round 14px); /* the picture's white outer glow is cut off: on these peach backgrounds it showed as a white frame */
 }
 .pp-faq-list details summary, .pp-faq-list details[open] summary { background: none !important; }
 .wd-q:nth-child(8n+1), .cv-q:nth-child(8n+1), .pp-faq-list details:nth-child(8n+1) { --fq-g: url("../assets/images/faq/faq-row-1.png"); }
