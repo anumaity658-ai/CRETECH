@@ -57,11 +57,11 @@ window.SITE_CONFIG = {
     "siteName": "Squared Creation",
     "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
     "pages": {
-      "home": { "title": "Website Development & Digital Marketing Agency in Noida | Squared Creation", "description": "Squared Creation is a website development, app development, SEO and digital marketing agency in Noida, India. Custom websites, apps, UI/UX and Google Ads for startups and businesses.", "keywords": "website development company in Noida, web design agency India, app development company, SEO services Noida, digital marketing agency India, UI/UX design, Google Ads agency" },
-      "about": { "title": "About Us | Web Development & Digital Agency in Noida - Squared Creation", "description": "Meet Squared Creation, a Noida-based team of developers, designers and digital marketers building websites, apps and online growth for individuals, startups and businesses.", "keywords": "about Squared Creation, web development agency Noida, digital agency India, website design team, IT services company Noida" },
-      "services": { "title": "Web Development, SEO & Digital Marketing Services | Squared Creation", "description": "Explore 15 services: website and app development, UI/UX design, SEO, Google Ads, social media marketing, content writing, hosting, security and website maintenance in India.", "keywords": "web development services, digital marketing services India, SEO services, app development services, website maintenance services, graphic design services" },
-      "process": { "title": "Our Web Development Process - From Idea to Launch | Squared Creation", "description": "See how Squared Creation plans, designs, develops, tests and launches your website or app: a clear, transparent 7-step process with updates at every stage.", "keywords": "web development process, website design process, app development process, how we work" },
-      "contact": { "title": "Contact Us | Get a Free Website & Digital Marketing Quote - Squared Creation", "description": "Contact Squared Creation in Noida for website development, app development, SEO or digital marketing. Share your project details and get a reply within 24 hours.", "keywords": "contact web development company, website quote, hire web developer Noida, digital marketing enquiry, free consultation" },
+      "home": { "title": "Website Development & SEO Agency in Noida | Squared Creation", "description": "Website development, app development, SEO and digital marketing agency in Noida, India. Custom websites, apps, UI/UX and Google Ads for growing businesses.", "keywords": "website development company in Noida, web design agency India, app development company, SEO services Noida, digital marketing agency India, UI/UX design, Google Ads agency" },
+      "about": { "title": "About Us | Squared Creation - Web & Digital Agency, Noida", "description": "Squared Creation is a Noida-based team of developers, designers and marketers building websites, apps and online growth for startups and businesses.", "keywords": "about Squared Creation, web development agency Noida, digital agency India, website design team, IT services company Noida" },
+      "services": { "title": "Web Development, SEO & Marketing Services | Squared Creation", "description": "15 services under one roof: website and app development, UI/UX, SEO, Google Ads, social media, content writing, hosting, security and maintenance.", "keywords": "web development services, digital marketing services India, SEO services, app development services, website maintenance services, graphic design services" },
+      "process": { "title": "Our Web Development Process | Squared Creation", "description": "See how Squared Creation plans, designs, develops, tests and launches your website or app: a clear, transparent 7-step process with updates at every stage.", "keywords": "web development process, website design process, app development process, how we work" },
+      "contact": { "title": "Contact Us | Free Website Quote | Squared Creation", "description": "Contact Squared Creation in Noida for website development, apps, SEO or digital marketing. Share your project and get a reply within 24 hours.", "keywords": "contact web development company, website quote, hire web developer Noida, digital marketing enquiry, free consultation" },
       "privacy-policy": { "title": "Privacy Policy | Squared Creation", "description": "How Squared Creation handles information shared through this website." },
       "terms-and-conditions": { "title": "Terms & Conditions | Squared Creation", "description": "Terms for using the Squared Creation website and services." },
       "disclaimer": { "title": "Disclaimer | Squared Creation", "description": "Disclaimer for the Squared Creation website." },
@@ -72,8 +72,8 @@ window.SITE_CONFIG = {
   "services": [
     {
       "slug": "website-development",
-      "seoTitle": "Website Development Services in Noida, India | Squared Creation",
-      "seoDescription": "Custom, responsive and SEO-friendly website development for businesses, startups and professionals. Business websites, e-commerce, portfolios and web apps built to grow.",
+      "seoTitle": "Website Development Services in Noida | Squared Creation",
+      "seoDescription": "Custom, responsive and SEO-friendly website development for businesses and startups: business websites, e-commerce, portfolios and web apps.",
       "seoKeywords": "website development services, website development company in Noida, custom website design, responsive website, ecommerce website development, business website",
       "title": "Website Development",
       "icon": "▣",
@@ -226,8 +226,8 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "app-development",
-      "seoTitle": "App Development Services - Android & iOS Apps | Squared Creation",
-      "seoDescription": "Android, iOS and cross-platform mobile app development for startups and businesses. User-friendly, secure apps with login, payments, notifications and admin panels.",
+      "seoTitle": "App Development Services - Android & iOS | Squared Creation",
+      "seoDescription": "Android, iOS and cross-platform app development for startups and businesses: secure, user-friendly apps with login, payments and admin panels.",
       "seoKeywords": "app development services, mobile app development company, android app development, iOS app development, flutter app development India",
       "title": "App Development",
       "icon": "▯",
@@ -667,7 +667,7 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "ui-ux-design",
-      "seoTitle": "UI/UX Design Services - Website & App Design | Squared Creation",
+      "seoTitle": "UI/UX Design Services for Websites & Apps | Squared Creation",
       "seoDescription": "User-friendly UI/UX design for websites and mobile apps: research, wireframes, prototypes and modern interfaces that improve experience and conversions.",
       "seoKeywords": "UI UX design services, website UI design, app UI design, UX design agency India, wireframe and prototype design",
       "title": "UI/UX Design",
@@ -1093,7 +1093,7 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "seo-services",
-      "seoTitle": "SEO Services in Noida, India - Rank Higher on Google | Squared Creation",
+      "seoTitle": "SEO Services in Noida, India | Squared Creation",
       "seoDescription": "Result-focused SEO services: on-page SEO, technical SEO, keyword research, local SEO and content optimisation to rank higher on Google and get quality traffic.",
       "seoKeywords": "SEO services, SEO company in Noida, SEO agency India, on-page SEO, technical SEO, local SEO services, Google ranking",
       "title": "SEO Services",
@@ -1507,7 +1507,7 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "google-ads-services",
-      "seoTitle": "Google Ads Services - PPC Campaign Management | Squared Creation",
+      "seoTitle": "Google Ads Services & PPC Management | Squared Creation",
       "seoDescription": "Google Ads (PPC) management: search, display, video, shopping and Performance Max campaigns with keyword research, targeting and conversion tracking.",
       "seoKeywords": "Google Ads services, PPC management, Google Ads agency India, pay per click advertising, Google Ads management company",
       "title": "Google Ads Services",
@@ -1979,7 +1979,7 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "social-media-marketing",
-      "seoTitle": "Social Media Marketing Services - Instagram, Facebook & LinkedIn | Squared Creation",
+      "seoTitle": "Social Media Marketing Services | Squared Creation",
       "seoDescription": "Social media marketing that builds your brand: content planning, creatives, posting and paid campaigns on Instagram, Facebook, LinkedIn and YouTube.",
       "seoKeywords": "social media marketing services, SMM agency India, Instagram marketing, Facebook marketing, LinkedIn marketing, social media management",
       "title": "Social Media Marketing",
@@ -2516,7 +2516,7 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "email-creation-setup",
-      "seoTitle": "Business Email Setup Services - Professional Domain Email | Squared Creation",
+      "seoTitle": "Business Email Setup Services | Squared Creation",
       "seoDescription": "Professional business email creation and setup on your own domain, with mailbox, SPF, DMARC and device setup so your emails look trusted and reach the inbox.",
       "seoKeywords": "business email setup, professional email address, domain email setup, email configuration services",
       "title": "Email Creation & Setup",
@@ -2536,7 +2536,7 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "content-writing",
-      "seoTitle": "Content Writing Services - SEO Website & Blog Content | Squared Creation",
+      "seoTitle": "SEO Content Writing Services | Squared Creation",
       "seoDescription": "SEO-friendly content writing for websites, blogs, service pages and product descriptions: clear, engaging, original content that ranks and converts.",
       "seoKeywords": "content writing services, SEO content writing, website content writing, blog writing services India, copywriting services",
       "title": "Content Writing",
@@ -3067,7 +3067,7 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "graphic-design-creative-content",
-      "seoTitle": "Graphic Design Services - Logos, Social Media & Ad Creatives | Squared Creation",
+      "seoTitle": "Graphic Design & Logo Design Services | Squared Creation",
       "seoDescription": "Creative graphic design for logos, social media posts, banners, brochures and ad creatives that make your brand look professional and consistent.",
       "seoKeywords": "graphic design services, logo design, social media creatives, banner design, brochure design, creative design agency India",
       "title": "Graphic Design & Creative Content",
@@ -3607,7 +3607,7 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "website-security-backup",
-      "seoTitle": "Website Security & Backup Services - SSL & Malware Protection | Squared Creation",
+      "seoTitle": "Website Security & Backup Services | Squared Creation",
       "seoDescription": "Protect your website with SSL, security hardening, malware scanning, firewall setup and regular automatic backups with fast restore when you need it.",
       "seoKeywords": "website security services, website backup services, malware removal, SSL setup, WordPress security, website protection",
       "title": "Website Security & Backup",
@@ -4531,7 +4531,7 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "landing-page-development",
-      "seoTitle": "Landing Page Development Services - High-Converting Pages | Squared Creation",
+      "seoTitle": "Landing Page Design & Development | Squared Creation",
       "seoDescription": "High-converting landing page design and development for ads, campaigns and lead generation: fast, mobile-friendly pages with clear calls to action.",
       "seoKeywords": "landing page development, landing page design services, lead generation landing page, high converting landing page",
       "title": "Landing Page Development",
@@ -4988,7 +4988,7 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "domain-hosting-setup",
-      "seoTitle": "Domain & Hosting Setup Services - Website Hosting Setup | Squared Creation",
+      "seoTitle": "Domain & Hosting Setup Services | Squared Creation",
       "seoDescription": "Domain registration, web hosting, DNS, SSL and business email setup done right, so your website goes live quickly, securely and without hassle.",
       "seoKeywords": "domain and hosting setup, web hosting services, domain registration, DNS setup, SSL installation, website hosting India",
       "title": "Domain & Hosting Setup",
@@ -5427,7 +5427,7 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "business-automation-integration",
-      "seoTitle": "Business Automation & Integration Services - WhatsApp, CRM, APIs | Squared Creation",
+      "seoTitle": "Business Automation & API Integration | Squared Creation",
       "seoDescription": "Automate repetitive work with WhatsApp, CRM, payment gateway, email and API integrations that save time, reduce errors and connect your business tools.",
       "seoKeywords": "business automation services, API integration services, WhatsApp API integration, CRM integration, workflow automation",
       "title": "Business Automation & Integration",
@@ -5874,7 +5874,7 @@ window.SITE_CONFIG = {
     },
     {
       "slug": "website-speed-optimization",
-      "seoTitle": "Website Speed Optimization Services - Faster Core Web Vitals | Squared Creation",
+      "seoTitle": "Website Speed Optimization Services | Squared Creation",
       "seoDescription": "Website speed optimisation to improve page load time, Core Web Vitals and Google PageSpeed scores for better rankings, user experience and conversions.",
       "seoKeywords": "website speed optimization, page speed optimization, Core Web Vitals, improve website speed, PageSpeed optimization services",
       "title": "Website Speed Optimization",
