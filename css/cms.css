@@ -3042,3 +3042,8 @@ a.wk-btn:hover { transform: translateY(-2px); }
 @media (max-width: 600px) {
   .cv-grp .cv-t.tp { font-size: calc(var(--fs) * var(--k, 1) * var(--u)) !important; line-height: calc(var(--lh) * var(--u)) !important; }
 }
+
+/* CONTACT page, phones: the 3 feature boxes grow with their text (fixed height was cutting the last line) */
+@media (max-width: 600px) {
+  .ct-features .ct-glass { height: auto !important; min-height: 0 !important; max-height: none !important; aspect-ratio: auto !important; overflow: visible !important; padding-bottom: 14px !important; }
+}
