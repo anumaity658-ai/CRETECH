@@ -2587,10 +2587,10 @@ a.wk-btn:hover { transform: translateY(-2px); }
   body[data-page="home"] .fl-card p { font-size: 11.5px !important; line-height: 1.4 !important; }
 
   /* FAQ: same glass rows, a bit tighter */
-  body[data-page="home"] .fx-intro h2 { font-size: 28px !important; }
-  body[data-page="home"] .fx-text { font-size: 13px !important; line-height: 1.25 !important; }
-  body[data-page="home"] .fx-num { font-size: 17px !important; }
-  body[data-page="home"] .fx-q { padding-top: 8px !important; padding-bottom: 8px !important; }
+  body .faqx .fx-intro h2 { font-size: 28px !important; }
+  body .faqx .fx-text { font-size: 13px !important; line-height: 1.25 !important; }
+  body .faqx .fx-num { font-size: 17px !important; }
+  body .faqx .fx-q { padding-top: 8px !important; padding-bottom: 8px !important; }
 
   /* CTA */
   body[data-page="home"] .cta h2 { font-size: 24px !important; }
@@ -2973,4 +2973,49 @@ a.wk-btn:hover { transform: translateY(-2px); }
   .svp-banner::after { display: none; }
   .svp-banner-in.svp-wrap { order: 1; background: none; padding: 26px 6% 24px; }
   .svp-banner-img { order: 2; position: static; z-index: 0; width: 100%; height: auto; aspect-ratio: 2.05; object-fit: cover; object-position: right center; }
+}
+
+/* SERVICES cards on phones only: the whole picture on top (nothing cut), it fades into a light glass of the card colour with dark text below; 2 per row */
+@media (max-width: 600px) {
+  html body .svp-card { display: flex !important; flex-direction: column; justify-content: flex-start; aspect-ratio: auto !important;
+    padding-top: 0 !important; color: #2a1712 !important; border: 1px solid rgba(255, 255, 255, .85) !important; box-shadow: 0 8px 20px rgba(176, 92, 40, .16) !important; }
+  html body .svp-card::after { display: none !important; }
+  html body .svp-img { position: relative !important; z-index: -2; flex: none; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: right center; }
+  html body .svp-card { background: color-mix(in srgb, var(--tone) 14%, #fff7f1) !important; }
+  html body .svp-body { flex: 1; position: relative !important; left: auto !important; right: auto !important; bottom: auto !important; text-shadow: none !important; }
+  html body .svp-num { color: var(--tone2) !important; }
+  html body .svp-body h2 { color: #2a1712 !important; }
+  html body .svp-body p { color: #4a3a33 !important; padding-right: 0 !important; }
+  html body .svp-go { background: var(--tone2) !important; color: #fff !important; top: auto !important; right: auto !important; }
+  /* 2: the photo fades into a light tinted glass of the card's own colour, no hard line */
+  html body .svp-card::before { display: block !important; z-index: -1 !important; inset: 0 0 auto 0 !important; height: auto !important; aspect-ratio: 2 / 1.01;
+    background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--tone) 14%, #fff7f1) 100%) !important; }
+  html body .svp-body { margin-top: -5%; }
+  html body .svp-body { padding: 4px 10px 44px; }
+  html body .svp-body::before { content: ""; display: block; width: 26px; height: 3px; border-radius: 2px; background: var(--tone2); margin-bottom: 6px; }
+  html body .svp-go { bottom: 10px !important; left: 10px !important; box-shadow: 0 4px 12px color-mix(in srgb, var(--tone2) 45%, transparent); }
+}
+
+/* FAQ on the other pages: the intro text keeps the homepage gap under the title (page styles reset p margins) */
+.faqx .fx-text-intro { margin-top: calc(56 * var(--u)) !important; }
+@media (max-width: 980px) { .faqx .fx-text-intro { margin-top: 30px !important; } }
+/* page heading styles (website development page) must not change the FAQ title: same as the homepage */
+.faqx .fx-intro h2 { font-family: var(--font-head); color: var(--fx-ink); letter-spacing: -.025em; }
+.faqx .fx-intro h2 em { font-style: italic; color: var(--fx-orange); letter-spacing: -.035em; }
+.faqx .fx-text-intro { font-family: var(--font-body); color: #172333; }
+
+/* SERVICE pages + WORK PROCESS banner on phones only (600px and below): same as About -
+   text on top on a light background, the clear photo part of the banner under it (nothing over the photo) */
+@media (max-width: 600px) {
+  .svh, .pp-hero { display: flex !important; flex-direction: column; align-items: stretch !important; height: auto !important; min-height: 0 !important;
+    background: linear-gradient(160deg, #fde9da, #fbe0cb) !important; }
+  .svh::before, .svh.on-dark::before, .pp-hero::after { display: none !important; }
+  .svh-in, .pp-hero-in { order: 1; width: auto !important; padding: 26px 6% 24px !important; }
+  .svh-img, .pp-hero-img { order: 2; position: static !important; z-index: 0 !important; width: 100% !important; height: auto !important; aspect-ratio: 2.05;
+    object-fit: cover; object-position: right center !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  /* dark pictures no longer sit behind the text: normal dark text */
+  .svh.on-dark h1 { color: var(--svh-ink) !important; }
+  .svh.on-dark h1 em, .svh.on-dark .svh-eyebrow { color: var(--svh-o) !important; }
+  .svh.on-dark .svh-text, .svh.on-dark .svh-tagline { color: #3d3442 !important; }
+  .svh.on-dark .svh-btn { color: var(--svh-ink) !important; background: rgba(255, 255, 255, .55) !important; }
 }

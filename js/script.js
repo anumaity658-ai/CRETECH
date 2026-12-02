@@ -59,7 +59,7 @@
     // "Other services" slider: just before the FAQ on designed pages (at the end when there is no FAQ)
     var others = C.otherServices(service.slug, data.servicesPage, data.services);
     function withOthers(html) {
-      var at = html.search(/<section class="(wd|cv)-faq"/);
+      var at = html.search(/<section class="faqx"/);
       return at === -1 ? html + others : html.slice(0, at) + others + html.slice(at);
     }
     if (service.page && service.page.layout === "canvas") return withOthers(C.serviceCanvas(service, service.page)); // own design, item by item

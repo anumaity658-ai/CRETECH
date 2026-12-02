@@ -714,6 +714,17 @@
     return '<article class="plain-card"><h3>' + rich(title) + "</h3><p>" + rich(text) + "</p>" + (extra || "") + "</article>";
   }
 
+  /* FAQ on other pages (process, every service page): the same glass design as the homepage FAQ.
+     Each page keeps its own questions and answers; the row colours / glass come from the homepage rows in turn. */
+  function pageFaq(items) {
+    if (!items || !items.length) return "";
+    var home = ((window.SITE_DATA || window.SITE_CONFIG || {}).home || {}).faqSection || {}, looks = home.items || [];
+    return homeFaq(Object.assign({}, home, { items: items.map(function (it, i) {
+      var l = looks[i % (looks.length || 1)] || {};
+      return { q: it.q, a: it.a, tint: l.tint, edge: l.edge, glassImage: l.glassImage, number: String(i + 1).padStart(2, "0") + "." };
+    }) }));
+  }
+
   function faqItem(item) {
     return "<details><summary>" + esc(item.q) + "</summary><p>" + esc(item.a) + "</p></details>";
   }
@@ -838,11 +849,7 @@
         return '<li class="pp-point p' + (i % 3 + 1) + '"><b>' + esc(p.title) + "</b><span>" + esc(p.text) + "</span></li>";
       }).join("") + "</ul></div></div></section>";
 
-    var faq = '<section class="pp-faq-sec"><div class="pp-wrap pp-faq-in">' + img(fq.image, "pp-faq-img", "") +
-      '<div class="pp-faq-copy"><p class="pp-eyebrow pp-eyebrow-l">' + esc(fq.eyebrow) + "</p><h2>" + rich(fq.title) + "</h2>" +
-      '<div class="pp-faq-list">' + (fq.items || []).map(function (it, i) {
-        return "<details" + (i === 0 ? " open" : "") + "><summary>" + esc(it.q) + "</summary><p>" + esc(it.a) + "</p></details>";
-      }).join("") + "</div></div></div></section>";
+    var faq = pageFaq(fq.items); // same glass FAQ as the homepage
 
     var cta = '<section class="pp-cta-sec"><div class="pp-wrap"><div class="pp-cta">' +
       '<span class="pp-plane" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M44 5 4 21l14 6 4 15 7-10 11 7Z"/><path d="m18 27 26-22-22 37"/></svg></span>' +
@@ -1091,14 +1098,7 @@
       '<p>' + esc(c.text) + "</p>" +
       (c.button && c.button.label ? '<a class="wd-cta-btn" href="' + link(c.button.href) + '">' + esc(c.button.label) + " " + SVC_ARROW + "</a>" : "") + "</div></div>";
 
-    var qs = fq.items || [], qh = Math.ceil(qs.length / 2);
-    function faqCol(list) {
-      return '<div class="wd-faq-col">' + list.map(function (q) {
-        return '<details class="wd-q"><summary>' + esc(q.q) + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><p>' + esc(q.a) + "</p></details>";
-      }).join("") + "</div>";
-    }
-    var faq = '<section class="wd-faq"><span class="wd-wave l" aria-hidden="true"></span><span class="wd-wave r" aria-hidden="true"></span><div class="wd-wrap">' + lined(fq.title, "sm") +
-      '<div class="wd-faq-grid">' + faqCol(qs.slice(0, qh)) + faqCol(qs.slice(qh)) + "</div></div></section>";
+    var faq = pageFaq(fq.items); // same glass FAQ as the homepage
 
     return '<div class="wd-page">' + hero + intro + types + brand +
       '<section class="wd-body">' + row1 + row2 + row3 + cta + "</section>" + faq + "</div>";
@@ -1183,19 +1183,7 @@
     var body = '<section class="cv-body"><div class="cv-wrap" style="--H:' + cvNum(by[1] - by[0]) + '">' +
       (b.items || []).map(function (it) { return cvItem(it, 0, by[0]); }).join("") + "</div></section>";
 
-    var qs = fq.items || [], split = fq.split || Math.ceil(qs.length / 2), cols = fq.cols || [[60, 430], [534, 430]];
-    var fy = fq.y || [by[1], by[1] + 200], rowsY = fq.rowsY || fy[0] + 40;
-    function faqCol(list, c, prev) {
-      var ml = prev ? c[0] - prev[0] - prev[1] : c[0];
-      return '<div class="cv-faq-col" style="--ml:' + cvNum(ml) + ';--w:' + cvNum(c[1]) + '">' + list.map(function (q) {
-        return '<details class="cv-q"><summary>' + esc(q.q) + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><p>' + esc(q.a) + '</p></details>';
-      }).join('') + '</div>';
-    }
-    var faq = qs.length ? '<section class="cv-faq"><div class="cv-faq-in" style="--pt:' + cvNum(rowsY - fy[0]) + ';--pb:' + cvNum(fq.bottom || 24) +
-      ';--rh:' + cvNum(fq.rowH || 22) + ';--rg:' + cvNum(fq.rowGap || 3) + ';' + cvFont(fq.f || [11.5, 600, 13, 'O']) + '">' +
-      (fq.title ? cvItem(fq.title, 0, fy[0]) : '') +
-      '<div class="cv-faq-grid">' + faqCol(qs.slice(0, split), cols[0]) + faqCol(qs.slice(split), cols[1], cols[0]) + '</div></div>' +
-      (fq.waves !== false ? '<span class="wd-wave l" aria-hidden="true"></span><span class="wd-wave r" aria-hidden="true"></span>' : '') + '</section>' : '';
+    var faq = pageFaq(fq.items); // same glass FAQ as the homepage
 
     return '<div class="cv-page' + (p.theme ? " th-" + String(p.theme).replace(/[^a-z0-9-]/gi, "") : "") + '">' + hero + body + faq + "</div>";
   }
