@@ -37,14 +37,14 @@ window.SITE_CONFIG = {
       { "label": "Contact Us", "href": "contact-us" }
     ],
     "services": [
-      { "label": "Website Development", "href": "services/website-development" },
-      { "label": "App Development", "href": "services/app-development" },
-      { "label": "UI/UX Design", "href": "services/ui-ux-design" },
-      { "label": "SEO Services", "href": "services/seo-services" },
-      { "label": "Google Ads", "href": "services/google-ads-services" },
-      { "label": "Social Media Marketing", "href": "services/social-media-marketing" },
-      { "label": "Email Creation", "href": "services/email-creation-setup" },
-      { "label": "Content & Graphic Design", "href": "services/graphic-design-creative-content" }
+      { "label": "Website Development", "href": "website-development-services" },
+      { "label": "App Development", "href": "app-development-services" },
+      { "label": "UI/UX Design", "href": "ui-ux-design-services" },
+      { "label": "SEO Services", "href": "seo-services" },
+      { "label": "Google Ads", "href": "google-ads-services" },
+      { "label": "Social Media Marketing", "href": "social-media-marketing-services" },
+      { "label": "Email Creation", "href": "email-creation-setup-services" },
+      { "label": "Content & Graphic Design", "href": "graphic-design-creative-content-services" }
     ],
     "legal": [
       { "label": "Privacy Policy", "href": "privacy-policy" },
@@ -7041,20 +7041,20 @@ window.SITE_CONFIG = {
       "secondary": { "label": "Get a Free Consultation", "href": "contact-us" }
     },
     "cards": [
-      { "title": "Website Development", "text": "Build responsive, modern and business-focused websites that create a strong online presence.", "tone": "orange", "image": "assets/images/services-page/svc-01.jpg", "href": "services/website-development" },
-      { "title": "App Development", "text": "Develop custom, user-friendly mobile applications for your business needs.", "tone": "purple", "image": "assets/images/services-page/svc-02.jpg", "href": "services/app-development" },
-      { "title": "UI/UX Design", "text": "Create clean, intuitive and engaging designs for a better user experience.", "tone": "blue", "image": "assets/images/services-page/svc-03.jpg", "href": "services/ui-ux-design" },
-      { "title": "SEO Services", "text": "Improve visibility, rank higher and get quality traffic to your website.", "tone": "green", "image": "assets/images/services-page/svc-04.jpg", "href": "services/seo-services" },
-      { "title": "Google Ads Services", "text": "Run targeted ad campaigns to reach the right audience and get better results.", "tone": "amber", "image": "assets/images/services-page/svc-05.jpg", "href": "services/google-ads-services" },
-      { "title": "Social Media Marketing", "text": "Build brand presence, engage your audience and grow across social media platforms.", "tone": "pink", "image": "assets/images/services-page/svc-06.jpg", "href": "services/social-media-marketing" },
-      { "title": "Content Writing", "text": "Create clear, relevant and SEO-friendly content that informs, engages and builds trust with your audience.", "tone": "purple", "image": "assets/images/services-page/svc-07.jpg", "href": "services/content-writing" },
-      { "title": "Graphic Design &\nCreative Content", "text": "Design impactful visuals, creatives and brand assets that communicate your message effectively.", "tone": "teal", "image": "assets/images/services-page/svc-08.jpg", "href": "services/graphic-design-creative-content" },
-      { "title": "Website Maintenance &\nSupport", "text": "Keep your website updated, secure and running smoothly with reliable technical support.", "tone": "orange", "image": "assets/images/services-page/svc-09.jpg", "href": "services/website-maintenance-support" },
-      { "title": "Domain & Hosting Setup", "text": "Get your domain, hosting and complete setup done hassle-free.", "tone": "purple", "image": "assets/images/services-page/svc-10.jpg", "href": "services/domain-hosting-setup" },
-      { "title": "Website Speed Optimization", "text": "Improve your website’s loading speed and overall performance.", "tone": "orange", "image": "assets/images/services-page/svc-11.jpg", "href": "services/website-speed-optimization" },
-      { "title": "Website Security & Backup", "text": "Protect your website with strong security measures and reliable backup solutions.", "tone": "green", "image": "assets/images/services-page/svc-12.jpg", "href": "services/website-security-backup" },
-      { "title": "Landing Page Development", "text": "Create high-converting landing pages for campaigns, products and lead generation.", "tone": "orange", "image": "assets/images/services-page/svc-13.jpg", "href": "services/landing-page-development" },
-      { "title": "Business Automation &\nIntegration", "text": "Automate your processes and integrate the right tools to save time and improve efficiency.", "tone": "purple", "image": "assets/images/services-page/svc-14.jpg", "href": "services/business-automation-integration" }
+      { "title": "Website Development", "text": "Build responsive, modern and business-focused websites that create a strong online presence.", "tone": "orange", "image": "assets/images/services-page/svc-01.jpg", "href": "website-development-services" },
+      { "title": "App Development", "text": "Develop custom, user-friendly mobile applications for your business needs.", "tone": "purple", "image": "assets/images/services-page/svc-02.jpg", "href": "app-development-services" },
+      { "title": "UI/UX Design", "text": "Create clean, intuitive and engaging designs for a better user experience.", "tone": "blue", "image": "assets/images/services-page/svc-03.jpg", "href": "ui-ux-design-services" },
+      { "title": "SEO Services", "text": "Improve visibility, rank higher and get quality traffic to your website.", "tone": "green", "image": "assets/images/services-page/svc-04.jpg", "href": "seo-services" },
+      { "title": "Google Ads Services", "text": "Run targeted ad campaigns to reach the right audience and get better results.", "tone": "amber", "image": "assets/images/services-page/svc-05.jpg", "href": "google-ads-services" },
+      { "title": "Social Media Marketing", "text": "Build brand presence, engage your audience and grow across social media platforms.", "tone": "pink", "image": "assets/images/services-page/svc-06.jpg", "href": "social-media-marketing-services" },
+      { "title": "Content Writing", "text": "Create clear, relevant and SEO-friendly content that informs, engages and builds trust with your audience.", "tone": "purple", "image": "assets/images/services-page/svc-07.jpg", "href": "content-writing-services" },
+      { "title": "Graphic Design &\nCreative Content", "text": "Design impactful visuals, creatives and brand assets that communicate your message effectively.", "tone": "teal", "image": "assets/images/services-page/svc-08.jpg", "href": "graphic-design-creative-content-services" },
+      { "title": "Website Maintenance &\nSupport", "text": "Keep your website updated, secure and running smoothly with reliable technical support.", "tone": "orange", "image": "assets/images/services-page/svc-09.jpg", "href": "website-maintenance-support-services" },
+      { "title": "Domain & Hosting Setup", "text": "Get your domain, hosting and complete setup done hassle-free.", "tone": "purple", "image": "assets/images/services-page/svc-10.jpg", "href": "domain-hosting-setup-services" },
+      { "title": "Website Speed Optimization", "text": "Improve your website’s loading speed and overall performance.", "tone": "orange", "image": "assets/images/services-page/svc-11.jpg", "href": "website-speed-optimization-services" },
+      { "title": "Website Security & Backup", "text": "Protect your website with strong security measures and reliable backup solutions.", "tone": "green", "image": "assets/images/services-page/svc-12.jpg", "href": "website-security-backup-services" },
+      { "title": "Landing Page Development", "text": "Create high-converting landing pages for campaigns, products and lead generation.", "tone": "orange", "image": "assets/images/services-page/svc-13.jpg", "href": "landing-page-development-services" },
+      { "title": "Business Automation &\nIntegration", "text": "Automate your processes and integrate the right tools to save time and improve efficiency.", "tone": "purple", "image": "assets/images/services-page/svc-14.jpg", "href": "business-automation-integration-services" }
     ],
     "others": { "eyebrow": "Our Services", "title": "Explore Our *Other Services*", "text": "Everything your business needs to grow online, from one trusted team." },
     "cta": {

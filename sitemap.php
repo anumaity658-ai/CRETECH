@@ -20,7 +20,7 @@ foreach (cms_pages() as $page) {
 }
 foreach (cms_data()['services'] ?? [] as $service) {
     if (!empty($service['slug']) && empty($service['draft'])) {
-        $paths[] = 'services/' . $service['slug'];
+        $paths[] = service_path($service['slug']);
     }
 }
 

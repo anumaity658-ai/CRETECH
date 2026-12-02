@@ -58,6 +58,12 @@ function url_request_path(): array
     return [$clean, $clean !== $relative];
 }
 
+/** Address of a service page: "website-development" -> "website-development-services" (already "-services" stays). */
+function service_path(string $slug): string
+{
+    return str_ends_with($slug, '-services') ? $slug : $slug . '-services';
+}
+
 /** Old or alternative addresses that should permanently move to a clean one. */
 function url_redirect_for(string $path, array $query): ?string
 {
@@ -75,7 +81,12 @@ function url_redirect_for(string $path, array $query): ?string
 
     if (preg_match('/^service-detail(\.html)?$/', $path)) {
         $slug = slugify((string) ($query['slug'] ?? ''));
-        return $slug !== '' ? 'services/' . $slug : 'services';
+        return $slug !== '' ? service_path($slug) : 'services';
+    }
+
+    // old service addresses /services/website-development -> /website-development-services
+    if (preg_match('#^services/([a-z0-9-]+)$#', $path, $m) && cms_service($m[1]) !== null) {
+        return service_path($m[1]);
     }
 
     // about.php, about.html, services.html ... -> about, services
@@ -101,8 +112,11 @@ function url_resolve(string $path): array
         }
     }
 
-    if (preg_match('#^services/([a-z0-9-]+)$#', $path, $m) && ($service = cms_service($m[1])) !== null) {
-        return ['page' => 'service-detail', 'template' => $pages['service-detail']['template'], 'status' => 200, 'slug' => $m[1], 'service' => $service, 'path' => $path];
+    foreach (cms_data()['services'] ?? [] as $service) {
+        $slug = (string) ($service['slug'] ?? '');
+        if ($slug !== '' && service_path($slug) === $path) {
+            return ['page' => 'service-detail', 'template' => $pages['service-detail']['template'], 'status' => 200, 'slug' => $slug, 'service' => $service, 'path' => $path];
+        }
     }
 
     return ['page' => 'not-found', 'template' => $pages['not-found']['template'], 'status' => 404, 'slug' => null, 'service' => null, 'path' => $path];

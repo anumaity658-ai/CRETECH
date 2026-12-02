@@ -62,7 +62,7 @@
       var attrs = active ? ' class="active" aria-current="page"' : "";
       if (item.dropdown === "services" && (data.services || []).length) {
         var items = data.services.filter(function (s) { return !s.hideFromMenu; }).map(function (s) { // "hideFromMenu": true keeps a service out of the dropdown
-          return '<a href="services/' + esc(s.slug) + '">' + esc(s.title) + "</a>";
+          return '<a href="' + esc(svcPath(s.slug)) + '">' + esc(s.title) + "</a>";
         }).join("");
         return '<div class="nav-item has-dropdown"><a href="' + link(item.href) + '"' + attrs + ">" + esc(item.label) + " " + ICONS.chevronDown + "</a>" +
           '<div class="nav-dropdown">' + items + "</div></div>";
@@ -152,7 +152,7 @@
     var list = function (items) {
       return "<ul>" + (items || []).map(function (l) { return '<li><a href="' + link(l.href) + '">' + CHEVRON + "<span>" + esc(l.label) + "</span></a></li>"; }).join("") + "</ul>";
     };
-    var services = links.services || (data.services || []).map(function (s) { return { label: s.title, href: "services/" + s.slug }; });
+    var services = links.services || (data.services || []).map(function (s) { return { label: s.title, href: svcPath(s.slug) }; });
     // a social with no real address is shown as an icon only (no made-up link)
     var socials = (site.socials || []).map(function (s) {
       var key = String(s.icon || s.label || "").toLowerCase().replace(/[^a-z]/g, "");
@@ -187,7 +187,7 @@
   }
 
   function serviceCard(service, useSummary) {
-    return '<a class="service-card" href="services/' + esc(service.slug) + '">' +
+    return '<a class="service-card" href="' + esc(svcPath(service.slug)) + '">' +
       '<div class="service-photo" style="background-image:url(\'' + esc(image(service.image, 700)) + '\')"></div>' +
       '<div class="service-info"><span class="service-icon" aria-hidden="true">' + esc(service.icon) + "</span>" +
       "<div><h3>" + esc(service.title) + "</h3><p>" + esc(useSummary ? service.summary : service.short) + "</p></div>" +
@@ -251,7 +251,7 @@
   function homeServiceCard(card, service) {
     var icon = SERVICE_ICONS[card.icon] || SERVICE_ICONS.code;
     var photo = image(card.image || service.image, 704);
-    return '<a class="svc-card" href="services/' + esc(service.slug) + '">' +
+    return '<a class="svc-card" href="' + esc(svcPath(service.slug)) + '">' +
       '<div class="svc-media"><img src="' + esc(photo) + '" alt="' + esc(service.title) + '" width="704" height="320" loading="lazy" decoding="async"></div>' +
       // the same photo, blurred, shows through the frosted text panel (css: .svc-body::before)
       // (full URL, because a relative path inside a CSS variable is read from the css/ folder)
@@ -713,6 +713,9 @@
   function plainCard(title, text, extra) {
     return '<article class="plain-card"><h3>' + rich(title) + "</h3><p>" + rich(text) + "</p>" + (extra || "") + "</article>";
   }
+
+  /* address of a service page: website-development -> website-development-services (same rule as app/urls.php) */
+  function svcPath(slug) { slug = String(slug || ""); return /-services$/.test(slug) ? slug : slug + "-services"; }
 
   function faqItem(item) {
     return "<details><summary>" + esc(item.q) + "</summary><p>" + esc(item.a) + "</p></details>";
@@ -1206,7 +1209,7 @@
   var OSV_DROPS = [[6, 18, 22, 0], [12, 72, 12, 1.2], [88, 22, 16, .6], [94, 64, 26, 2], [50, 6, 10, 1.6], [72, 90, 14, .3], [24, 92, 18, 2.4], [36, 14, 9, 3], [64, 12, 12, .9], [3, 45, 14, 1.9], [97, 40, 10, 2.8]];
   function otherServices(currentSlug, sp, services) {
     sp = sp || {};
-    var o = sp.others || {}, here = "services/" + currentSlug;
+    var o = sp.others || {}, here = svcPath(currentSlug);
     var cards = (sp.cards || []).filter(function (c) { return c.href && c.href !== here; });
     if (!cards.length) return "";
     var drops = OSV_DROPS.map(function (d, i) {

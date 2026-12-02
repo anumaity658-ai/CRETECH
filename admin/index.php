@@ -10,6 +10,7 @@ const SQUARED_CREATION_ADMIN = true;
 
 require_once __DIR__ . '/../app/admin.php';
 require_once __DIR__ . '/../app/admin-forms.php';
+require_once __DIR__ . '/../app/urls.php';
 require_once __DIR__ . '/views.php';
 require_once __DIR__ . '/forms-view.php';
 
@@ -227,7 +228,7 @@ function admin_cms_post(string $page): void
                 + array_map(static fn ($v) => is_string($v) ? '' : (is_array($v) ? [] : $v), $template);
             $detail['icon'] = (string) ($template['icon'] ?? '');
             $details[] = $detail;
-            $cards[$i]['href'] = 'services/' . $slug;
+            $cards[$i]['href'] = service_path($slug);
             cms_save_parts([[['services'], $details], [['servicesPage', 'cards'], $cards]], $version, 'Detail page created for “' . $title . '”');
             activity_log('work', 'Service detail page – Added', $title);
             flash('Detail page created. Fill in its text and save.');
@@ -245,7 +246,7 @@ function admin_cms_post(string $page): void
                 $parts[] = [['services'], $details];
                 // Remove footer links to the deleted page.
                 $footer = $data['footerLinks']['services'] ?? [];
-                $parts[] = [['footerLinks', 'services'], array_values(array_filter($footer, static fn ($l) => trim((string) ($l['href'] ?? ''), '/') !== 'services/' . $slug))];
+                $parts[] = [['footerLinks', 'services'], array_values(array_filter($footer, static fn ($l) => trim((string) ($l['href'] ?? ''), '/') !== service_path($slug)))];
             }
             cms_save_parts($parts, $version, 'Service “' . $title . '” deleted');
             activity_log('work', 'Service – Deleted', $title);

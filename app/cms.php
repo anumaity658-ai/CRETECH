@@ -105,7 +105,7 @@ function cms_pages(): array
         'home'                 => ['template' => 'index.html',            'path' => ''],
         'about'                => ['template' => 'about.html',            'path' => 'about-us'],
         'services'             => ['template' => 'services.html',         'path' => 'services'],
-        'service-detail'       => ['template' => 'service-detail.html',   'path' => 'services/{slug}'],
+        'service-detail'       => ['template' => 'service-detail.html',   'path' => '{slug}-services'],
         'process'              => ['template' => 'process.html',          'path' => 'process'],
         'contact'              => ['template' => 'contact.html',          'path' => 'contact-us'],
         'privacy-policy'       => ['template' => 'privacy-policy.html',   'path' => 'privacy-policy'],
