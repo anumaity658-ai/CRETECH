@@ -21,10 +21,10 @@ window.SITE_CONFIG = {
 
   "nav": [
     { "label": "Home", "href": "", "page": "home" },
-    { "label": "About", "href": "about", "page": "about" },
+    { "label": "About Us", "href": "about", "page": "about" },
     { "label": "Services", "href": "services", "page": "services", "dropdown": "services" },
     { "label": "Work Process", "href": "process", "page": "process" },
-    { "label": "Contact", "href": "contact", "page": "contact" }
+    { "label": "Contact Us", "href": "contact", "page": "contact" }
   ],
   "headerCta": { "label": "Let’s Talk", "href": "contact" },
 
