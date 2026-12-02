@@ -2587,10 +2587,10 @@ a.wk-btn:hover { transform: translateY(-2px); }
   body[data-page="home"] .fl-card p { font-size: 11.5px !important; line-height: 1.4 !important; }
 
   /* FAQ: same glass rows, a bit tighter */
-  body .faqx .fx-intro h2 { font-size: 28px !important; }
-  body .faqx .fx-text { font-size: 13px !important; line-height: 1.25 !important; }
-  body .faqx .fx-num { font-size: 17px !important; }
-  body .faqx .fx-q { padding-top: 8px !important; padding-bottom: 8px !important; }
+  body[data-page="home"] .fx-intro h2 { font-size: 28px !important; }
+  body[data-page="home"] .fx-text { font-size: 13px !important; line-height: 1.25 !important; }
+  body[data-page="home"] .fx-num { font-size: 17px !important; }
+  body[data-page="home"] .fx-q { padding-top: 8px !important; padding-bottom: 8px !important; }
 
   /* CTA */
   body[data-page="home"] .cta h2 { font-size: 24px !important; }
@@ -2996,13 +2996,6 @@ a.wk-btn:hover { transform: translateY(-2px); }
   html body .svp-go { bottom: 10px !important; left: 10px !important; box-shadow: 0 4px 12px color-mix(in srgb, var(--tone2) 45%, transparent); }
 }
 
-/* FAQ on the other pages: the intro text keeps the homepage gap under the title (page styles reset p margins) */
-.faqx .fx-text-intro { margin-top: calc(56 * var(--u)) !important; }
-@media (max-width: 980px) { .faqx .fx-text-intro { margin-top: 30px !important; } }
-/* page heading styles (website development page) must not change the FAQ title: same as the homepage */
-.faqx .fx-intro h2 { font-family: var(--font-head); color: var(--fx-ink); letter-spacing: -.025em; }
-.faqx .fx-intro h2 em { font-style: italic; color: var(--fx-orange); letter-spacing: -.035em; }
-.faqx .fx-text-intro { font-family: var(--font-body); color: #172333; }
 
 /* SERVICE pages + WORK PROCESS banner on phones only (600px and below): same as About -
    text on top on a light background, the clear photo part of the banner under it (nothing over the photo) */
@@ -3019,3 +3012,22 @@ a.wk-btn:hover { transform: translateY(-2px); }
   .svh.on-dark .svh-text, .svh.on-dark .svh-tagline { color: #3d3442 !important; }
   .svh.on-dark .svh-btn { color: var(--svh-ink) !important; background: rgba(255, 255, 255, .55) !important; }
 }
+
+/* FAQ boxes on the other pages (Process + every service page), laptop + phone:
+   same layout and content as before; only each question box gets the homepage 3D frosted, colourful glass
+   (the homepage row pictures, drawn as a 9-slice so a box can grow when it opens). Colours go in turn. */
+.wd-q, .cv-q, .pp-faq-list details {
+  --fq-g: url("../assets/images/faq/faq-row-1.png");
+  overflow: visible !important; background: none !important; box-shadow: none !important; border-radius: 0 !important;
+  border-width: 0 !important; border-style: solid !important; border-color: transparent !important;
+  border-image-source: var(--fq-g); border-image-slice: 30 40 fill; border-image-width: 20px 26px; border-image-outset: 5px; border-image-repeat: stretch;
+}
+.pp-faq-list details summary, .pp-faq-list details[open] summary { background: none !important; }
+.wd-q:nth-child(8n+1), .cv-q:nth-child(8n+1), .pp-faq-list details:nth-child(8n+1) { --fq-g: url("../assets/images/faq/faq-row-1.png"); }
+.wd-q:nth-child(8n+2), .cv-q:nth-child(8n+2), .pp-faq-list details:nth-child(8n+2) { --fq-g: url("../assets/images/faq/faq-row-2.png"); }
+.wd-q:nth-child(8n+3), .cv-q:nth-child(8n+3), .pp-faq-list details:nth-child(8n+3) { --fq-g: url("../assets/images/faq/faq-row-3.png"); }
+.wd-q:nth-child(8n+4), .cv-q:nth-child(8n+4), .pp-faq-list details:nth-child(8n+4) { --fq-g: url("../assets/images/faq/faq-row-4.png"); }
+.wd-q:nth-child(8n+5), .cv-q:nth-child(8n+5), .pp-faq-list details:nth-child(8n+5) { --fq-g: url("../assets/images/faq/faq-row-5.png"); }
+.wd-q:nth-child(8n+6), .cv-q:nth-child(8n+6), .pp-faq-list details:nth-child(8n+6) { --fq-g: url("../assets/images/faq/faq-row-6.png"); }
+.wd-q:nth-child(8n+7), .cv-q:nth-child(8n+7), .pp-faq-list details:nth-child(8n+7) { --fq-g: url("../assets/images/faq/faq-row-7.png"); }
+.wd-q:nth-child(8n+8), .cv-q:nth-child(8n+8), .pp-faq-list details:nth-child(8n+8) { --fq-g: url("../assets/images/faq/faq-row-8.png"); }
