@@ -2966,3 +2966,11 @@ a.wk-btn:hover { transform: translateY(-2px); }
   .ab-banner-in { background: none !important; padding: 26px 6% 22px !important; }
   .ab-banner::after { content: ""; display: block; width: 100%; aspect-ratio: 2.05; background: var(--ab-banner) right center / auto 100% no-repeat; }
 }
+
+/* Services banner on phones only (600px and below): same as About, text on top and the clear photo under it */
+@media (max-width: 600px) {
+  .svp-banner { display: flex; flex-direction: column; background: linear-gradient(160deg, #fde9da, #fbe0cb); }
+  .svp-banner::after { display: none; }
+  .svp-banner-in.svp-wrap { order: 1; background: none; padding: 26px 6% 24px; }
+  .svp-banner-img { order: 2; position: static; z-index: 0; width: 100%; height: auto; aspect-ratio: 2.05; object-fit: cover; object-position: right center; }
+}
