@@ -51,6 +51,9 @@ if ($action === 'enquiry' && $method === 'POST') {
     }
 
     $guard = contact_guard($_POST, $enquiry['message']);
+    if ($guard !== null) {
+        error_log('Enquiry blocked (' . $guard . ') from ' . client_ip()); // so a lost enquiry can be traced
+    }
     if ($guard === 'spam') {
         $reply(true, (string) ($messages['success'] ?? 'Thank you!')); // bots get a fake success
     }

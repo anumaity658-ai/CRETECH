@@ -2,7 +2,8 @@
 /**
  * Enquiry spam protection:
  *  - hidden "website" field that people never fill (bots do)
- *  - signed time token: form must be loaded from our page and not submitted within 3 seconds
+ *  - signed time token: the form must come from our page (no minimum time: browser autofill
+ *    lets real people send it within a second or two, and those enquiries were silently lost)
  *  - at most 5 enquiries per visitor per hour
  *  - messages full of links are rejected
  */
@@ -19,11 +20,12 @@ const ENQUIRY_MAX_LINKS = 3;
  */
 function contact_guard(array $post, string $message): ?string
 {
-    if (trim((string) ($post['website'] ?? '')) !== '') {
+    // honeypot field "sc_hp" (it was "website", which Chrome autofill filled in for real people)
+    if (trim((string) ($post['sc_hp'] ?? '')) !== '') {
         return 'spam';
     }
 
-    $problem = form_token_problem((string) ($post['token'] ?? ''));
+    $problem = form_token_problem((string) ($post['token'] ?? ''), 'enquiry', 0);
     if ($problem === 'expired') {
         return 'expired';
     }

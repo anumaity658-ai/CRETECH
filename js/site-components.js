@@ -894,7 +894,7 @@
       field("tel", "phone", f.phone, "phone", 'maxlength="20" autocomplete="tel" pattern="[0-9+()\\-. ]{7,20}" inputmode="tel"').replace('class="ct-field"', 'class="ct-field ct-wide"') +
       '<label class="ct-field ct-area">' + ctIcon("chat") + '<textarea name="message" required maxlength="4000" placeholder=" "></textarea>' +
       '<span class="ct-ph">' + esc(f.message) + " <i>*</i><small>" + esc(f.messageHelp) + "</small></span></label>" +
-      '<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
+      '<div class="hp" aria-hidden="true"><label>Leave this empty<input name="sc_hp" tabindex="-1" autocomplete="off"></label></div>' +
       '<input type="hidden" name="token" value="' + esc(opts.token || "") + '">' +
       '<div class="form-status ct-status" aria-live="polite">' + (opts.status || "") + "</div>" +
       '<button class="ct-submit" type="submit">' + esc(f.button) + ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>' +
