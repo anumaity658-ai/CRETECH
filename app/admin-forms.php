@@ -106,11 +106,12 @@ function service_sections(int $i): array
 
 function service_detail_index(array $card): ?int
 {
-    if (!preg_match('#^services/([a-z0-9-]+)$#', trim((string) ($card['href'] ?? ''), '/'), $m)) {
-        return null;
-    }
+    // card link: new address "website-development-services" or the old "services/website-development"
+    $href = trim((string) ($card['href'] ?? ''), '/');
+    $old = preg_match('#^services/([a-z0-9-]+)$#', $href, $m) ? $m[1] : null;
     foreach (cms_data()['services'] ?? [] as $j => $s) {
-        if (($s['slug'] ?? '') === $m[1]) {
+        $slug = (string) ($s['slug'] ?? '');
+        if ($slug !== '' && ($old !== null ? $slug === $old : (str_ends_with($slug, '-services') ? $slug : $slug . '-services') === $href)) {
             return $j;
         }
     }
