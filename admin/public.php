@@ -28,7 +28,7 @@ if ($action === 'enquiry' && $method === 'POST') {
         if (wants_json()) {
             json_reply(['ok' => $ok, 'message' => $message], $status);
         }
-        header('Location: ' . url_to('contact') . ($ok ? '?sent=1' : '?error=1'), true, 303);
+        header('Location: ' . url_to('contact-us') . ($ok ? '?sent=1' : '?error=1'), true, 303);
         exit;
     };
 

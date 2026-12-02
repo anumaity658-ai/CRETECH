@@ -103,11 +103,11 @@ function cms_pages(): array
 {
     return [
         'home'                 => ['template' => 'index.html',            'path' => ''],
-        'about'                => ['template' => 'about.html',            'path' => 'about'],
+        'about'                => ['template' => 'about.html',            'path' => 'about-us'],
         'services'             => ['template' => 'services.html',         'path' => 'services'],
         'service-detail'       => ['template' => 'service-detail.html',   'path' => 'services/{slug}'],
         'process'              => ['template' => 'process.html',          'path' => 'process'],
-        'contact'              => ['template' => 'contact.html',          'path' => 'contact'],
+        'contact'              => ['template' => 'contact.html',          'path' => 'contact-us'],
         'privacy-policy'       => ['template' => 'privacy-policy.html',   'path' => 'privacy-policy'],
         'terms-and-conditions' => ['template' => 'terms-and-conditions.html', 'path' => 'terms-and-conditions'],
         'disclaimer'           => ['template' => 'disclaimer.html',       'path' => 'disclaimer'],

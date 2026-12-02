@@ -65,6 +65,9 @@ function url_redirect_for(string $path, array $query): ?string
         'index' => '', 'index.php' => '', 'index.html' => '', 'home' => '', 'page.php' => '',
         'terms' => 'terms-and-conditions', 'terms.php' => 'terms-and-conditions',
         'our-process' => 'process',
+        // the About and Contact pages moved to /about-us and /contact-us (2026-12-02)
+        'about' => 'about-us', 'about.php' => 'about-us', 'about.html' => 'about-us',
+        'contact' => 'contact-us', 'contact.php' => 'contact-us', 'contact.html' => 'contact-us',
     ];
     if (array_key_exists($path, $legacy)) {
         return $legacy[$path];

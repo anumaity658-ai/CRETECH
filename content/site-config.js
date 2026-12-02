@@ -21,20 +21,20 @@ window.SITE_CONFIG = {
 
   "nav": [
     { "label": "Home", "href": "", "page": "home" },
-    { "label": "About Us", "href": "about", "page": "about" },
+    { "label": "About Us", "href": "about-us", "page": "about" },
     { "label": "Services", "href": "services", "page": "services", "dropdown": "services" },
     { "label": "Work Process", "href": "process", "page": "process" },
-    { "label": "Contact Us", "href": "contact", "page": "contact" }
+    { "label": "Contact Us", "href": "contact-us", "page": "contact" }
   ],
-  "headerCta": { "label": "Let’s Talk", "href": "contact" },
+  "headerCta": { "label": "Let’s Talk", "href": "contact-us" },
 
   "footerLinks": {
     "quick": [
       { "label": "Home", "href": "" },
-      { "label": "About Us", "href": "about" },
+      { "label": "About Us", "href": "about-us" },
       { "label": "Services", "href": "services" },
       { "label": "Our Process", "href": "process" },
-      { "label": "Contact Us", "href": "contact" }
+      { "label": "Contact Us", "href": "contact-us" }
     ],
     "services": [
       { "label": "Website Development", "href": "services/website-development" },
@@ -93,7 +93,7 @@ window.SITE_CONFIG = {
           "text": "Custom, scalable and user-friendly websites that build your brand, engage your audience and support your business goals.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=Website%20Development"
+            "href": "contact-us?service=Website%20Development"
           },
           "image": "assets/images/webdev/wd-hero.jpg",
           "imageAlt": "Desktop monitor showing a website design and code editor on a desk"
@@ -172,7 +172,7 @@ window.SITE_CONFIG = {
           "title": "Build Your Website with",
           "highlight": "Squared Creation",
           "text": "Your website should give visitors a clear understanding of who you are, what you offer and how they can connect with you. Squared Creation helps turn your requirements into a practical website that supports your online presence.",
-          "button": { "label": "Get Started Today", "href": "contact?service=Website%20Development" }
+          "button": { "label": "Get Started Today", "href": "contact-us?service=Website%20Development" }
         },
         "faq": {
           "title": "Frequently *Asked Questions*",
@@ -246,7 +246,7 @@ window.SITE_CONFIG = {
           "text": "Turn your app idea into a functional, user-friendly and reliable application for your business, startup or organisation.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=App%20Development"
+            "href": "contact-us?service=App%20Development"
           },
           "image": "assets/images/svc/app-development/hero.jpg",
           "imageAlt": "Two smartphones showing a mobile app with services, booking, products and profile screens"
@@ -583,7 +583,7 @@ window.SITE_CONFIG = {
                   "r": 9,
                   "f": [13.4, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=App%20Development"
+                  "href": "contact-us?service=App%20Development"
                 }
               ]
             }
@@ -684,7 +684,7 @@ window.SITE_CONFIG = {
           "text": "Create clear, attractive and user-friendly interfaces for websites and applications that your users will enjoy and use with ease.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=UI%2FUX%20Design"
+            "href": "contact-us?service=UI%2FUX%20Design"
           },
           "image": "assets/images/svc/ui-ux-design/hero.jpg",
           "imageAlt": "Laptop showing a UI design layout with floating UI and UX icons"
@@ -1005,7 +1005,7 @@ window.SITE_CONFIG = {
                   "r": 9,
                   "f": [13.4, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=UI%2FUX%20Design"
+                  "href": "contact-us?service=UI%2FUX%20Design"
                 }
               ]
             }
@@ -1107,7 +1107,7 @@ window.SITE_CONFIG = {
           "text": "Improve your website’s search presence, reach the right audience and build a stronger online foundation with Squared Creation’s SEO services.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=SEO%20Services"
+            "href": "contact-us?service=SEO%20Services"
           },
           "image": "assets/images/svc/seo-services/hero.jpg",
           "imageAlt": "Laptop showing a search page with a magnifying glass, a target and a growth chart"
@@ -1417,7 +1417,7 @@ window.SITE_CONFIG = {
                   "r": 9,
                   "f": [13.4, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=SEO%20Services"
+                  "href": "contact-us?service=SEO%20Services"
                 }
               ]
             }
@@ -1518,7 +1518,7 @@ window.SITE_CONFIG = {
           "text": "Reach the right audience, generate quality enquiries and promote your products or services with targeted Google Ads campaigns.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=Google%20Ads%20Services"
+            "href": "contact-us?service=Google%20Ads%20Services"
           },
           "image": "assets/images/svc/google-ads-services/hero.jpg",
           "imageAlt": "Google Ads search screen with a rising bar chart, a target and a note listing Target Audience, Quality Leads, More Enquiries and Business Growth"
@@ -1877,7 +1877,7 @@ window.SITE_CONFIG = {
                   "box": [789, 1224, 180, 37],
                   "f": [14.5, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=Google%20Ads%20Services"
+                  "href": "contact-us?service=Google%20Ads%20Services"
                 }
               ]
             }
@@ -1981,7 +1981,7 @@ window.SITE_CONFIG = {
           "text": "Plan, create and manage your social media presence with the right content, visuals and communication that reflects your brand and reaches the right audience.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=Social%20Media%20Marketing"
+            "href": "contact-us?service=Social%20Media%20Marketing"
           },
           "image": "assets/images/svc/social-media-marketing/hero.jpg",
           "imageAlt": "Laptop showing a social media marketing dashboard with a phone and social media icons"
@@ -2410,7 +2410,7 @@ window.SITE_CONFIG = {
                   "r": 9,
                   "f": [13.4, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=Social%20Media%20Marketing"
+                  "href": "contact-us?service=Social%20Media%20Marketing"
                 }
               ]
             }
@@ -2532,7 +2532,7 @@ window.SITE_CONFIG = {
           "text": "Well-structured, clear and relevant content that explains your business, engages your audience and supports your online goals.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=Content%20Writing"
+            "href": "contact-us?service=Content%20Writing"
           },
           "image": "assets/images/svc/content-writing/hero.jpg",
           "imageAlt": "Notebook titled Content Writing with ticked items, a pen, a plant and a stack of books"
@@ -2964,7 +2964,7 @@ window.SITE_CONFIG = {
                   "box": [784, 1264, 173, 36],
                   "f": [14.5, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=Content%20Writing"
+                  "href": "contact-us?service=Content%20Writing"
                 }
               ]
             }
@@ -3066,7 +3066,7 @@ window.SITE_CONFIG = {
           "text": "Visual designs that communicate your message clearly, strengthen your brand identity and create a lasting impression across digital platforms.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=Graphic%20Design%20%26%20Creative%20Content"
+            "href": "contact-us?service=Graphic%20Design%20%26%20Creative%20Content"
           },
           "image": "assets/images/svc/graphic-design-creative-content/hero.jpg",
           "imageAlt": "Tablet showing a design app, paint brushes in a jar and colour swatches on a desk"
@@ -3501,7 +3501,7 @@ window.SITE_CONFIG = {
                   "box": [785, 1268, 177, 36],
                   "f": [14.5, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=Graphic%20Design%20%26%20Creative%20Content"
+                  "href": "contact-us?service=Graphic%20Design%20%26%20Creative%20Content"
                 }
               ]
             }
@@ -3604,7 +3604,7 @@ window.SITE_CONFIG = {
           "text": "Keep your website secure, up to date and recoverable with reliable security and backup solutions.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=Website%20Security%20%26%20Backup"
+            "href": "contact-us?service=Website%20Security%20%26%20Backup"
           },
           "image": "assets/images/svc/website-security-backup/hero.jpg",
           "imageAlt": "Glowing security shield with a padlock in front of servers and a cloud backup icon"
@@ -3980,7 +3980,7 @@ window.SITE_CONFIG = {
                   "r": 18,
                   "f": [14.5, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=Website%20Security%20%26%20Backup"
+                  "href": "contact-us?service=Website%20Security%20%26%20Backup"
                 }
               ]
             }
@@ -4091,7 +4091,7 @@ window.SITE_CONFIG = {
           "text": "Keep your website updated, secure and running smoothly with reliable maintenance and ongoing support.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=Website%20Maintenance%20%26%20Support"
+            "href": "contact-us?service=Website%20Maintenance%20%26%20Support"
           },
           "image": "assets/images/svc/website-maintenance-support/hero.jpg",
           "imageAlt": "Laptop showing a website health check with updates, security, performance and backup ticked, next to a coffee mug"
@@ -4420,7 +4420,7 @@ window.SITE_CONFIG = {
                   "box": [784, 1210, 168, 35],
                   "f": [13.4, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=Website%20Maintenance%20%26%20Support"
+                  "href": "contact-us?service=Website%20Maintenance%20%26%20Support"
                 }
               ]
             }
@@ -4522,7 +4522,7 @@ window.SITE_CONFIG = {
           "text": "Create focused landing pages that turn visitors into enquiries, registrations and real business opportunities.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=Landing%20Page%20Development"
+            "href": "contact-us?service=Landing%20Page%20Development"
           },
           "image": "assets/images/svc/landing-page-development/hero.jpg",
           "imageAlt": "Landing page with a Get a Free Consultation form next to a target and a rising growth chart"
@@ -4865,7 +4865,7 @@ window.SITE_CONFIG = {
                   "r": 19,
                   "f": [14.5, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=Landing%20Page%20Development"
+                  "href": "contact-us?service=Landing%20Page%20Development"
                 }
               ]
             }
@@ -4976,7 +4976,7 @@ window.SITE_CONFIG = {
           "text": "Get your website online with the right domain, reliable hosting and proper configuration.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=Domain%20%26%20Hosting%20Setup"
+            "href": "contact-us?service=Domain%20%26%20Hosting%20Setup"
           },
           "image": "assets/images/svc/domain-hosting-setup/hero.jpg",
           "imageAlt": "Glass cloud with a domain search bar showing www.yourdomain.com next to a stack of server units"
@@ -5305,7 +5305,7 @@ window.SITE_CONFIG = {
                   "box": [785, 1204, 175, 37],
                   "f": [13.4, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=Domain%20%26%20Hosting%20Setup"
+                  "href": "contact-us?service=Domain%20%26%20Hosting%20Setup"
                 }
               ]
             }
@@ -5412,7 +5412,7 @@ window.SITE_CONFIG = {
           "text": "Automate daily tasks, integrate your business applications and keep your workflow organised and efficient.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=Business%20Automation%20%26%20Integration"
+            "href": "contact-us?service=Business%20Automation%20%26%20Integration"
           },
           "image": "assets/images/svc/business-automation-integration/hero.jpg",
           "imageAlt": "Business Automation notepad with ticked tasks next to connected app icons for email, team, data, calendar and reports"
@@ -5745,7 +5745,7 @@ window.SITE_CONFIG = {
                   "r": 17,
                   "f": [14, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=Business%20Automation%20%26%20Integration"
+                  "href": "contact-us?service=Business%20Automation%20%26%20Integration"
                 }
               ]
             }
@@ -5856,7 +5856,7 @@ window.SITE_CONFIG = {
           "text": "Make your website faster, smoother and more efficient for a better user experience.",
           "primary": {
             "label": "Get Started",
-            "href": "contact?service=Website%20Speed%20Optimization"
+            "href": "contact-us?service=Website%20Speed%20Optimization"
           },
           "image": "assets/images/svc/website-speed-optimization/hero.jpg",
           "imageAlt": "Glass screen with a speed gauge reading Fast Loading and a rocket"
@@ -6191,7 +6191,7 @@ window.SITE_CONFIG = {
                   "box": [783, 1202.5, 176, 37],
                   "f": [13.4, 700, 0, "O"],
                   "label": "Get Started Today",
-                  "href": "contact?service=Website%20Speed%20Optimization"
+                  "href": "contact-us?service=Website%20Speed%20Optimization"
                 }
               ]
             }
@@ -6286,7 +6286,7 @@ window.SITE_CONFIG = {
         "titleLines": ["Your Ideas", "Our Digital"],
         "script": "Magic",
         "intro": "Websites, Content, Design, SEO and Digital Marketing — everything your business needs to grow, at one place.",
-        "primary": { "label": "Start Your Project", "href": "contact" },
+        "primary": { "label": "Start Your Project", "href": "contact-us" },
         "secondary": { "label": "Explore Services", "href": "services" },
         "image": "assets/images/hero/hero-1.jpg",
         "imageSmall": "assets/images/hero/hero-1-mobile.jpg",
@@ -6299,7 +6299,7 @@ window.SITE_CONFIG = {
         "titleLines": ["Our Technology.", "Real Business"],
         "script": "Growth.",
         "intro": "From website and app development to UI/UX design, SEO, digital marketing and content creation — Squared Creation helps startups, individuals and businesses turn ideas into powerful online brands.",
-        "primary": { "label": "Start Your Project", "href": "contact" },
+        "primary": { "label": "Start Your Project", "href": "contact-us" },
         "secondary": { "label": "Explore Services", "href": "services" },
         "image": "assets/images/hero/hero-2.jpg",
         "imageSmall": "assets/images/hero/hero-2-mobile.jpg",
@@ -6313,7 +6313,7 @@ window.SITE_CONFIG = {
         "titleLines": ["Make Your Brand Seen.", "Make Your Business"],
         "script": "Grow.",
         "intro": "From SEO and social media to content creation and paid campaigns — Squared Creation helps your business reach the right audience, build online visibility and turn attention into real growth.",
-        "primary": { "label": "Grow Your Business", "href": "contact" },
+        "primary": { "label": "Grow Your Business", "href": "contact-us" },
         "secondary": { "label": "Explore Marketing Services", "href": "services" },
         "image": "assets/images/hero/hero-3.jpg",
         "imageSmall": "assets/images/hero/hero-3-mobile.jpg",
@@ -6342,7 +6342,7 @@ window.SITE_CONFIG = {
         { "title": "Clear Work. Clear Communication.", "text": "We discuss the work and cost before starting. You stay informed about the progress and know what is happening at every stage." },
         { "title": "Built Around Your Business", "text": "Your business has its own goals and needs. We plan each project around your requirements instead of using the same ready-made approach for everyone." }
       ],
-      "button": { "label": "Know More About Us", "href": "about" }
+      "button": { "label": "Know More About Us", "href": "about-us" }
     },
     "servicesSection": {
       "title": "What We Can Do *for You*",
@@ -6365,7 +6365,7 @@ window.SITE_CONFIG = {
       "eyebrow": "Our Work",
       "title": "Real Projects, *Built End to End*",
       "text": "Websites we planned, designed, wrote and developed from start to finish.",
-      "button": { "label": "Start Your Project →", "href": "contact" },
+      "button": { "label": "Start Your Project →", "href": "contact-us" },
       "doneLabel": "What we did",
       "projects": [
         {
@@ -6409,35 +6409,35 @@ window.SITE_CONFIG = {
           "icon": "globe", "title": "For Every\nIndustry",
           "text": "Every industry has different digital needs. From healthcare and education to retail and e-commerce, we build solutions that fit your work.",
           "image": "assets/images/journey/industry.jpg", "imageAlt": "Glowing globe with healthcare, education, e-commerce, travel and hospitality icons above a laptop",
-          "cta": { "label": "Get Started", "href": "contact" },
+          "cta": { "label": "Get Started", "href": "contact-us" },
           "box": { "x": 63, "y": 568, "w": 425, "h": 292 }, "photoAt": 58.6
         },
         {
           "icon": "user", "title": "For Individuals &\nFreelancers",
           "text": "Create a personal website, portfolio, professional email or online presence to present your skills and work.",
           "image": "assets/images/journey/individuals.jpg", "imageAlt": "Freelancer thinking while working on a laptop",
-          "cta": { "label": "Get Started", "href": "contact" },
+          "cta": { "label": "Get Started", "href": "contact-us" },
           "box": { "x": 567, "y": 594, "w": 436, "h": 266 }, "photoAt": 52.5
         },
         {
           "icon": "rocket", "title": "For Startups",
           "text": "Turn your ideas into websites, applications and digital platforms that support your business plans.",
           "image": "assets/images/journey/startups.jpg", "imageAlt": "Startup founder smiling at his laptop",
-          "cta": { "label": "Get Started", "href": "contact" },
+          "cta": { "label": "Get Started", "href": "contact-us" },
           "box": { "x": 680, "y": 214, "w": 408, "h": 236 }, "photoAt": 48.5
         },
         {
           "icon": "store", "title": "For Small\nBusinesses",
           "text": "Build your online presence, reach potential customers and manage your business through suitable technical and digital services.",
           "image": "assets/images/journey/small-businesses.jpg", "imageAlt": "Small business owner standing in her shop",
-          "cta": { "label": "Get Started", "href": "contact" },
+          "cta": { "label": "Get Started", "href": "contact-us" },
           "box": { "x": 1055, "y": 497, "w": 403, "h": 260 }, "photoAt": 57.8
         },
         {
           "icon": "building", "title": "For Companies &\nOrganisations",
           "text": "Get website development, application development, design and digital marketing support according to your project requirements.",
           "image": "assets/images/journey/companies.jpg", "imageAlt": "Modern glass office building",
-          "cta": { "label": "Get Started", "href": "contact" },
+          "cta": { "label": "Get Started", "href": "contact-us" },
           "box": { "x": 1221, "y": 139, "w": 399, "h": 267 }, "photoAt": 61
         }
       ],
@@ -6902,7 +6902,7 @@ window.SITE_CONFIG = {
     "title": "Have an Idea? Let’s Make It",
     "script": "Happen.",
     "text": "Whether you need a website, a mobile application, a professional design or support with digital marketing, we are ready to discuss your requirements.",
-    "button": { "label": "Let’s Talk", "href": "contact" }
+    "button": { "label": "Let’s Talk", "href": "contact-us" }
   },
 
   "process": {
@@ -6960,7 +6960,7 @@ window.SITE_CONFIG = {
     "cta": {
       "title": "Have a Project in Mind?",
       "text": "Let’s turn your idea into a real and impactful digital solution.",
-      "button": { "label": "Let’s Discuss Your Project", "href": "contact" }
+      "button": { "label": "Let’s Discuss Your Project", "href": "contact-us" }
     }
   },
 
@@ -7026,7 +7026,7 @@ window.SITE_CONFIG = {
     "partner": {
       "title": "More Than a Service Provider",
       "text": "A partner who understands your idea, values your goals and works with you to make them real.",
-      "button": { "label": "Let’s Work Together", "href": "contact" }
+      "button": { "label": "Let’s Work Together", "href": "contact-us" }
     }
   },
 
@@ -7038,7 +7038,7 @@ window.SITE_CONFIG = {
       "text": "From building powerful websites to creating smart apps, we deliver end-to-end technical and digital solutions that help your brand grow, engage and succeed online.",
       "image": "assets/images/services-page/svc-banner.jpg",
       "primary": { "label": "Explore Our Services", "href": "services#all-services" },
-      "secondary": { "label": "Get a Free Consultation", "href": "contact" }
+      "secondary": { "label": "Get a Free Consultation", "href": "contact-us" }
     },
     "cards": [
       { "title": "Website Development", "text": "Build responsive, modern and business-focused websites that create a strong online presence.", "tone": "orange", "image": "assets/images/services-page/svc-01.jpg", "href": "services/website-development" },
@@ -7061,8 +7061,8 @@ window.SITE_CONFIG = {
       "title": "Have an Idea?",
       "highlight": "Let’s Make It Happen.",
       "text": "Discuss your requirements and find the right digital solution for your business.",
-      "primary": { "label": "Start Your Project", "href": "contact" },
-      "secondary": { "label": "Contact Us", "href": "contact" }
+      "primary": { "label": "Start Your Project", "href": "contact-us" },
+      "secondary": { "label": "Contact Us", "href": "contact-us" }
     }
   },
 
