@@ -40,15 +40,16 @@
 
   // map image pixels onto the photo box exactly like object-fit: cover + object-position does
   var fit = function (it) {
-    var box = it.img.getBoundingClientRect(), cs = getComputedStyle(it.img);
+    var cs = getComputedStyle(it.img);
     var bw = it.img.offsetWidth, bh = it.img.offsetHeight, nw = it.img.naturalWidth, nh = it.img.naturalHeight;
     if (!nw || !bw) return null;
     if (it.c.width !== Math.round(bw * DPR) || it.c.height !== Math.round(bh * DPR)) { it.c.width = Math.round(bw * DPR); it.c.height = Math.round(bh * DPR); }
     var s = Math.max(bw / nw, bh / nh), pos = cs.objectPosition.split(" ").map(parseFloat);
     var ox = (bw - nw * s) * (pos[0] / 100), oy = (bh - nh * s) * ((isNaN(pos[1]) ? 50 : pos[1]) / 100);
     // follow the photo's own zoom / drift so the effects stay glued to the picture
-    it.c.style.transform = cs.transform === "none" ? "" : cs.transform;
-    it.c.style.transformOrigin = cs.transformOrigin; it.c.style.translate = cs.translate; it.c.style.scale = cs.scale;
+    // write the canvas style only when it changed (each write makes the browser redo styles)
+    var st = [cs.transform === "none" ? "" : cs.transform, cs.transformOrigin, cs.translate, cs.scale], k = st.join("|");
+    if (it.k !== k) { it.k = k; it.c.style.transform = st[0]; it.c.style.transformOrigin = st[1]; it.c.style.translate = st[2]; it.c.style.scale = st[3]; }
     return { s: s, ox: ox, oy: oy, phone: /-phone\./.test(it.img.currentSrc || it.img.src) };
   };
 

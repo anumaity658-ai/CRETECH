@@ -3047,3 +3047,6 @@ a.wk-btn:hover { transform: translateY(-2px); }
 @media (max-width: 600px) {
   .ct-features .ct-glass { height: auto !important; min-height: 0 !important; max-height: none !important; aspect-ratio: auto !important; overflow: visible !important; padding-bottom: 14px !important; }
 }
+
+/* Speed: the browser skips layout/paint of homepage sections until they come near the screen (looks the same) */
+body[data-page="home"] .home-about, body[data-page="home"] .home-services, body[data-page="home"] .tech-eco, body[data-page="home"] .journey, body[data-page="home"] .build, body[data-page="home"] .why-cre, body[data-page="home"] .different, body[data-page="home"] .flow, body[data-page="home"] .faqx, body[data-page="home"] .cta { content-visibility: auto; contain-intrinsic-size: auto 900px; }

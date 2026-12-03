@@ -141,12 +141,13 @@
     box.addEventListener("pointerleave", function () { img.style.transform = c.style.transform = ""; });
   }
   var vis = true; new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(box);
-  var t0 = performance.now();
+  var t0 = performance.now(), lastBox = "";
   var frame = function (now) {
     if (vis && !document.hidden && img.clientWidth) {
       var w = img.clientWidth, h = img.clientHeight;
       if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) { c.width = Math.round(w * DPR); c.height = Math.round(h * DPR); }
-      c.style.width = w + "px"; c.style.height = h + "px"; c.style.left = img.offsetLeft + "px"; c.style.top = img.offsetTop + "px";
+      var k = w + "," + h + "," + img.offsetLeft + "," + img.offsetTop; // restyle the canvas only when the photo box moved
+      if (k !== lastBox) { lastBox = k; c.style.width = w + "px"; c.style.height = h + "px"; c.style.left = img.offsetLeft + "px"; c.style.top = img.offsetTop + "px"; }
       var s = w / 790; g.setTransform(DPR * s, 0, 0, DPR * s, 0, 0); g.clearRect(0, 0, 790, 610);
       scene(reduce ? 6000 : now - t0);
     }

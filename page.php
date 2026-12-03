@@ -54,8 +54,20 @@ $head = '<base href="' . h(url_base()) . '">' . "\n" . seo_head($route, $data);
 $firstSlide = $data['home']['heroSlides'][0] ?? null;
 if ($route['page'] === 'home' && is_array($firstSlide) && !empty($firstSlide['image'])) {
     $small = (string) ($firstSlide['imageSmall'] ?? '');
-    $head .= "\n" . '<link rel="preload" as="image" href="' . h((string) $firstSlide['image']) . '"'
-        . ($small !== '' ? ' media="(min-width: 761px)">' . "\n" . '<link rel="preload" as="image" href="' . h($small) . '" media="(max-width: 760px)">' : '>');
+    $phone = (string) ($firstSlide['imagePhone'] ?? '');
+    // same picks as the hero <picture>: phone photo up to 600px, small photo up to 760px, big photo above
+    $pre = static fn (string $src, string $media) => "\n" . '<link rel="preload" as="image" fetchpriority="high" href="' . h($src) . '"' . ($media !== '' ? ' media="' . $media . '"' : '') . '>';
+    if ($small === '' && $phone === '') {
+        $head .= $pre((string) $firstSlide['image'], '');
+    } else {
+        $head .= $pre((string) $firstSlide['image'], '(min-width: 761px)');
+        if ($phone !== '') {
+            $head .= $pre($phone, '(max-width: 600px)');
+        }
+        if ($small !== '') {
+            $head .= $pre($small, $phone !== '' ? '(min-width: 601px) and (max-width: 760px)' : '(max-width: 760px)');
+        }
+    }
 }
 $trackingHead = tracking_head();
 if ($trackingHead !== '') {
