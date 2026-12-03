@@ -16,7 +16,7 @@ AddDefaultCharset UTF-8
     RewriteEngine On
 
     # ---- Security: private folders and dot-files ------------------------
-    RewriteRule ^(app|storage|database|docs)(/|$) - [F,L]
+    RewriteRule ^(app|storage|database|docs|tools)(/|$) - [F,L]
     RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
     # ---- Admin panel: /admin opens admin/index.php ----------------------
@@ -30,6 +30,14 @@ AddDefaultCharset UTF-8
     RewriteCond %{REQUEST_FILENAME} \.(jpe?g|png)$ [NC]
     RewriteCond %{REQUEST_FILENAME}.webp -f
     RewriteRule ^(.+)$ $1.webp [T=image/webp,L]
+
+    # Uploaded photo without a WebP copy yet: webp.php makes it once, then the rule above serves it
+    RewriteCond %{HTTP_ACCEPT} image/webp
+    RewriteCond %{REQUEST_URI} ^/uploads/media/[^/]+\.(jpe?g|png)$ [NC]
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteCond %{REQUEST_FILENAME}.webp !-f
+    RewriteCond %{REQUEST_FILENAME}.nowebp !-f
+    RewriteRule ^ webp.php [L]
 
     # ---- Real files are served directly (except HTML templates) ----------
     RewriteCond %{REQUEST_FILENAME} -f

@@ -305,6 +305,9 @@ function admin_save_upload(?array $file)
     if (!move_uploaded_file($file['tmp_name'], $dir . '/' . $name)) {
         return 'An image could not be saved. Please try again.';
     }
+    // WebP copy for faster pages (same picture, smaller file)
+    require_once __DIR__ . '/webp.php';
+    webp_make($dir . '/' . $name);
     activity_log('work', 'Image uploaded', $name . ' (' . $info[0] . ' × ' . $info[1] . ' px)');
     return ['path' => 'uploads/media/' . $name, 'w' => $info[0], 'h' => $info[1]];
 }
