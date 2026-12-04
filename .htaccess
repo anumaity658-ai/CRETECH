@@ -25,6 +25,13 @@ AddDefaultCharset UTF-8
     # ---- Sitemap ---------------------------------------------------------
     RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
+    # ---- Hotlink protection: other websites cannot show our photos/videos -
+    # Allowed: our own pages, direct visits (no referrer), search engines and social apps (share previews)
+    RewriteCond %{HTTP_REFERER} !^$
+    RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)*squaredcreation\.com(/|$) [NC]
+    RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)*(google|googleusercontent|bing|yahoo|duckduckgo|yandex|facebook|fb|whatsapp|instagram|linkedin|twitter|x|t|pinterest|telegram)\.[a-z.]+(/|$) [NC]
+    RewriteRule \.(jpe?g|png|gif|webp|svg|avif|mp4|webm)$ - [F,NC,L]
+
     # ---- WebP: serve photo.jpg.webp instead of photo.jpg when it exists --
     RewriteCond %{HTTP_ACCEPT} image/webp
     RewriteCond %{REQUEST_FILENAME} \.(jpe?g|png)$ [NC]
