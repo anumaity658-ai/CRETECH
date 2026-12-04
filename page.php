@@ -69,6 +69,9 @@ if ($route['page'] === 'home' && is_array($firstSlide) && !empty($firstSlide['im
         }
     }
 }
+// copy protection for the public website (not the admin panel)
+$head .= "\n" . '<script src="js/protect.js" defer></script>'
+    . "\n" . '<style>body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:default}input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}@media print{body{display:none!important}}</style>';
 $trackingHead = tracking_head();
 if ($trackingHead !== '') {
     $head .= "\n" . $trackingHead;
