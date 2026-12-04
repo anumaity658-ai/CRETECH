@@ -520,6 +520,20 @@
       '<div class="df-copy"><h3>' + softRich(card.title) + '</h3><span class="df-bar" aria-hidden="true"></span><p>' + softRich(card.text) + "</p></div></article>";
   }
 
+  /* ---------- Homepage "Our Work, Growth & Trust": the design image itself (laptop: full image; phone: heading + four pieces in 2 x 2). Motion: js/home-trust.js ---------- */
+  function homeTrust(section) {
+    if (!section || !(section.stats || []).length) return "";
+    var title = String(section.title || "").replace(/\*/g, ""), dir = "assets/images/trust/";
+    var label = function (x) { return (+x.number || 0) + (x.suffix || "") + " " + String(x.label || "").replace(/\n/g, " "); };
+    var alt = section.stats.slice(0, 4).map(label).join(", ");
+    var img = function (f, w, h, cls, al) { return '<img class="' + cls + '" src="' + dir + f + '" width="' + w + '" height="' + h + '" alt="' + esc(al || "") + '" loading="lazy" decoding="async">'; };
+    var tiles = [1, 2, 3, 4].map(function (n, i) { return img("trust-" + n + ".jpg", 450, 370, "gt-tile", label(section.stats[i] || {})).replace('class="gt-tile"', 'class="gt-tile" style="--i:' + i + '"'); }).join("");
+    return '<section class="gt" aria-label="' + esc(title) + '">' +
+      '<h2 class="gt-sr">' + esc(title) + "</h2>" + (section.text ? '<p class="gt-sr">' + esc(section.text) + "</p>" : "") +
+      '<div class="gt-wide">' + img("trust.jpg", 1920, 819, "gt-full", title + " - " + alt) + "</div>" +
+      '<div class="gt-narrow">' + img("trust-head.jpg", 1120, 225, "gt-headimg", title) + '<div class="gt-grid">' + tiles + "</div></div></section>";
+  }
+
   function homeDifferent(section) {
     if (!section) return "";
     var bg = section.background || {}, glass = section.glass || {};
@@ -1273,7 +1287,7 @@
   window.SiteComponents = {
     esc: esc, rich: rich, link: link, image: image, button: button, brand: brand,
     header: header, footer: footer, heroSlider: heroSlider, subHero: subHero, sectionHeading: sectionHeading,
-    serviceCard: serviceCard, homeAbout: homeAbout, homeServices: homeServices, homeWork: homeWork, homeTech: homeTech, homeJourney: homeJourney, homeBuild: homeBuild, homeWhy: homeWhy, homeDifferent: homeDifferent, homeFlow: homeFlow, homeFaq: homeFaq, aboutPage: aboutPage, servicesPage: servicesPage, processPage: processPage, contactPage: contactPage, serviceHero: serviceHero, serviceLanding: serviceLanding, serviceCanvas: serviceCanvas, otherServices: otherServices, plainCard: plainCard, faqItem: faqItem, processSteps: processSteps,
+    serviceCard: serviceCard, homeAbout: homeAbout, homeServices: homeServices, homeWork: homeWork, homeTech: homeTech, homeJourney: homeJourney, homeBuild: homeBuild, homeWhy: homeWhy, homeDifferent: homeDifferent, homeTrust: homeTrust, homeFlow: homeFlow, homeFaq: homeFaq, aboutPage: aboutPage, servicesPage: servicesPage, processPage: processPage, contactPage: contactPage, serviceHero: serviceHero, serviceLanding: serviceLanding, serviceCanvas: serviceCanvas, otherServices: otherServices, plainCard: plainCard, faqItem: faqItem, processSteps: processSteps,
     cta: cta, notice: notice
   };
 })();

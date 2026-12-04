@@ -6822,6 +6822,17 @@ window.SITE_CONFIG = {
         }
       ]
     },
+    "trustSection": {
+      "_note": "\"Our Work, Growth & Trust\" (just after Why Choose Us). *word* = orange with the brush underline. Four stats in this order: number, suffix, label (\\n = line break).",
+      "title": "Our Work, Growth & *Trust*",
+      "text": "A journey built on consistency, collaboration and long-term trust.",
+      "stats": [
+        { "number": 100, "suffix": "+", "label": "Projects\nSuccessfully\nDelivered" },
+        { "number": 30, "suffix": "+", "label": "Developers &\nDigital\nProfessionals" },
+        { "number": 20, "suffix": "+", "label": "Clients &\nOrganisations\nServed" },
+        { "number": 50, "suffix": "+", "label": "Trusted\nBusiness\nPartners" }
+      ]
+    },
     "differentSection": {
       "_note": "\"What Makes Squared Creation Different?\". Cards show in this order. box / imageBox are px on the 1774 x 887 desktop canvas (the background image size); canvasHeight = shown height of that canvas (lower = less space under the cards). tint = three glass colours (top, middle, bottom), edge = the coloured glass edge. glass = transparency (0-1) and blur (px) for all cards. titleSize / textSize / lineHeight optional (canvas px). \\n in titles and texts is a line break on desktop only.",
       "background": {

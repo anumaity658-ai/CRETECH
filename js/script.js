@@ -42,11 +42,12 @@
     var journey = C.homeJourney(h.journeySection);
     var build = C.homeBuild(h.buildSection);
     var why = C.homeWhy(h.whySection);
+    var trust = C.homeTrust(h.trustSection);
     var different = C.homeDifferent(h.differentSection);
     var process = C.homeFlow(h.processFlow, "flow-process");
     var faqSection = C.homeFaq(h.faqSection);
 
-    return heroHtml + about + services + work + tech + journey + build + why + different + process + faqSection + C.cta(data);
+    return heroHtml + about + services + work + tech + journey + build + why + trust + different + process + faqSection + C.cta(data);
   };
 
   pages.services = function () {
