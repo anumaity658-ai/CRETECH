@@ -74,7 +74,7 @@ $banner = $route['service'] !== null
     ? (string) ($route['service']['page']['hero']['image'] ?? '')
     : ($route['page'] === 'about' ? (string) ($data['about']['banner']['image'] ?? '') : '');
 if ($banner !== '' && !str_starts_with($banner, 'http')) {
-    $head .= "\n" . '<link rel="preload" as="image" fetchpriority="high" href="' . h($banner) . '">';
+    $head .= "\n" . '<link rel="preload" as="image" href="' . h($banner) . '">';
 }
 // copy protection for the public website (not the admin panel)
 $head .= "\n" . '<script src="js/protect.js" defer></script>'
