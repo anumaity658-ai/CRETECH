@@ -35,6 +35,14 @@ foreach ($data['services'] ?? [] as $i => $service) {
         $data['services'][$i]['heroImage'] = (string) ($service['page']['hero']['image'] ?? $service['hero']['image'] ?? '');
         unset($data['services'][$i]['page']);
     }
+    // homepage carousel: card-size cut of the same banner (tools/make-svc-cards.php), while it is up to date
+    if ($route['page'] === 'home' && is_array($service)) {
+        $hero = (string) ($service['page']['hero']['image'] ?? $service['hero']['image'] ?? '');
+        $card = 'assets/images/svc-cards/' . ($service['slug'] ?? '') . '.jpg';
+        if ($hero !== '' && is_file(__DIR__ . '/' . $card) && is_file(__DIR__ . '/' . $hero) && filemtime(__DIR__ . '/' . $card) >= filemtime(__DIR__ . '/' . $hero)) {
+            $data['services'][$i]['cardImage'] = $card;
+        }
+    }
 }
 
 $template = (string) file_get_contents(__DIR__ . '/' . $route['template']);

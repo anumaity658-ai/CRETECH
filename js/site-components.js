@@ -262,22 +262,25 @@
       "</div></a>";
   }
 
+  /* Homepage services, "center focus": the middle card large and sharp, the cards beside it smaller and soft.
+     Each card shows its service-page banner. Movement: js/svc-focus.js */
   function homeServices(section, services) {
     var bySlug = {};
     (services || []).forEach(function (s) { bySlug[s.slug] = s; });
-    var cards = (section.cards || []).filter(function (c) { return bySlug[c.slug]; }).map(function (c) {
-      return homeServiceCard(c, bySlug[c.slug]);
+    var cards = (section.cards || []).filter(function (c) { return bySlug[c.slug]; }).map(function (c, i) {
+      var s = bySlug[c.slug], title = String(c.title || s.title).replace(/\n/g, " ");
+      var photo = s.cardImage || s.heroImage || image(c.image || s.image, 800);
+      return '<a class="cfx-card" href="' + esc(svcPath(c.slug)) + '"' + (i ? ' aria-hidden="true" tabindex="-1"' : "") + ">" +
+        '<span class="cfx-img"><img src="' + esc(photo) + '" alt="' + esc(title) + '" width="800" height="400" loading="lazy" decoding="async"></span>' +
+        '<span class="cfx-text"><h3>' + esc(title) + "</h3><p>" + esc(c.text || s.short) + "</p></span></a>";
     }).join("");
-    var btn = section.button;
-    return '<section class="home-services">' +
-      '<div class="svc-head"><div class="svc-head-copy"><span class="svc-kicker" aria-hidden="true"></span>' +
-      "<h2>" + rich(section.title) + "</h2>" + (section.text ? "<p>" + esc(section.text) + "</p>" : "") + "</div>" +
-      (btn ? '<a class="svc-all" href="' + link(btn.href) + '">' + esc(btn.label) + " " + ICONS.arrowUpRight + "</a>" : "") + "</div>" +
-      '<div class="svc-grid">' + cards + "</div>" +
-      '<svg class="svc-wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true">' +
-      '<defs><linearGradient id="svcWave" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f9c79c" stop-opacity=".25"/><stop offset=".55" stop-color="#f7a25d" stop-opacity=".55"/><stop offset="1" stop-color="#f47721"/></linearGradient></defs>' +
-      '<path d="M0 92C260 64 520 58 800 74s560 22 800-38V120H0Z" fill="#fde9d8"/>' +
-      '<path d="M0 108C320 86 640 84 940 96s460 4 660-52v76H0Z" fill="url(#svcWave)"/></svg>' +
+    return '<section class="cfx">' +
+      '<div class="cfx-head"><span class="cfx-eyebrow">Our Services</span><h2>' + rich(section.title) + "</h2>" +
+      (section.text ? "<p>" + esc(section.text) + "</p>" : "") + "</div>" +
+      '<div class="cfx-stage" tabindex="0" aria-roledescription="carousel" aria-label="Our services">' + cards + "</div>" +
+      '<div class="cfx-ctrl"><button class="cfx-prev" type="button" aria-label="Previous service">&#8249;</button>' +
+      '<span class="cfx-count" aria-live="polite"></span>' +
+      '<button class="cfx-next" type="button" aria-label="Next service">&#8250;</button></div>' +
       "</section>";
   }
 
