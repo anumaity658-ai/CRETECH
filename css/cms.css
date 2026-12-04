@@ -3068,10 +3068,10 @@ body[data-page="home"] .home-about, body[data-page="home"] .home-services, body[
 /* card = one frosted glass slab: the picture fills the top and melts into frosted glass below (as in the design) */
 .os-card { flex: 0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); position: relative; display: block; container-type: inline-size; aspect-ratio: 372 / 492; align-self: flex-start;
   overflow: hidden; isolation: isolate; border-radius: 1.13cqw; color: #2a1d1a; text-decoration: none;
-  background: linear-gradient(180deg, rgba(255, 248, 242, .22), rgba(255, 240, 228, .3));
-  -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
-  border: 1.5px solid rgba(255, 255, 255, .92);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), inset 0 0 26px rgba(255, 255, 255, .4), 0 0 14px rgba(255, 236, 214, .7),
+  background: linear-gradient(180deg, rgba(255, 244, 238, .42), rgba(252, 232, 220, .55) 60%, rgba(255, 240, 230, .6));
+  -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1);
+  border: 2px solid rgba(255, 250, 244, .95);
+  box-shadow: inset 0 0 0 1px rgba(255, 214, 178, .45), inset 0 0 22px rgba(255, 255, 255, .55), 0 0 12px rgba(255, 238, 220, .9),
     0 16px 22px -14px rgba(255, 160, 70, .75), 0 30px 46px -30px rgba(130, 60, 20, .4);
   transition: transform .5s ease, box-shadow .5s ease, opacity .7s ease, visibility .7s; }
 /* golden light along the bottom edge */
@@ -3081,26 +3081,23 @@ body[data-page="home"] .home-about, body[data-page="home"] .home-services, body[
   box-shadow: inset 0 0 0 1px rgba(255, 220, 180, .6), inset 0 0 26px rgba(255, 255, 255, .45), 0 0 18px rgba(255, 210, 160, .9),
     0 20px 26px -14px rgba(255, 140, 40, .8), 0 34px 50px -30px rgba(130, 60, 20, .45); }
 .os-card.os-out { opacity: 0; visibility: hidden; }
-.os-img { position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: 96cqw; overflow: hidden;
-  -webkit-mask: linear-gradient(180deg, #000 72%, transparent 100%); mask: linear-gradient(180deg, #000 72%, transparent 100%); }
+/* picture: inside the glass with a hair of glass around it, rounded on all corners, clear lower edge (as in the design) */
+.os-img { position: absolute; z-index: 1; left: .6cqw; right: .6cqw; top: .6cqw; height: 79.8cqw; overflow: hidden; border-radius: 5.8cqw 5.8cqw 3.6cqw 3.6cqw;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7), 0 6px 12px -8px rgba(150, 80, 40, .35); }
 .os-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* frosted lower glass: blurs the picture/room behind it, fades in at its top edge */
-.os-body { position: absolute; z-index: 1; left: 0; right: 0; top: 76cqw; bottom: 0;
-  background: linear-gradient(180deg, rgba(255, 246, 240, 0), rgba(255, 244, 236, .5) 14%, rgba(255, 241, 232, .55));
-  -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
-  -webkit-mask: linear-gradient(180deg, transparent, #000 13%); mask: linear-gradient(180deg, transparent, #000 13%); }
-.os-ttl { position: absolute; left: 6.2cqw; top: 8.4cqw; right: 3cqw; display: flex; align-items: center; }
-.os-icw { flex: none; width: 18.8cqw; height: 18.8cqw; display: grid; place-items: center; border-radius: 4.6cqw;
-  background: linear-gradient(145deg, rgba(255, 255, 255, .55), rgba(255, 238, 224, .25)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 4px 10px -4px rgba(200, 110, 50, .25); }
-.os-ico { width: 11.5cqw; height: 11.5cqw; color: #f06f12; }
-.os-ttl i { flex: none; width: 1.5px; height: 13cqw; margin: 0 4.4cqw 0 3.6cqw; background: linear-gradient(180deg, rgba(236, 140, 80, .15), rgba(226, 120, 60, .7), rgba(236, 140, 80, .15)); }
-.os-ttl h3 { margin: 0; font: 800 7.3cqw/1.12 "Manrope", "DM Sans", sans-serif; letter-spacing: -.012em; color: #26191a; }
-.os-long .os-ttl h3 { font-size: 6cqw; }
-.os-body p { position: absolute; left: 8.9cqw; right: 20cqw; top: 31cqw; margin: 0; font: 400 4.95cqw/1.4 "Manrope", "DM Sans", sans-serif; color: #463b39;
+/* lower half: plain frosted glass */
+.os-body { position: absolute; z-index: 0; left: 0; right: 0; top: 80.4cqw; bottom: 0; }
+.os-ttl { position: absolute; left: 10.6cqw; top: 5.6cqw; right: 3cqw; display: flex; align-items: center; }
+.os-icw { flex: none; display: block; width: 15cqw; height: 15cqw; }
+.os-ico { display: block; width: 100%; height: 100%; color: #f2741a; stroke-width: 1.75; }
+.os-ttl i { flex: none; width: 1.5px; height: 13.6cqw; margin: 0 5.4cqw 0 3.2cqw; background: linear-gradient(180deg, rgba(232, 120, 50, .35), rgba(226, 112, 40, .8), rgba(232, 120, 50, .35)); }
+.os-ttl h3 { margin: 0; font: 800 7.6cqw/1.05 "Manrope", "DM Sans", sans-serif; letter-spacing: -.015em; color: #221617; }
+.os-long .os-ttl h3 { font-size: 6.2cqw; }
+.os-body p { position: absolute; left: 10.6cqw; right: 19cqw; top: 25.5cqw; margin: 0; font: 400 5.15cqw/1.3 "Manrope", "DM Sans", sans-serif; color: #574945;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.os-go { position: absolute; right: 3.8cqw; bottom: 8.6cqw; width: 12.4cqw; height: 12.4cqw; display: grid; place-items: center; border-radius: 50%; color: #f06f12;
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .95), rgba(255, 243, 234, .7) 75%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 4px 12px -3px rgba(230, 120, 50, .4), 0 0 14px rgba(255, 200, 150, .45); transition: transform .35s ease; }
-.os-go svg { width: 60%; height: 60%; stroke-width: 2.4; }
+.os-go { position: absolute; right: 5.4cqw; bottom: 9cqw; width: 12cqw; height: 12cqw; display: grid; place-items: center; border-radius: 50%; color: #f2741a;
+  background: radial-gradient(circle at 40% 30%, #fffaf6, #fdeee4 70%, #f9e2d4); box-shadow: 0 0 0 1px rgba(255, 255, 255, .85), 0 5px 12px -4px rgba(200, 100, 40, .35), 0 0 16px rgba(255, 214, 180, .55); transition: transform .35s ease; }
+.os-go svg { width: 58%; height: 58%; stroke-width: 2.6; }
 .os-card:hover .os-go { transform: translateX(4px); }
 .os-arw { position: absolute; z-index: 2; top: 42.3%; width: 4.03%; aspect-ratio: 1; padding: 0; transform: translateY(-50%); display: grid; place-items: center; border-radius: 50%; cursor: pointer; color: #ef7418;
   border: 1px solid rgba(255, 255, 255, .95); background: radial-gradient(circle at 35% 30%, #fff, #fff1e6 75%);
