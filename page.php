@@ -69,6 +69,13 @@ if ($route['page'] === 'home' && is_array($firstSlide) && !empty($firstSlide['im
         }
     }
 }
+// Service pages and About: start downloading the banner photo straight away (the biggest thing on screen)
+$banner = $route['service'] !== null
+    ? (string) ($route['service']['page']['hero']['image'] ?? '')
+    : ($route['page'] === 'about' ? (string) ($data['about']['banner']['image'] ?? '') : '');
+if ($banner !== '' && !str_starts_with($banner, 'http')) {
+    $head .= "\n" . '<link rel="preload" as="image" fetchpriority="high" href="' . h($banner) . '">';
+}
 // copy protection for the public website (not the admin panel)
 $head .= "\n" . '<script src="js/protect.js" defer></script>'
     . "\n" . '<style>body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:default}input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}@media print{body{display:none!important}}</style>';
