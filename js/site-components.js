@@ -244,7 +244,13 @@
     megaphone: '<path d="M3 10v4a1 1 0 0 0 1 1h3l9 5V4L7 9H4a1 1 0 0 0-1 1Z"/><path d="m7 15 1.5 5h2.5L10 15.5M19 9.5a3 3 0 0 1 0 5"/>',
     share: '<circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="18" r="2.3"/><circle cx="19" cy="18" r="2.3"/><path d="m10.9 7.1-4.8 8.8M13.1 7.1l4.8 8.8M7.3 18h9.4"/>',
     document: '<path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 11h6.5M9 14.5h6.5M9 18h4.5"/>',
-    image: '<rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="16" cy="9" r="1.7"/><path d="m2.5 17 6-6 5 5 2.5-2.5 5 5"/>'
+    image: '<rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="16" cy="9" r="1.7"/><path d="m2.5 17 6-6 5 5 2.5-2.5 5 5"/>',
+    wrench: '<path d="M14.7 6.3a4.5 4.5 0 0 0 5.6 5.6L21 12.6a6.4 6.4 0 0 1-7.9 1.9L6.6 21a2.1 2.1 0 0 1-3-3l6.5-6.5A6.4 6.4 0 0 1 12 3.6l.7.7a4.5 4.5 0 0 0 2 2Z"/>',
+    server: '<rect x="3" y="3.5" width="18" height="7" rx="1.6"/><rect x="3" y="13.5" width="18" height="7" rx="1.6"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/>',
+    gauge: '<path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="m12 17 4.5-5.5"/><circle cx="12" cy="17" r="1.4"/><path d="M6.5 12.5l1.2.8M12 8.5V10M17.5 12.5l-1.2.8"/>',
+    shield: '<path d="M12 2.8 4.5 5.6v5.6c0 5 3.2 8.6 7.5 10 4.3-1.4 7.5-5 7.5-10V5.6L12 2.8Z"/><path d="m8.6 12 2.4 2.4 4.6-4.8"/>',
+    landing: '<rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M2.5 8h19M6 11.5h7M6 14.5h5"/><rect x="6" y="16.5" width="5" height="2" rx="1"/><rect x="14.5" y="11" width="4" height="5" rx=".8"/>',
+    flow: '<rect x="2.5" y="3" width="6.5" height="5" rx="1.2"/><rect x="15" y="3" width="6.5" height="5" rx="1.2"/><rect x="8.75" y="16" width="6.5" height="5" rx="1.2"/><path d="M9 5.5h6M5.75 8v3.5H12v4.5M18.25 8v3.5H12"/>'
   };
   var CARD_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h11M12.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -262,25 +268,33 @@
       "</div></a>";
   }
 
-  /* Homepage services, "center focus": the middle card large and sharp, the cards beside it smaller and soft.
-     Each card shows its service-page banner. Movement: js/svc-focus.js */
+  /* ---------- Homepage "Our Services" (the approved design): the design's own room as the background,
+     glass cards four in view on laptops (3 / 2 / 1 on smaller screens), moving one card at a time in an endless loop, side arrows.
+     Laptop: a 1752 x 897 canvas, the heading is part of the picture (real text kept for search engines).
+     Smaller screens: the same room without the heading, real heading on top. Movement: js/home-services.js ---------- */
+  var OS_ARROW_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var OS_ARROW_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function homeServices(section, services) {
     var bySlug = {};
     (services || []).forEach(function (s) { bySlug[s.slug] = s; });
-    var cards = (section.cards || []).filter(function (c) { return bySlug[c.slug]; }).map(function (c, i) {
-      var s = bySlug[c.slug], title = String(c.title || s.title).replace(/\n/g, " ");
+    var list = (section.cards || []).filter(function (c) { return bySlug[c.slug]; });
+    var cards = list.map(function (c, i) {
+      var s = bySlug[c.slug], title = String(c.title || s.title), plain = title.replace(/\n/g, " ");
       var photo = s.cardImage || s.heroImage || image(c.image || s.image, 800);
-      return '<a class="cfx-card" href="' + esc(svcPath(c.slug)) + '"' + (i ? ' aria-hidden="true" tabindex="-1"' : "") + ">" +
-        '<span class="cfx-img"><img src="' + esc(photo) + '" alt="' + esc(title) + '" width="800" height="400" loading="lazy" decoding="async"></span>' +
-        '<span class="cfx-text"><h3>' + esc(title) + "</h3><p>" + esc(c.text || s.short) + "</p></span></a>";
+      var long = title.split("\n").some(function (l) { return l.length > 16; });
+      return '<a class="os-card' + (long ? " os-long" : "") + '" href="' + esc(svcPath(c.slug)) + '" style="--i:' + i + '">' +
+        '<span class="os-img"><img src="' + esc(photo) + '" alt="' + esc(plain) + '" width="750" height="600" loading="lazy" decoding="async"></span>' +
+        '<span class="os-body"><span class="os-ttl"><span class="os-icw"><svg class="os-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+        (SERVICE_ICONS[c.icon] || SERVICE_ICONS.code) + '</svg></span><i aria-hidden="true"></i><h3>' + esc(title).replace(/\n/g, "<br>") + "</h3></span>" +
+        "<p>" + esc(c.text || s.short) + '</p><span class="os-go" aria-hidden="true">' + CARD_ARROW + "</span></span></a>";
     }).join("");
-    var btn = section.button;
-    return '<section class="cfx"><span class="cfx-bg" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></span>' +
-      '<div class="cfx-head"><div class="cfx-copy"><span class="cfx-eyebrow">Our Services</span><h2>' + rich(section.title) + "</h2>" +
+    return '<section class="os" aria-roledescription="carousel" aria-label="Our services"><div class="os-canvas">' +
+      '<div class="os-head"><span class="os-eye"><i></i>' + esc(section.eyebrow || "What We Offer") + "<i></i></span><h2>" + rich(section.title) + "</h2>" +
       (section.text ? "<p>" + esc(section.text) + "</p>" : "") + "</div>" +
-      (btn ? '<a class="cfx-all" href="' + link(btn.href) + '">' + esc(btn.label) + " " + ICONS.arrowUpRight + "</a>" : "") + "</div>" +
-      '<div class="cfx-stage" tabindex="0" aria-roledescription="carousel" aria-label="Our services">' + cards + "</div>" +
-      "</section>";
+      '<div class="os-stage" tabindex="0"><div class="os-view"><div class="os-track">' + cards + "</div></div>" +
+      '<button type="button" class="os-arw os-prev" aria-label="Previous services">' + OS_ARROW_L + "</button>" +
+      '<button type="button" class="os-arw os-next" aria-label="Next services">' + OS_ARROW_R + "</button></div>" +
+      "</div></section>";
   }
 
   /* ---------- Homepage "For Every Step of Your Journey" section ----------

@@ -6390,8 +6390,9 @@ window.SITE_CONFIG = {
       "button": { "label": "Know More About Us", "href": "about-us" }
     },
     "servicesSection": {
-      "title": "What We Can Do *for You*",
-      "text": "Every business has its own idea. Our team create it through technology and creative work. We provide web development, app development, design, content and digital marketing for every part of the business.",
+      "eyebrow": "What We Offer",
+      "title": "Our *Services*",
+      "text": "A complete blend of technology and creativity to build, grow and strengthen your digital presence.",
       "button": { "label": "View All Services", "href": "services" },
       "_cardsNote": "Homepage cards, in this order. slug = a service from \"services\". title / text override that service's title and short text on this card (\\n = line break).",
       "cards": [
@@ -6402,7 +6403,13 @@ window.SITE_CONFIG = {
         { "slug": "google-ads-services", "icon": "megaphone", "image": "assets/images/services/google-ads-services.jpg", "title": "Google Ads\nServices", "text": "Targeted ad campaigns to reach the right audience." },
         { "slug": "social-media-marketing", "icon": "share", "image": "assets/images/services/social-media-marketing.jpg", "title": "Social Media\nMarketing" },
         { "slug": "content-writing", "icon": "document", "image": "assets/images/services/content-writing.jpg", "title": "Content\nWriting" },
-        { "slug": "graphic-design-creative-content", "icon": "image", "image": "assets/images/services/graphic-design-creative-content.jpg", "title": "Graphic Design &\nCreative Content", "text": "Banners, creatives and visuals for your brand." }
+        { "slug": "graphic-design-creative-content", "icon": "image", "image": "assets/images/services/graphic-design-creative-content.jpg", "title": "Graphic Design &\nCreative Content", "text": "Banners, creatives and visuals for your brand." },
+        { "slug": "website-maintenance-support", "icon": "wrench", "title": "Website Maintenance\n& Support" },
+        { "slug": "domain-hosting-setup", "icon": "server", "title": "Domain &\nHosting Setup" },
+        { "slug": "website-speed-optimization", "icon": "gauge", "title": "Website Speed\nOptimization" },
+        { "slug": "website-security-backup", "icon": "shield", "title": "Website Security\n& Backup" },
+        { "slug": "landing-page-development", "icon": "landing", "title": "Landing Page\nDevelopment" },
+        { "slug": "business-automation-integration", "icon": "flow", "title": "Business Automation\n& Integration" }
       ]
     },
     "workSection": {
