@@ -274,13 +274,12 @@
         '<span class="cfx-img"><img src="' + esc(photo) + '" alt="' + esc(title) + '" width="800" height="400" loading="lazy" decoding="async"></span>' +
         '<span class="cfx-text"><h3>' + esc(title) + "</h3><p>" + esc(c.text || s.short) + "</p></span></a>";
     }).join("");
-    return '<section class="cfx">' +
-      '<div class="cfx-head"><span class="cfx-eyebrow">Our Services</span><h2>' + rich(section.title) + "</h2>" +
+    var btn = section.button;
+    return '<section class="cfx"><span class="cfx-bg" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></span>' +
+      '<div class="cfx-head"><div class="cfx-copy"><span class="cfx-eyebrow">Our Services</span><h2>' + rich(section.title) + "</h2>" +
       (section.text ? "<p>" + esc(section.text) + "</p>" : "") + "</div>" +
+      (btn ? '<a class="cfx-all" href="' + link(btn.href) + '">' + esc(btn.label) + " " + ICONS.arrowUpRight + "</a>" : "") + "</div>" +
       '<div class="cfx-stage" tabindex="0" aria-roledescription="carousel" aria-label="Our services">' + cards + "</div>" +
-      '<div class="cfx-ctrl"><button class="cfx-prev" type="button" aria-label="Previous service">&#8249;</button>' +
-      '<span class="cfx-count" aria-live="polite"></span>' +
-      '<button class="cfx-next" type="button" aria-label="Next service">&#8250;</button></div>' +
       "</section>";
   }
 

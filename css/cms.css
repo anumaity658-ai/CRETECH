@@ -3052,35 +3052,74 @@ a.wk-btn:hover { transform: translateY(-2px); }
 body[data-page="home"] .home-about, body[data-page="home"] .home-services, body[data-page="home"] .tech-eco, body[data-page="home"] .journey, body[data-page="home"] .build, body[data-page="home"] .why-cre, body[data-page="home"] .different, body[data-page="home"] .flow, body[data-page="home"] .faqx, body[data-page="home"] .cta { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
 /* ---------- Home: services "center focus" (replaces the 4 x 2 card grid; movement: js/svc-focus.js) ---------- */
-.cfx { position: relative; overflow: hidden; padding: 90px 0 70px; background: linear-gradient(180deg, #fff8f3, #fbe3d3); }
-.cfx-head { text-align: center; max-width: 720px; margin: 0 auto 44px; padding: 0 16px; }
+.cfx { position: relative; overflow: hidden; isolation: isolate; padding: 52px 0 46px; background: linear-gradient(180deg, #fff7f1 0%, #fdeadd 55%, #fbe1cf 100%); }
+/* background: soft peach / champagne light clouds drifting, a slow light sweep and floating sparkles */
+.cfx-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.cfx-bg i { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; animation: cfx-drift 22s ease-in-out infinite alternate; }
+.cfx-bg i:nth-child(1) { width: 520px; height: 420px; left: -120px; top: -160px; background: #ffd3b6; }
+.cfx-bg i:nth-child(2) { width: 480px; height: 400px; right: -120px; bottom: -180px; background: #f3d9b8; animation-delay: -8s; }
+.cfx-bg i:nth-child(3) { width: 380px; height: 300px; left: 40%; top: 35%; background: #fff3e8; opacity: .8; animation-delay: -14s; }
+.cfx-bg::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); transform: skewX(-18deg); animation: cfx-sweep 11s ease-in-out infinite; }
+.cfx-bg b { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px rgba(255, 190, 140, .75); opacity: 0; animation: cfx-spark 9s ease-in-out infinite; }
+.cfx-bg b:nth-of-type(1) { left: 8%; top: 70%; } .cfx-bg b:nth-of-type(2) { left: 22%; top: 30%; animation-delay: -2s; }
+.cfx-bg b:nth-of-type(3) { left: 46%; top: 82%; animation-delay: -4s; } .cfx-bg b:nth-of-type(4) { left: 68%; top: 24%; animation-delay: -6s; }
+.cfx-bg b:nth-of-type(5) { left: 86%; top: 62%; animation-delay: -1s; } .cfx-bg b:nth-of-type(6) { left: 94%; top: 18%; animation-delay: -7s; }
+@keyframes cfx-drift { to { transform: translate(60px, 40px) scale(1.12); } }
+@keyframes cfx-sweep { 0%, 15% { left: -40%; } 70%, 100% { left: 120%; } }
+@keyframes cfx-spark { 0%, 100% { opacity: 0; transform: translateY(0) scale(.6); } 45% { opacity: .9; transform: translateY(-26px) scale(1); } }
+.cfx.cfx-off .cfx-bg i, .cfx.cfx-off .cfx-bg b, .cfx.cfx-off .cfx-bg::after { animation-play-state: paused; }
+
+.cfx-head { position: relative; max-width: 1240px; margin: 0 auto 26px; padding: 0 24px; text-align: center; }
+.cfx-copy { max-width: 760px; margin: 0 auto; }
 .cfx-eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 12px/1 "DM Sans", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #c0662a; }
 .cfx-eyebrow::before, .cfx-eyebrow::after { content: ""; width: 28px; height: 1.5px; background: linear-gradient(90deg, transparent, #e6833f); }
 .cfx-eyebrow::after { transform: scaleX(-1); }
-.cfx-head h2 { margin: 12px 0 10px; font: 400 clamp(32px, 4vw, 54px)/1.08 "DM Serif Display", Georgia, serif; color: #4a1f0c; }
+.cfx-head h2 { margin: 10px 0 8px; font: 400 clamp(30px, 3.4vw, 48px)/1.08 "DM Serif Display", Georgia, serif; color: #4a1f0c; }
 .cfx-head h2 em { font-style: italic; color: #d9692a; }
-.cfx-head p { margin: 0; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.6; color: #6b5246; }
-.cfx-stage { position: relative; height: 390px; max-width: 1400px; margin: 0 auto; outline: none; }
-.cfx-stage:focus-visible { box-shadow: 0 0 0 2px rgba(234, 125, 52, .5); border-radius: 16px; }
-.cfx-card { position: absolute; left: 50%; top: 0; width: min(560px, 80vw); transform: translateX(-50%); color: inherit; text-decoration: none; transition: transform .8s cubic-bezier(.6, 0, .2, 1), opacity .8s, filter .8s; }
-.cfx-img { display: block; aspect-ratio: 2 / 1; border-radius: 24px; overflow: hidden; border: 6px solid rgba(255, 255, 255, .85); box-shadow: 0 30px 50px -28px rgba(110, 45, 15, .7); }
-.cfx-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
-.cfx-text { display: block; text-align: center; margin-top: 22px; transition: opacity .5s; }
-.cfx-card:not(.is-on) .cfx-text { opacity: 0; }
-.cfx-text h3 { margin: 0; font: 400 30px/1.15 "DM Serif Display", Georgia, serif; color: #4a1f0c; }
-.cfx-text p { margin: 8px auto 0; max-width: 420px; font-size: 15px; line-height: 1.5; color: #7a5e50; }
-.cfx-card.is-on:hover .cfx-text h3 { color: #d9692a; }
-.cfx-ctrl { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 4px; }
-.cfx-ctrl button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid #f0c6a6; background: #fff; color: #c55a1e; font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 10px 20px -12px rgba(190, 90, 30, .5); transition: background .25s, color .25s; }
-.cfx-ctrl button:hover { background: #f08a4b; color: #fff; }
-.cfx-ctrl button:focus-visible { outline: 2px solid #ea7d34; outline-offset: 3px; }
-.cfx-count { min-width: 80px; text-align: center; font: 400 22px "DM Serif Display", Georgia, serif; color: #4a1f0c; }
-.cfx-count small { font-size: 14px; color: #b0886f; }
-@media (max-width: 760px) {
-  .cfx { padding: 56px 0 50px; }
-  .cfx-head { margin-bottom: 28px; }
-  .cfx-stage { height: 272px; }
-  .cfx-text h3 { font-size: 22px; }
-  .cfx-text p { font-size: 13px; }
+.cfx-head p { margin: 0; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.55; color: #6b5246; }
+/* "View All Services": frosted peach-champagne glass, on the right of the heading */
+.cfx-all {
+  position: absolute; right: 24px; bottom: 6px; display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 22px; border-radius: 40px; font: 700 15px/1 "DM Sans", sans-serif; color: #4a1f0c; text-decoration: none;
+  background: linear-gradient(135deg, rgba(255, 236, 222, .7), rgba(243, 217, 184, .55));
+  -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 12px 26px -14px rgba(190, 95, 40, .55);
+  transition: transform .25s, box-shadow .25s, background .25s;
 }
-@media (prefers-reduced-motion: reduce) { .cfx-card, .cfx-text { transition: none; } }
+.cfx-all .icon { width: 18px; height: 18px; color: #e0682a; transition: transform .25s; }
+.cfx-all:hover { transform: translateY(-2px); background: linear-gradient(135deg, rgba(255, 228, 208, .85), rgba(243, 205, 165, .75)); box-shadow: inset 0 1px 0 #fff, 0 16px 30px -14px rgba(190, 95, 40, .65); }
+.cfx-all:hover .icon { transform: translate(2px, -2px); }
+
+.cfx-stage { position: relative; height: 322px; max-width: 1400px; margin: 0 auto; outline: none; }
+.cfx-stage:focus-visible { box-shadow: 0 0 0 2px rgba(234, 125, 52, .5); border-radius: 16px; }
+.cfx-card { position: absolute; left: 50%; top: 0; width: min(470px, 78vw); transform: translateX(-50%); color: inherit; text-decoration: none; transition: transform .8s cubic-bezier(.6, 0, .2, 1), opacity .8s, filter .8s; }
+/* frosted glass frame around the picture */
+.cfx-img {
+  position: relative; display: block; padding: 7px; border-radius: 24px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .55), rgba(255, 232, 214, .25));
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 0 0 1px rgba(243, 200, 165, .35), 0 26px 46px -26px rgba(130, 55, 20, .6);
+}
+.cfx-img::after { content: ""; position: absolute; inset: 7px; border-radius: 17px; pointer-events: none; background: linear-gradient(125deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 72%, rgba(255, 230, 205, .22)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); }
+.cfx-img img { display: block; width: 100%; aspect-ratio: 2 / 1; height: auto; border-radius: 17px; object-fit: cover; object-position: right center; }
+.cfx-text { display: block; text-align: center; margin-top: 14px; transition: opacity .5s; }
+.cfx-card:not(.is-on) .cfx-text { opacity: 0; }
+.cfx-text h3 { margin: 0; font: 400 26px/1.15 "DM Serif Display", Georgia, serif; color: #4a1f0c; transition: color .25s; }
+.cfx-text p { margin: 5px auto 0; max-width: 420px; font-size: 14.5px; line-height: 1.5; color: #7a5e50; }
+.cfx-card.is-on:hover .cfx-text h3 { color: #d9692a; }
+@media (max-width: 900px) {
+  .cfx-all { position: static; margin-top: 16px; }
+}
+@media (max-width: 760px) {
+  .cfx { padding: 40px 0 30px; }
+  .cfx-head { margin-bottom: 20px; padding: 0 16px; }
+  .cfx-all { padding: 11px 18px; font-size: 14px; }
+  .cfx-stage { height: 238px; }
+  .cfx-text { margin-top: 10px; }
+  .cfx-text h3 { font-size: 21px; }
+  .cfx-text p { font-size: 13px; }
+  .cfx-bg i { filter: blur(44px); }
+}
+@media (prefers-reduced-motion: reduce) { .cfx-card, .cfx-text { transition: none; } .cfx-bg i, .cfx-bg b, .cfx-bg::after { animation: none; } }
