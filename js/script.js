@@ -222,7 +222,7 @@
 
   var slider = document.querySelector(".hero-slider");
   if (slider) {
-    var SLIDE_TIME = 7900; // the hero videos are 8 s long
+    var SLIDE_TIME = 5000; // each slide shows 5 s (js/hero-video.js plays the 8 s videos in 5 s)
     var LEAVE_TIME = 1250;
     var slides = Array.prototype.slice.call(slider.querySelectorAll(".hero-slide"));
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
