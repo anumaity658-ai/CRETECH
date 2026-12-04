@@ -62,9 +62,9 @@ window.SITE_CONFIG = {
       "services": { "title": "Web Development, SEO & Marketing Services | Squared Creation", "description": "15 services under one roof: website and app development, UI/UX, SEO, Google Ads, social media, content writing, hosting, security and maintenance.", "keywords": "web development services, digital marketing services India, SEO services, app development services, website maintenance services, graphic design services" },
       "process": { "title": "Our Web Development Process | Squared Creation", "description": "See how Squared Creation plans, designs, develops, tests and launches your website or app: a clear, transparent 7-step process with updates at every stage.", "keywords": "web development process, website design process, app development process, how we work" },
       "contact": { "title": "Contact Us | Free Website Quote | Squared Creation", "description": "Contact Squared Creation in Noida for website development, apps, SEO or digital marketing. Share your project and get a reply within 24 hours.", "keywords": "contact web development company, website quote, hire web developer Noida, digital marketing enquiry, free consultation" },
-      "privacy-policy": { "title": "Privacy Policy | Squared Creation", "description": "How Squared Creation handles information shared through this website." },
-      "terms-and-conditions": { "title": "Terms & Conditions | Squared Creation", "description": "Terms for using the Squared Creation website and services." },
-      "disclaimer": { "title": "Disclaimer | Squared Creation", "description": "Disclaimer for the Squared Creation website." },
+      "privacy-policy": { "title": "Privacy Policy | Squared Creation", "description": "Read how Squared Creation collects, uses and protects the personal information you share through our website, contact form and email enquiries." },
+      "terms-and-conditions": { "title": "Terms & Conditions | Squared Creation", "description": "Terms and conditions for using the Squared Creation website and our website development, app development, SEO and digital marketing services." },
+      "disclaimer": { "title": "Disclaimer | Squared Creation", "description": "Disclaimer for the Squared Creation website: information about our content, results of our services, third-party links and the limits of our liability." },
       "not-found": { "title": "Page Not Found | Squared Creation", "description": "The page you are looking for could not be found." }
     }
   },
