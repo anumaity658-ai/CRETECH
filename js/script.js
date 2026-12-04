@@ -222,7 +222,7 @@
 
   var slider = document.querySelector(".hero-slider");
   if (slider) {
-    var SLIDE_TIME = 5000; // each slide shows 5 s (js/hero-video.js plays the 8 s videos in 5 s)
+    var SLIDE_TIMES = [6000, 5000, 5000]; // how long each slide shows (ms): 1st banner 6 s, others 5 s; videos play at normal speed
     var LEAVE_TIME = 1250;
     var slides = Array.prototype.slice.call(slider.querySelectorAll(".hero-slide"));
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -253,7 +253,7 @@
     slider.querySelectorAll(".hero-title").forEach(function (title) { wrapWords(title, { value: 0 }); });
 
     var active = 0;
-    var interval = null;
+    var interval = null, firstRound = true;
     var show = function (next) {
       var previous = active;
       active = (next + slides.length) % slides.length;
@@ -269,8 +269,11 @@
       }
     };
     var rotate = function () {
-      clearInterval(interval);
-      if (!reduceMotion && slides.length > 1) interval = setInterval(function () { show(active + 1); }, SLIDE_TIME);
+      clearTimeout(interval);
+      if (reduceMotion || slides.length < 2) return;
+      // the first slide has already been on screen for the 1.5 s start delay
+      var wait = (SLIDE_TIMES[active] || 5000) - (firstRound ? 1500 : 0); firstRound = false;
+      interval = setTimeout(function () { show(active + 1); rotate(); }, wait);
     };
 
     var started = false;
