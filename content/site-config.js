@@ -6391,7 +6391,7 @@ window.SITE_CONFIG = {
     },
     "servicesSection": {
       "title": "What We Can Do *for You*",
-      "text": "From building websites and mobile applications to creating your online presence, we provide technical and digital services under one roof.",
+      "text": "Every business has its own idea. Our team create it through technology and creative work. We provide web development, app development, design, content and digital marketing for every part of the business.",
       "button": { "label": "View All Services", "href": "services" },
       "_cardsNote": "Homepage cards, in this order. slug = a service from \"services\". title / text override that service's title and short text on this card (\\n = line break).",
       "cards": [

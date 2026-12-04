@@ -28,7 +28,7 @@
     var restart = function () {
       clearTimeout(timer);
       if (reduce || hover || !seen || document.hidden) return;
-      timer = setTimeout(function () { go(1); }, 3800);
+      timer = setTimeout(function () { go(1); }, window.CFX_WAIT || 3800);
     };
     var go = function (s) { cur = (cur + s + n) % n; lay(); restart(); };
     cards.forEach(function (c, k) {
