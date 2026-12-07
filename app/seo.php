@@ -91,10 +91,10 @@ function seo_schema(array $route, array $data): array
             'addressCountry' => 'IN',
         ] : null,
         'areaServed' => ['@type' => 'Country', 'name' => 'India'],
-        'contactPoint' => !empty($site['email']) ? [
+        'contactPoint' => !empty($site['email']) ? array_filter([
             '@type' => 'ContactPoint', 'contactType' => 'customer service', 'email' => $site['email'],
             'telephone' => $site['phone'] ?? null, 'areaServed' => 'IN', 'availableLanguage' => ['English', 'Hindi'],
-        ] : null,
+        ]) : null,
         'knowsAbout' => array_map(static fn ($s) => $plain($s['title']), $serviceList) ?: null,
         'hasOfferCatalog' => $serviceList ? [
             '@type' => 'OfferCatalog', 'name' => 'Digital and technical services',
