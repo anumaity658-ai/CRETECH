@@ -98,6 +98,16 @@ if ($trackingHead !== '') {
 }
 
 $html = (string) preg_replace('#<title>.*?</title>\s*#s', '', $template, 1);
+// Speed: the render-critical CSS / JS have minified copies (x.min.css / x.min.js, made with Node: terser + lightningcss).
+// Line 1 of a copy holds the md5 of the source it was made from; the copy is used only while that still matches,
+// so after an edit the normal file is served until the copy is made again.
+foreach (['css/cms.css', 'css/style.css', 'js/site-components.js', 'js/script.js'] as $asset) {
+    $min = (string) preg_replace('/\.(css|js)$/', '.min.$1', $asset);
+    $stamp = is_file(__DIR__ . '/' . $min) ? (string) file_get_contents(__DIR__ . '/' . $min, false, null, 0, 48) : '';
+    if ($stamp !== '' && str_starts_with($stamp, '/*src-md5:' . md5_file(__DIR__ . '/' . $asset) . '*/')) {
+        $html = str_replace('"' . $asset . '"', '"' . $min . '"', $html);
+    }
+}
 $html = str_replace(
     ['<!--HEAD-->', '<!--BODY-START-->', '<!--DATA-->', '<script src="content/site-config.js"></script>'],
     [$head, tracking_body(), $dataScript, ''],
