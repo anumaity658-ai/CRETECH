@@ -101,11 +101,29 @@ $html = (string) preg_replace('#<title>.*?</title>\s*#s', '', $template, 1);
 // Speed: the render-critical CSS / JS have minified copies (x.min.css / x.min.js, made with Node: terser + lightningcss).
 // Line 1 of a copy holds the md5 of the source it was made from; the copy is used only while that still matches,
 // so after an edit the normal file is served until the copy is made again.
+// First visit (no "sc_v" cookie yet): these files are put inside the page itself, so a phone does not have to open
+// extra connections before it can show anything (the server speaks HTTP/1.1). Later pages use the cached files.
+$inline = empty($_COOKIE['sc_v']);
+if ($inline) {
+    setcookie('sc_v', '1', ['expires' => time() + 30 * 86400, 'path' => url_base(), 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Lax']);
+}
 foreach (['css/cms.css', 'css/style.css', 'js/site-components.js', 'js/script.js'] as $asset) {
     $min = (string) preg_replace('/\.(css|js)$/', '.min.$1', $asset);
     $stamp = is_file(__DIR__ . '/' . $min) ? (string) file_get_contents(__DIR__ . '/' . $min, false, null, 0, 48) : '';
-    if ($stamp !== '' && str_starts_with($stamp, '/*src-md5:' . md5_file(__DIR__ . '/' . $asset) . '*/')) {
-        $html = str_replace('"' . $asset . '"', '"' . $min . '"', $html);
+    if ($stamp === '' || !str_starts_with($stamp, '/*src-md5:' . md5_file(__DIR__ . '/' . $asset) . '*/')) {
+        continue;
+    }
+    $html = str_replace('"' . $asset . '"', '"' . $min . '"', $html);
+    if ($inline) {
+        $code = (string) file_get_contents(__DIR__ . '/' . $min);
+        $code = substr($code, (int) strpos($code, "\n") + 1); // drop the md5 line
+        if (str_ends_with($asset, '.css')) {
+            // "../assets/x" in a css/ file = "assets/x" from the page (its <base> is the site root)
+            $code = (string) preg_replace('#url\((["\']?)\.\./#', 'url($1', $code);
+            $html = str_replace('<link rel="stylesheet" href="' . $min . '">', '<style>' . $code . '</style>', $html);
+        } elseif (stripos($code, '</script') === false) {
+            $html = str_replace('<script src="' . $min . '"></script>', '<script>' . $code . '</script>', $html);
+        }
     }
 }
 $html = str_replace(
