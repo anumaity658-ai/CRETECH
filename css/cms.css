@@ -3158,3 +3158,7 @@ body[data-page="home"] .home-about, body[data-page="home"] .home-services, body[
   .gt-anim:not(.gt-in) .gt-tile { opacity: 0; transform: scale(.88); }
 }
 @media (prefers-reduced-motion: reduce) { .gt-wide::after { display: none; } }
+
+/* Speed: these homepage sections are always 900px tall and clip their own content (overflow: hidden), so the
+   browser can skip building them until they come near the screen. Same height, same look. */
+.tech-eco, .journey, .build, .why-cre, .different, .flow, .faqx { content-visibility: auto; contain-intrinsic-size: auto 900px; }
