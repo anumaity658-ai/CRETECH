@@ -15,6 +15,10 @@ AddDefaultCharset UTF-8
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # ---- One address: www.squaredcreation.com -> squaredcreation.com (no duplicate pages for Google)
+    RewriteCond %{HTTP_HOST} ^www\.squaredcreation\.com$ [NC]
+    RewriteRule ^ https://squaredcreation.com%{REQUEST_URI} [L,R=301]
+
     # ---- Security: private folders and dot-files ------------------------
     RewriteRule ^(app|storage|database|docs|tools)(/|$) - [F,L]
     RewriteRule (^|/)\.(?!well-known/) - [F,L]

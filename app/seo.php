@@ -14,9 +14,14 @@ function seo_strip_markup(string $text): string
 
 function seo_image(string $image): string
 {
-    return str_starts_with($image, 'http')
-        ? $image
-        : 'https://images.unsplash.com/' . $image . '?auto=format&fit=crop&w=1200&q=80';
+    if (str_starts_with($image, 'http')) {
+        return $image;
+    }
+    // our own pictures (assets/..., uploads/...) -> full address on this site; bare ids are Unsplash photos
+    if (str_contains($image, '/') || preg_match('/\.(jpe?g|png|webp|gif)$/i', $image)) {
+        return absolute_url($image);
+    }
+    return 'https://images.unsplash.com/' . $image . '?auto=format&fit=crop&w=1200&q=80';
 }
 
 /** @return array{title:string, description:string, canonical:string, image:string, type:string, robots:string} */
@@ -53,6 +58,10 @@ function seo_schema(array $route, array $data): array
 {
     $site = $data['site'] ?? [];
     $home = absolute_url('');
+    // the demo number (+91 98765 43210) is not a real phone: keep it out of Google data until the real one is set
+    if (preg_replace('/\D/', '', (string) ($site['phone'] ?? '')) === '919876543210') {
+        unset($site['phone']);
+    }
     $sameAs = array_values(array_filter(array_map(
         static fn ($s) => (string) ($s['url'] ?? ''),
         $site['socials'] ?? []
@@ -191,6 +200,7 @@ function seo_head(array $route, array $data): string
     if ($m['image'] !== '') {
         $tags[] = '<meta property="og:image" content="' . h($m['image']) . '">';
         $tags[] = '<meta name="twitter:image" content="' . h($m['image']) . '">';
+        $tags[] = '<meta property="og:image:alt" content="' . h($m['title']) . '">';
     }
     $schema = json_encode(seo_schema($route, $data), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
     $tags[] = '<script type="application/ld+json">' . $schema . '</script>';

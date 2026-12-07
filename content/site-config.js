@@ -55,7 +55,7 @@ window.SITE_CONFIG = {
 
   "seo": {
     "siteName": "Squared Creation",
-    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+    "image": "assets/images/hero/hero-1-mobile.jpg",
     "pages": {
       "home": { "title": "Website Development & SEO Agency in Noida | Squared Creation", "description": "Website development, app development, SEO and digital marketing agency in Noida, India. Custom websites, apps, UI/UX and Google Ads for growing businesses.", "keywords": "website development company in Noida, web design agency India, app development company, SEO services Noida, digital marketing agency India, UI/UX design, Google Ads agency" },
       "about": { "title": "About Us | Squared Creation - Web & Digital Agency, Noida", "description": "Squared Creation is a Noida-based team of developers, designers and marketers building websites, apps and online growth for startups and businesses.", "keywords": "about Squared Creation, web development agency Noida, digital agency India, website design team, IT services company Noida" },
