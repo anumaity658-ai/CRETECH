@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
     "logo": "assets/images/logo.svg",
     "logoLight": "assets/images/logo-white.svg",
     "email": "hello@squaredcreation.com",
-    "phone": "+91 98765 43210",
+    "phone": "",
     "location": "Noida, India",
     "footerText": "Technical and digital services for individuals, graduates, startups and businesses. From website and app development to design and digital marketing, we help turn ideas into practical work.",
     "_socialsNote": "Footer social icons. Put the real profile address in url; while url is \"#\" the icon shows without a link.",
@@ -7170,10 +7170,9 @@ window.SITE_CONFIG = {
       "image": "assets/images/contact-page/contact-touch.jpg"
     },
     "details": [
-      { "title": "Call Us", "text": "+91 1234567890", "href": "tel:+911234567890", "icon": "assets/images/contact-page/ic-phone.png" },
       { "title": "Email Us", "text": "hello@squaredcreation.com", "href": "mailto:hello@squaredcreation.com", "icon": "assets/images/contact-page/ic-mail.png" },
       { "title": "Our Location", "text": "Noida, Uttar Pradesh, India", "href": "", "icon": "assets/images/contact-page/ic-pin.png" },
-      { "title": "Our Availability", "text": "Monday – Saturday\n10:00 AM – 7:00 PM (IST)", "href": "", "icon": "assets/images/contact-page/ic-cal.png" }
+      { "title": "Our Availability", "text": "24 Hours, 7 Days a Week\nWe’re available every day", "href": "", "icon": "assets/images/contact-page/ic-cal.png" }
     ],
     "ribbon": "assets/images/contact-page/contact-ribbon.jpg"
   },
