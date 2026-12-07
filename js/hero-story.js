@@ -288,8 +288,10 @@
     .observe(slider, { subtree: true, attributes: true, attributeFilter: ["class"] });
   items.forEach(function (it) { it.on = it.sl.classList.contains("is-active"); it.t0 = performance.now(); });
 
+  // laptops / tablets show the hero videos and hide these canvases (css/cms.css, min-width: 601px): no drawing there
+  var hidden = matchMedia("(min-width: 601px)");
   var frame = function (now) {
-    if (visible && !document.hidden) items.forEach(function (it) {
+    if (visible && !document.hidden && !hidden.matches) items.forEach(function (it) {
       var show = it.sl.classList.contains("is-active") || it.sl.classList.contains("is-leaving");
       if (!show) return;
       var f = fit(it); if (!f) return;

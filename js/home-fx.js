@@ -29,6 +29,12 @@
     [].forEach.call(document.querySelectorAll(".wk-view"), function (view) {
       var card = view.closest(".wk-card"), page = view.querySelector(".wk-page");
       if (!card || !page) return;
+      // the whole-page picture is big: fetch it only when the card is getting near the screen
+      if (page.dataset.full && !page.getAttribute("src")) {
+        var put = function () { if (!page.getAttribute("src")) page.src = page.dataset.full; };
+        if ("IntersectionObserver" in window) { var lio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { lio.disconnect(); put(); } }, { rootMargin: "900px 0px" }); lio.observe(card); }
+        else put();
+      }
       // no whole-page picture on the server: show the normal screenshot, no scrolling
       page.addEventListener("error", function () { if (page.dataset.still && page.src.indexOf(page.dataset.still) < 0) { page.src = page.dataset.still; view.classList.add("wk-still"); } });
       if (reduce) return;

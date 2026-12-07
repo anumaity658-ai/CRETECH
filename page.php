@@ -65,7 +65,12 @@ if ($route['page'] === 'home' && is_array($firstSlide) && !empty($firstSlide['im
     $phone = (string) ($firstSlide['imagePhone'] ?? '');
     // same picks as the hero <picture>: phone photo up to 600px, small photo up to 760px, big photo above
     $pre = static fn (string $src, string $media) => "\n" . '<link rel="preload" as="image" fetchpriority="high" href="' . h($src) . '"' . ($media !== '' ? ' media="' . $media . '"' : '') . '>';
-    if ($small === '' && $phone === '') {
+    // laptops / tablets (601px and up) show the hero video, not the photo (js/hero-video.js):
+    // start with the video's first frame, the first thing they see
+    $poster = 'assets/images/hero/videos/hero-1-c-poster.jpg';
+    if ($phone !== '' && is_file(__DIR__ . '/' . $poster)) {
+        $head .= $pre($poster, '(min-width: 601px)') . $pre($phone, '(max-width: 600px)');
+    } elseif ($small === '' && $phone === '') {
         $head .= $pre((string) $firstSlide['image'], '');
     } else {
         $head .= $pre((string) $firstSlide['image'], '(min-width: 761px)');

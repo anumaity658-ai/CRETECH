@@ -108,6 +108,9 @@
     var src = first ? ' src="' : ' data-src="';
     var srcset = first ? ' srcset="' : ' data-srcset="';
     var img = '<picture class="hero-media">' +
+      // 601px and up the slide's video covers this photo (js/hero-video.js, css "hv-video"): use the video's
+      // small first-frame picture there, so the big hidden photo is not downloaded for nothing
+      '<source media="(min-width: 601px)"' + srcset + "assets/images/hero/videos/hero-" + (index + 1) + '-c-poster.jpg">' +
       // imagePhone = tall portrait photo (1080x2100) used on phones up to 600px wide
       (slide.imagePhone ? '<source media="(max-width: 600px)"' + srcset + esc(slide.imagePhone) + '">' : "") +
       (slide.imageSmall ? '<source media="(max-width: 760px)"' + srcset + esc(slide.imageSmall) + '">' : "") +
@@ -360,7 +363,7 @@
       return '<article class="wk-card">' +
         '<div class="wk-browser"><div class="wk-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(p.url) + "</span></div>" +
         (full
-          ? '<div class="wk-view"><img class="wk-page" src="' + esc(full) + '" data-still="' + esc(image(p.image, 1200)) + '" alt="' + esc(p.title) + ' website" loading="lazy" decoding="async"></div>'
+          ? '<div class="wk-view"><img class="wk-page" data-full="' + esc(full) + '" data-still="' + esc(image(p.image, 1200)) + '" alt="' + esc(p.title) + ' website" loading="lazy" decoding="async"></div>'
           : '<img src="' + esc(image(p.image, 1200)) + '" alt="' + esc(p.title) + ' website" loading="lazy" decoding="async">') + "</div>" +
         '<div class="wk-body"><p class="wk-kind">' + esc(p.kind) + "</p><h3>" + esc(p.title) + '</h3><p class="wk-desc">' + esc(p.text) + "</p>" +
         '<p class="wk-did">' + esc(s.doneLabel) + '</p><ul class="wk-tags">' + (p.done || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
