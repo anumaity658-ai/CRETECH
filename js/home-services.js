@@ -1,8 +1,8 @@
 // Homepage "Our Services": glass cards (4 in view on laptops, 3 / 2 / 1 on smaller screens) moving one card
-// at a time in an endless loop, so the row is always full. Autoplay moves a whole row (4 out, next 4 in) every 3 s,
+// at a time in an endless loop, so the row is always full. Autoplay moves a whole row (4 out, next 4 in) every 2 s,
 // pauses on hover, off screen and in hidden tabs. Side arrows, swipe and arrow keys move one card.
 (function () {
-  var WAIT = 3000;
+  var WAIT = 2000;
   var init = function () {
     var sec = document.querySelector(".os");
     if (!sec || sec.getAttribute("data-ready")) return;
