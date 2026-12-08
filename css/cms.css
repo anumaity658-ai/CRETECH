@@ -3064,12 +3064,13 @@ body[data-page="home"] .home-about, body[data-page="home"] .home-services, body[
 .os-canvas::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(40% 50% at 30% 20%, rgba(255, 246, 230, .35), transparent 70%); animation: os-light 16s ease-in-out infinite alternate; }
 @keyframes os-light { to { transform: translate(28%, 8%); opacity: .6; } }
 .os-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.os-stage { position: absolute; z-index: 1; left: 15.5%; top: 31%; width: 69%; height: 57.85%; outline: none; }
-/* cards outside the row fade out (js/home-services.js), so the sides are never cut with a hard edge */
+.os-stage { position: absolute; z-index: 1; left: 12%; top: 31%; width: 76%; height: 56%; outline: none; }
+/* cards outside the row fade out (js/home-services.js) and are not cut at the sides, so no hard edge / strip shows while sliding */
 .os-view { height: 100%; clip-path: inset(-40px 0 -70px 0); }
-.os-fade .os-view { clip-path: inset(-40px -40px -70px -40px); }
+.os-fade .os-view { clip-path: inset(-40px -100vw -70px -100vw); }
+.os-fade .os-card { transition: transform .5s ease, box-shadow .5s ease, opacity .45s ease, visibility .45s; }
 .os-track.os-jump .os-card { transition: none; }
-.os-track { --n: 4; --gap: 2.6cqw; position: relative; display: flex; gap: var(--gap); height: 100%; transition: transform .8s cubic-bezier(.45, .05, .2, 1); }
+.os-track { --n: 4; --gap: 3.4cqw; position: relative; display: flex; gap: var(--gap); height: 100%; transition: transform .8s cubic-bezier(.45, .05, .2, 1); }
 /* card = one frosted glass slab: the picture fills the top and melts into frosted glass below (as in the design) */
 .os-card { flex: 0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); position: relative; display: block; container-type: inline-size; aspect-ratio: 372 / 492; align-self: flex-start;
   overflow: hidden; isolation: isolate; border-radius: 1.13cqw; color: #2a1d1a; text-decoration: none;
@@ -3112,6 +3113,12 @@ body[data-page="home"] .home-about, body[data-page="home"] .home-services, body[
 .os-prev { left: -5.1%; } .os-next { right: -5.1%; }
 .os-prev:hover { transform: translate(-3px, -50%); } .os-next:hover { transform: translate(3px, -50%); }
 .os-arw:focus-visible { outline: 2px solid #ef7418; outline-offset: 3px; }
+/* laptop: wider, a little shorter cards (same design; the picture gets a wider frame) */
+@media (min-width: 1200px) {
+  .os-card { aspect-ratio: 1 / 1.19; }
+  .os-img { height: 66cqw; }
+  .os-body { top: 66.6cqw; }
+}
 /* tablet + phone: the same room, real heading, 3 / 2 / 1 cards */
 @media (max-width: 1199px) {
   .os-canvas { width: auto; aspect-ratio: auto; padding: 44px 0 30px; }
