@@ -284,7 +284,7 @@
     var cards = list.map(function (c, i) {
       var s = bySlug[c.slug], title = String(c.title || s.title), plain = title.replace(/\n/g, " ");
       var photo = s.cardImage || s.heroImage || image(c.image || s.image, 800);
-      var long = title.split("\n").some(function (l) { return l.length > 16; });
+      var long = title.length > 30 || title.split("\n").some(function (l) { return l.length > 16; }); // long titles: smaller type, so they stay on 2 lines where they can
       return '<a class="os-card' + (long ? " os-long" : "") + '" href="' + esc(svcPath(c.slug)) + '" style="--i:' + i + '">' +
         '<span class="os-img"><img src="' + esc(photo) + '" alt="' + esc(plain) + '" width="750" height="600" loading="lazy" decoding="async"></span>' +
         '<span class="os-body"><span class="os-ttl"><span class="os-icw"><svg class="os-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +

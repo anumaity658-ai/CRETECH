@@ -3092,14 +3092,15 @@ body[data-page="home"] .home-about, body[data-page="home"] .home-services, body[
   box-shadow: 0 1px 0 rgba(255, 255, 255, .7), 0 6px 12px -8px rgba(150, 80, 40, .35); }
 .os-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* lower half: plain frosted glass */
-.os-body { position: absolute; z-index: 0; left: 0; right: 0; top: 80.4cqw; bottom: 0; }
-.os-ttl { position: absolute; left: 10.6cqw; top: 5.6cqw; right: 3cqw; display: flex; align-items: center; }
+.os-body { position: absolute; z-index: 0; left: 0; right: 0; top: 80.4cqw; bottom: 0; display: flex; flex-direction: column; padding-top: 5.6cqw; }
+/* heading, then the text right under it: a 3-line heading pushes the text down instead of running into it */
+.os-ttl { position: relative; margin: 0 3cqw 0 10.6cqw; min-height: 15.96cqw; display: flex; align-items: center; }
 .os-icw { flex: none; display: block; width: 15cqw; height: 15cqw; }
 .os-ico { display: block; width: 100%; height: 100%; color: #f2741a; stroke-width: 1.75; }
 .os-ttl i { flex: none; width: 1.5px; height: 13.6cqw; margin: 0 5.4cqw 0 3.2cqw; background: linear-gradient(180deg, rgba(232, 120, 50, .35), rgba(226, 112, 40, .8), rgba(232, 120, 50, .35)); }
 .os-ttl h3 { margin: 0; font: 800 7.6cqw/1.05 "Manrope", "DM Sans", sans-serif; letter-spacing: -.015em; color: #221617; }
 .os-long .os-ttl h3 { font-size: 6.2cqw; }
-.os-body p { position: absolute; left: 10.6cqw; right: 19cqw; top: 25.5cqw; margin: 0; font: 400 5.15cqw/1.3 "Manrope", "DM Sans", sans-serif; color: #574945;
+.os-body p { position: relative; margin: 3.94cqw 19cqw 0 10.6cqw; font: 400 5.15cqw/1.3 "Manrope", "DM Sans", sans-serif; color: #574945;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .os-go { position: absolute; right: 5.4cqw; bottom: 9cqw; width: 12cqw; height: 12cqw; display: grid; place-items: center; border-radius: 50%; color: #f2741a;
   background: radial-gradient(circle at 40% 30%, #fffaf6, #fdeee4 70%, #f9e2d4); box-shadow: 0 0 0 1px rgba(255, 255, 255, .85), 0 5px 12px -4px rgba(200, 100, 40, .35), 0 0 16px rgba(255, 214, 180, .55); transition: transform .35s ease; }
