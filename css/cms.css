@@ -3144,7 +3144,7 @@ body[data-page="home"] .home-about, body[data-page="home"] .home-services, body[
   .os-track { --n: 1; --gap: 14px; }
   .os-arw { width: 38px; } .os-prev { left: -45px; } .os-next { right: -45px; }
 }
-@media (prefers-reduced-motion: reduce) { .os-canvas::after { animation: none; } .os-track, .os-card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .os-canvas::after { animation: none; } }
 
 /* ---------- Home: "Our Work, Growth & Trust" (after Why Choose Us): the design image as sent; motion: js/home-trust.js ---------- */
 .gt { position: relative; overflow: hidden; background: linear-gradient(180deg, #fef7ef, #fdede0); }

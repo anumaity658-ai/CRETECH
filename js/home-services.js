@@ -1,6 +1,6 @@
 // Homepage "Our Services": glass cards (4 in view on laptops, 3 / 2 / 1 on smaller screens) moving one card
-// at a time in an endless loop, so the row is always full. Autoplay pauses on hover / focus, off screen and in
-// hidden tabs (and is off for reduced motion). Side arrows, swipe and arrow keys move one card.
+// at a time in an endless loop, so the row is always full. Autoplay moves a whole row (4 out, next 4 in) every 3 s,
+// pauses on hover, off screen and in hidden tabs. Side arrows, swipe and arrow keys move one card.
 (function () {
   var WAIT = 3000;
   var init = function () {
@@ -20,8 +20,9 @@
     var step = function () { return cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0); };
     var all = [].slice.call(track.children);
     // only the cards in the row show; the ones beside it fade out (no cut card edge at the sides)
+    var perRow = function () { return parseInt(getComputedStyle(track).getPropertyValue("--n"), 10) || 4; };
     var mark = function () {
-      var n = parseInt(getComputedStyle(track).getPropertyValue("--n"), 10) || 4;
+      var n = perRow();
       all.forEach(function (c, i) { c.classList.toggle("os-out", i < pos || i >= pos + n); });
     };
     var place = function (anim) {
@@ -32,7 +33,7 @@
     };
     var move = function (d) {
       if (busy) return;
-      if (d < 0 && pos === 0) { pos = total; place(false); }
+      if (pos + d < 0) { pos += total; place(false); }
       pos += d; busy = true; place(true);
     };
     track.addEventListener("transitionend", function (e) {
@@ -41,11 +42,11 @@
       if (pos >= total) { pos -= total; place(false); }
     });
     // autoplay
-    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, hover = false, seen = true, timer = null;
+    var hover = false, seen = true, timer = null;
     var restart = function () {
       clearTimeout(timer);
-      if (reduce || hover || !seen || document.hidden) return;
-      timer = setTimeout(function () { busy = false; move(1); restart(); }, WAIT);
+      if (hover || !seen || document.hidden) return;
+      timer = setTimeout(function () { busy = false; move(perRow()); restart(); }, WAIT);
     };
     sec.querySelector(".os-prev").addEventListener("click", function () { move(-1); restart(); });
     sec.querySelector(".os-next").addEventListener("click", function () { move(1); restart(); });
