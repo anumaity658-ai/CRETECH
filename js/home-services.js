@@ -18,10 +18,17 @@
     });
     var pos = 0, busy = false;
     var step = function () { return cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0); };
+    var all = [].slice.call(track.children);
+    // only the cards in the row show; the ones beside it fade out (no cut card edge at the sides)
+    var mark = function () {
+      var n = parseInt(getComputedStyle(track).getPropertyValue("--n"), 10) || 4;
+      all.forEach(function (c, i) { c.classList.toggle("os-out", i < pos || i >= pos + n); });
+    };
     var place = function (anim) {
-      if (!anim) track.style.transition = "none";
+      if (!anim) { track.style.transition = "none"; track.classList.add("os-jump"); }
       track.style.transform = "translateX(" + (-pos * step()) + "px)";
-      if (!anim) { track.offsetWidth; track.style.transition = ""; }
+      mark();
+      if (!anim) { track.offsetWidth; track.style.transition = ""; track.classList.remove("os-jump"); }
     };
     var move = function (d) {
       if (busy) return;
@@ -59,7 +66,7 @@
     if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; restart(); }).observe(sec);
     document.addEventListener("visibilitychange", restart);
     var t; addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { busy = false; place(false); }, 120); });
-    place(false); restart();
+    place(false); sec.classList.add("os-fade"); restart();
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

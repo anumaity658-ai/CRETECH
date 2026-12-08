@@ -3059,14 +3059,17 @@ body[data-page="home"] .home-about, body[data-page="home"] .home-services, body[
 .os { position: relative; overflow: hidden; background: #fbe8da; }
 /* the room beyond the design's edges when the screen is wider than the fitted canvas: same picture, soft */
 /* the whole design always fits on the screen (not cut at the bottom), a little smaller than full width */
-.os-canvas { position: relative; width: 100%; margin: 0 auto; aspect-ratio: 1752 / 673; container-type: inline-size; }
-.os-canvas::before { content: ""; position: absolute; inset: 0; background: url("../assets/images/home-services/bg-short.jpg") center / 100% 100% no-repeat; }
+.os-canvas { position: relative; width: 100%; margin: 0 auto; aspect-ratio: 1752 / 613; container-type: inline-size; }
+.os-canvas::before { content: ""; position: absolute; inset: 0; background: url("../assets/images/home-services/bg-compact.jpg") center / 100% 100% no-repeat; }
 .os-canvas::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(40% 50% at 30% 20%, rgba(255, 246, 230, .35), transparent 70%); animation: os-light 16s ease-in-out infinite alternate; }
 @keyframes os-light { to { transform: translate(28%, 8%); opacity: .6; } }
 .os-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.os-stage { position: absolute; z-index: 1; left: 17.1%; top: 28.9%; width: 65.8%; height: 54.8%; outline: none; }
+.os-stage { position: absolute; z-index: 1; left: 15.5%; top: 31%; width: 69%; height: 57.85%; outline: none; }
+/* cards outside the row fade out (js/home-services.js), so the sides are never cut with a hard edge */
 .os-view { height: 100%; clip-path: inset(-40px 0 -70px 0); }
-.os-track { --n: 4; --gap: 0.7cqw; position: relative; display: flex; gap: var(--gap); height: 100%; transition: transform .8s cubic-bezier(.45, .05, .2, 1); }
+.os-fade .os-view { clip-path: inset(-40px -40px -70px -40px); }
+.os-track.os-jump .os-card { transition: none; }
+.os-track { --n: 4; --gap: 2.6cqw; position: relative; display: flex; gap: var(--gap); height: 100%; transition: transform .8s cubic-bezier(.45, .05, .2, 1); }
 /* card = one frosted glass slab: the picture fills the top and melts into frosted glass below (as in the design) */
 .os-card { flex: 0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); position: relative; display: block; container-type: inline-size; aspect-ratio: 372 / 492; align-self: flex-start;
   overflow: hidden; isolation: isolate; border-radius: 1.13cqw; color: #2a1d1a; text-decoration: none;
@@ -3139,7 +3142,9 @@ body[data-page="home"] .home-about, body[data-page="home"] .home-services, body[
 .gt { position: relative; overflow: hidden; background: linear-gradient(180deg, #fef7ef, #fdede0); }
 .gt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }
 .gt img { display: block; width: 100%; height: auto; }
-.gt-wide { position: relative; }
+/* laptop: the plain space above the heading and below the stats is trimmed (1920 x 700 window of the 1920 x 819 design) */
+.gt-wide { position: relative; aspect-ratio: 1920 / 700; overflow: hidden; }
+.gt .gt-wide img { height: 100%; object-fit: cover; object-position: 50% 42%; }
 .gt-narrow { display: none; }
 .gt-wide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .55) 50%, transparent 60%) no-repeat; background-size: 200% 100%; background-position: 150% 0; }
 .gt-anim .gt-full { transition: clip-path 1.8s cubic-bezier(.5, 0, .25, 1), opacity 1s ease; clip-path: inset(0 0 0 0); }
