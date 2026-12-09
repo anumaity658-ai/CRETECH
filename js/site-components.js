@@ -108,12 +108,9 @@
     var src = first ? ' src="' : ' data-src="';
     var srcset = first ? ' srcset="' : ' data-srcset="';
     var img = '<picture class="hero-media">' +
-      // 601px and up the slide's video covers this photo (js/hero-video.js, css "hv-video"): use the video's
-      // small first-frame picture there, so the big hidden photo is not downloaded for nothing
-      '<source media="(min-width: 601px)"' + srcset + "assets/images/hero/videos/hero-" + (index + 1) + '-c-poster.jpg">' +
-      // imagePhone = tall portrait photo (1080x2100) used on phones up to 600px wide
-      (slide.imagePhone ? '<source media="(max-width: 600px)"' + srcset + esc(slide.imagePhone) + '">' : "") +
-      (slide.imageSmall ? '<source media="(max-width: 760px)"' + srcset + esc(slide.imageSmall) + '">' : "") +
+      // every screen shows the slide's video (js/hero-video.js, css "hv-video"): use the video's small
+      // first-frame picture, so no big hidden photo is downloaded for nothing
+      '<source' + srcset + "assets/images/hero/videos/hero-" + (index + 1) + '-c-poster.jpg">' +
       "<img" + src + esc(slide.image) + '" alt="' + esc(slide.imageAlt) + '" width="2400" height="1080"' +
       // focus = which part of the photo stays in view on phones, e.g. "84% center"
       // zoomFrom = the point the slow zoom grows from, e.g. "right center" keeps the right edge uncut

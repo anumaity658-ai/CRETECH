@@ -2932,7 +2932,7 @@ a.wk-btn:hover { transform: translateY(-2px); }
   .jr-step b { font-size: max(.87vw, 10.5px); }
 }
 
-/* Homepage hero videos (laptop / tablet only; phones keep the photo + animation) */
+/* Homepage hero videos (laptop / tablet: the video fills the banner; phones: see PHONE HERO VIDEO below) */
 @media (min-width: 601px) {
   .hero-media .hv-video { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
   .hero-media img, .hero-media .hm-canvas { visibility: hidden; }
@@ -3179,3 +3179,24 @@ body[data-page="home"] .home-about, body[data-page="home"] .home-services, body[
 /* Speed: these homepage sections are always 900px tall and clip their own content (overflow: hidden), so the
    browser can skip building them until they come near the screen. Same height, same look. */
 .tech-eco, .journey, .build, .why-cre, .different, .flow, .faqx { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* PHONE HERO VIDEO (max-width 600px): text first on a light background, then the same video as on laptops,
+   whole (the box has the video's own 1280 x 572 shape, so nothing is cut on any phone). Slides share one grid
+   cell (height = the tallest slide); a shorter slide centres its text in the spare space above the video. */
+@media (max-width: 600px) {
+  body[data-page="home"] .hero-slider { aspect-ratio: auto !important; height: auto !important; display: grid !important; background: #fdf4eb !important; }
+  body[data-page="home"] .hero-slide { position: relative !important; inset: auto !important; grid-area: 1 / 1 !important; display: flex !important; flex-direction: column !important; background: linear-gradient(180deg, #fbefe4, #fdf4eb) !important; }
+  body[data-page="home"] .hero-content { order: 1; flex: 1 0 auto; display: flex !important; flex-direction: column !important; justify-content: center !important; position: relative !important; top: auto !important; left: auto !important; right: auto !important; width: auto !important; padding: 92px 6% 22px !important; }
+  body[data-page="home"] .hero-line { font-size: 30px !important; }
+  body[data-page="home"] .hero-script { font-size: 52px !important; }
+  body[data-page="home"] .hero-intro { max-width: none !important; display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; font-size: 14px !important; line-height: 1.5 !important; }
+  body[data-page="home"] .hero-buttons { flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; }
+  body[data-page="home"] .hero-media { order: 2; position: relative !important; inset: auto !important; flex: none !important; margin-top: auto !important; width: 100%; aspect-ratio: 1280 / 572 !important; overflow: hidden !important; }
+  body[data-page="home"] .hero-media img { visibility: hidden !important; }
+  body[data-page="home"] .hero-media::after { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: auto !important; height: 12% !important; z-index: 2 !important;
+    background: linear-gradient(180deg, #fdf4eb, rgba(253, 244, 235, 0)) !important; }
+  body[data-page="home"] .hero-media .hv-video { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  /* "ABOUT SQUARED CREATION" stays on one line on every phone */
+  body[data-page="home"] .hab-label { white-space: nowrap !important; font-size: clamp(10.5px, 3.6vw, 15px) !important; gap: 10px !important; }
+  body[data-page="home"] .hab-label::before, body[data-page="home"] .hab-label::after { flex: 0 1 40px !important; min-width: 14px; }
+}
