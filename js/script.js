@@ -266,7 +266,7 @@
       if (previous !== active) {
         var leaving = slides[previous];
         leaving.classList.add("is-leaving");
-        setTimeout(function () { leaving.classList.remove("is-leaving"); }, LEAVE_TIME);
+        setTimeout(function () { leaving.classList.remove("is-leaving"); }, slider.classList.contains("hv-mode") ? 1550 : LEAVE_TIME);
       }
     };
     var rotate = function () {
@@ -274,6 +274,8 @@
       if (reduceMotion || slides.length < 2) return;
       // the first slide has already been on screen for the 1.5 s start delay
       var wait = (SLIDE_TIMES[active] || 5000) - (firstRound ? 1500 : 0); firstRound = false;
+      // laptops: js/hero-video.js moves on 1.5 s before each video ends; this timer is only a fallback
+      if (slider.classList.contains("hv-mode")) wait = 12000;
       interval = setTimeout(function () { show(active + 1); rotate(); }, wait);
     };
 
@@ -294,6 +296,7 @@
 
     // Swipe on phones/tablets: jump to the next/previous slide, then keep rotating from there.
     var go = function (index) { start(); show(index); rotate(); };
+    slider.heroNext = function () { if (!reduceMotion) go(active + 1); };
     var touchX = null;
     slider.addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
     slider.addEventListener("touchend", function (e) {

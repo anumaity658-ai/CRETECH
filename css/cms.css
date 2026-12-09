@@ -32,6 +32,10 @@
 }
 .hero-slide.is-active { z-index: 2; visibility: visible; opacity: 1; pointer-events: auto; transition: opacity 1.2s ease, visibility 0s; }
 .hero-slide.is-leaving { z-index: 3; visibility: visible; opacity: 0; transition: opacity 1.2s ease, visibility 0s; }
+/* laptops with the banner videos (js/hero-video.js): the incoming banner fades in on top over 1.5 s
+   while the old one stays underneath at full opacity, its video still playing */
+.hv-mode .hero-slide.is-active { z-index: 3; transition: opacity 1.5s ease-in-out, visibility 0s; }
+.hv-mode .hero-slide.is-leaving { z-index: 2; opacity: 1; transition: none; }
 
 /* The photo fills the banner. On narrower screens it is cropped from the left
    (the empty wall), so the woman and service cards on the right always stay visible. */
