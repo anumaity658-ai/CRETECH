@@ -6328,9 +6328,9 @@ window.SITE_CONFIG = {
     "heroSlides": [
       {
         "label": "Digital Solutions",
-        "titleLines": ["Your Ideas", "Our Digital"],
-        "script": "Magic",
-        "intro": "Websites, Content, Design, SEO and Digital Marketing — everything your business needs to grow, at one place.",
+        "titleLines": ["Turning Your Ideas", "into Reality with", "Our Technical &", "Creative"],
+        "script": "Expertise.",
+        "intro": "From web and app development, UI/UX design and custom software to SEO, social media marketing, Google Ads, content writing and graphic design, Squared Creation brings technology and creativity together to help businesses grow online.",
         "primary": { "label": "Start Your Project", "href": "contact-us" },
         "secondary": { "label": "Explore Services", "href": "services" },
         "image": "assets/images/hero/hero-1.jpg",
@@ -6341,9 +6341,9 @@ window.SITE_CONFIG = {
       },
       {
         "label": "Web · Apps · Marketing",
-        "titleLines": ["Our Technology.", "Real Business"],
-        "script": "Growth.",
-        "intro": "From website and app development to UI/UX design, SEO, digital marketing and content creation — Squared Creation helps startups, individuals and businesses turn ideas into powerful online brands.",
+        "titleLines": ["Beyond Meaningful", "Design. Technology"],
+        "script": "Works.",
+        "intro": "From website and app development to custom software and other technical services, we bring technology and creativity together to make digital experiences useful, simple and meaningful.",
         "primary": { "label": "Start Your Project", "href": "contact-us" },
         "secondary": { "label": "Explore Services", "href": "services" },
         "image": "assets/images/hero/hero-2.jpg",
@@ -6355,9 +6355,9 @@ window.SITE_CONFIG = {
       },
       {
         "label": "Digital Marketing • SEO • Brand Growth",
-        "titleLines": ["Make Your Brand Seen.", "Make Your Business"],
-        "script": "Grow.",
-        "intro": "From SEO and social media to content creation and paid campaigns — Squared Creation helps your business reach the right audience, build online visibility and turn attention into real growth.",
+        "titleLines": ["Helping Your Business", "Reach the Right"],
+        "script": "People.",
+        "intro": "From SEO and social media marketing to Google Ads, content writing and graphic design, Squared Creation brings creative ideas and digital marketing together to help your brand reach more people online.",
         "primary": { "label": "Grow Your Business", "href": "contact-us" },
         "secondary": { "label": "Explore Marketing Services", "href": "services" },
         "image": "assets/images/hero/hero-3.jpg",
