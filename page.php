@@ -103,10 +103,11 @@ $html = (string) preg_replace('#<title>.*?</title>\s*#s', '', $template, 1);
 // so after an edit the normal file is served until the copy is made again.
 foreach (['css/cms.css', 'css/style.css', 'js/site-components.js', 'js/script.js'] as $asset) {
     $min = (string) preg_replace('/\.(css|js)$/', '.min.$1', $asset);
+    $md5 = (string) md5_file(__DIR__ . '/' . $asset);
     $stamp = is_file(__DIR__ . '/' . $min) ? (string) file_get_contents(__DIR__ . '/' . $min, false, null, 0, 48) : '';
-    if ($stamp !== '' && str_starts_with($stamp, '/*src-md5:' . md5_file(__DIR__ . '/' . $asset) . '*/')) {
-        $html = str_replace('"' . $asset . '"', '"' . $min . '"', $html);
-    }
+    $use = ($stamp !== '' && str_starts_with($stamp, '/*src-md5:' . $md5 . '*/')) ? $min : $asset;
+    // ?v= changes whenever the source changes, so browsers never mix an old cached file with new content.
+    $html = str_replace('"' . $asset . '"', '"' . $use . '?v=' . substr($md5, 0, 8) . '"', $html);
 }
 $html = str_replace(
     ['<!--HEAD-->', '<!--BODY-START-->', '<!--DATA-->', '<script src="content/site-config.js"></script>'],
