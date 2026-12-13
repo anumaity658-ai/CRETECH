@@ -12,10 +12,10 @@ window.SITE_CONFIG = {
     "footerText": "Technical and digital services for individuals, graduates, startups and businesses. From website and app development to design and digital marketing, we help turn ideas into practical work.",
     "_socialsNote": "Footer social icons. Put the real profile address in url; while url is \"#\" the icon shows without a link.",
     "socials": [
-      { "label": "LinkedIn", "icon": "linkedin", "url": "#" },
-      { "label": "Facebook", "icon": "facebook", "url": "#" },
-      { "label": "Instagram", "icon": "instagram", "url": "#" },
-      { "label": "X", "icon": "x", "url": "#" }
+      { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/company/squared-creation/" },
+      { "label": "Facebook", "icon": "facebook", "url": "https://www.facebook.com/squaredcreation/" },
+      { "label": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/squaredcreation6/" },
+      { "label": "X", "icon": "x", "url": "https://x.com/SquaredCreate" }
     ]
   },
 
