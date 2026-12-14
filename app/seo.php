@@ -43,6 +43,16 @@ function seo_meta(array $route, array $data): array
         $image = (string) (($service['page']['hero']['image'] ?? '') ?: ($service['image'] ?? $image));
     }
 
+    if ($route['page'] === 'blog-post' && !empty($route['post'])) {
+        $post = $route['post'];
+        $title = (($post['seoTitle'] ?? '') ?: $post['title']) . ' | ' . ($data['site']['name'] ?? '');
+        $description = (string) (($post['seoDescription'] ?? '') ?: ($post['excerpt'] ?? ''));
+        $keywords = '';
+        $image = (string) (($post['image'] ?? '') ?: $image);
+    } elseif ($route['page'] === 'blog') {
+        $image = (string) (($data['blogPage']['hero']['image'] ?? '') ?: $image);
+    }
+
     return [
         'title' => seo_strip_markup($title),
         'description' => seo_strip_markup($description),
@@ -112,7 +122,7 @@ function seo_schema(array $route, array $data): array
     $meta = seo_meta($route, $data);
     if ($route['status'] === 200) {
         $graph[] = [
-            '@type' => ['about' => 'AboutPage', 'contact' => 'ContactPage', 'services' => 'CollectionPage'][$route['page']] ?? 'WebPage',
+            '@type' => ['about' => 'AboutPage', 'contact' => 'ContactPage', 'services' => 'CollectionPage', 'blog' => 'CollectionPage'][$route['page']] ?? 'WebPage',
             '@id' => $meta['canonical'] . '#webpage', 'url' => $meta['canonical'], 'name' => $meta['title'], 'description' => $meta['description'],
             'inLanguage' => 'en-IN', 'isPartOf' => ['@id' => $home . '#website'], 'about' => ['@id' => $home . '#organization'],
         ];
@@ -154,9 +164,30 @@ function seo_schema(array $route, array $data): array
         ]);
     }
 
+    if ($route['page'] === 'blog-post' && !empty($route['post'])) {
+        $post = $route['post'];
+        $graph[] = array_filter([
+            '@type' => 'BlogPosting',
+            '@id' => $meta['canonical'] . '#article',
+            'mainEntityOfPage' => ['@id' => $meta['canonical'] . '#webpage'],
+            'headline' => $plain((string) $post['title']),
+            'description' => $meta['description'],
+            'image' => $meta['image'] ?: null,
+            'datePublished' => (string) ($post['published_at'] ?? '') ?: null,
+            'dateModified' => (string) ($post['updated_at'] ?? $post['published_at'] ?? '') ?: null,
+            'articleSection' => blog_category_label((string) ($post['category'] ?? '')) ?: null,
+            'inLanguage' => 'en-IN',
+            'author' => ['@id' => $home . '#organization'],
+            'publisher' => ['@id' => $home . '#organization'],
+        ]);
+    }
+
     if ($route['page'] !== 'home' && $route['status'] === 200) {
         $crumbs = [['Home', '']];
-        if ($route['service'] !== null) {
+        if ($route['page'] === 'blog-post' && !empty($route['post'])) {
+            $crumbs[] = ['Blog', 'blog'];
+            $crumbs[] = [(string) $route['post']['title'], $route['path']];
+        } elseif ($route['service'] !== null) {
             $crumbs[] = ['Services', 'services'];
             $crumbs[] = [$route['service']['title'], $route['path']];
         } else {

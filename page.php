@@ -52,6 +52,16 @@ $pageData = [
     'slug' => $route['slug'],
     'formToken' => $route['page'] === 'contact' ? form_token() : null,
 ];
+// Blog: the cards (published posts only, no dates) or one article, plus the newsletter form token
+if ($route['page'] === 'blog') {
+    $pageData['blog'] = blog_page_data();
+}
+if ($route['page'] === 'blog-post') {
+    $pageData['post'] = blog_post_data($route['post']);
+}
+if ($route['page'] === 'blog' || $route['page'] === 'blog-post') {
+    $pageData['newsletterToken'] = form_token('newsletter');
+}
 $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
 $dataScript = '<script>window.SITE_DATA=' . json_encode($data, $jsonFlags)
     . ';window.PAGE_DATA=' . json_encode($pageData, $jsonFlags) . ';</script>';
@@ -85,7 +95,8 @@ if ($route['page'] === 'home' && is_array($firstSlide) && !empty($firstSlide['im
 // Service pages and About: start downloading the banner photo straight away (the biggest thing on screen)
 $banner = $route['service'] !== null
     ? (string) ($route['service']['page']['hero']['image'] ?? '')
-    : ($route['page'] === 'about' ? (string) ($data['about']['banner']['image'] ?? '') : '');
+    : ($route['page'] === 'about' ? (string) ($data['about']['banner']['image'] ?? '')
+        : ($route['page'] === 'blog' ? (string) ($data['blogPage']['hero']['image'] ?? '') : ''));
 if ($banner !== '' && !str_starts_with($banner, 'http')) {
     $head .= "\n" . '<link rel="preload" as="image" href="' . h($banner) . '">';
 }
@@ -101,7 +112,7 @@ $html = (string) preg_replace('#<title>.*?</title>\s*#s', '', $template, 1);
 // Speed: the render-critical CSS / JS have minified copies (x.min.css / x.min.js, made with Node: terser + lightningcss).
 // Line 1 of a copy holds the md5 of the source it was made from; the copy is used only while that still matches,
 // so after an edit the normal file is served until the copy is made again.
-foreach (['css/cms.css', 'css/style.css', 'js/site-components.js', 'js/script.js'] as $asset) {
+foreach (['css/cms.css', 'css/style.css', 'js/site-components.js', 'js/script.js', 'css/blog.css', 'js/blog.js'] as $asset) {
     $min = (string) preg_replace('/\.(css|js)$/', '.min.$1', $asset);
     $md5 = (string) md5_file(__DIR__ . '/' . $asset);
     $stamp = is_file(__DIR__ . '/' . $min) ? (string) file_get_contents(__DIR__ . '/' . $min, false, null, 0, 48) : '';

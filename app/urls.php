@@ -6,6 +6,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/cms.php';
+require_once __DIR__ . '/blog.php';
 
 /** URL folder the site is served from: "/" on a domain, "/SquaredCreation/" in a XAMPP subfolder. */
 function url_base(): string
@@ -117,6 +118,11 @@ function url_resolve(string $path): array
         if ($slug !== '' && service_path($slug) === $path) {
             return ['page' => 'service-detail', 'template' => $pages['service-detail']['template'], 'status' => 200, 'slug' => $slug, 'service' => $service, 'path' => $path];
         }
+    }
+
+    // blog articles: /blog/<slug> (published posts only; drafts are not found)
+    if (preg_match('#^blog/([a-z0-9-]+)$#', $path, $m) && ($post = blog_find($m[1])) !== null) {
+        return ['page' => 'blog-post', 'template' => $pages['blog-post']['template'], 'status' => 200, 'slug' => $post['slug'], 'service' => null, 'path' => $path, 'post' => $post];
     }
 
     return ['page' => 'not-found', 'template' => $pages['not-found']['template'], 'status' => 404, 'slug' => null, 'service' => null, 'path' => $path];

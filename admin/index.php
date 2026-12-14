@@ -11,6 +11,8 @@ const SQUARED_CREATION_ADMIN = true;
 require_once __DIR__ . '/../app/admin.php';
 require_once __DIR__ . '/../app/admin-forms.php';
 require_once __DIR__ . '/../app/urls.php';
+require_once __DIR__ . '/../app/blog.php';
+require_once __DIR__ . '/../app/newsletter.php';
 require_once __DIR__ . '/views.php';
 require_once __DIR__ . '/forms-view.php';
 
@@ -77,6 +79,21 @@ if ($me === null) {
     exit;
 }
 
+/* ---------- Subscribers CSV download ---------- */
+if (!$post && $page === 'subscribers' && ($_GET['export'] ?? '') === 'csv') {
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="squared-subscribers-' . date('Y-m-d') . '.csv"');
+    $out = fopen('php://output', 'w');
+    fwrite($out, "\xEF\xBB\xBF");
+    fputcsv($out, ['email', 'status', 'signed_up', 'confirmed', 'unsubscribe_link']);
+    foreach (subscribers_all() as $r) {
+        $cell = static fn ($v) => preg_match('/^[=+\-@]/', (string) $v) ? "'" . $v : (string) $v;
+        fputcsv($out, [$cell($r['email'] ?? ''), $r['status'] ?? '', $r['created_at'] ?? '', $r['confirmed_at'] ?? '', newsletter_link('unsubscribe', (string) ($r['token'] ?? ''))]);
+    }
+    activity_log('work', 'Subscribers list downloaded');
+    exit;
+}
+
 /* ---------- Actions (POST) ---------- */
 if ($post && in_array($page, ['home', 'about', 'services', 'service', 'process', 'contact', 'layout', 'history'], true)) {
     admin_cms_post($page);
@@ -124,6 +141,43 @@ if ($post) {
                 store_update('admin-settings', static fn ($s) => ['total_clients' => $clients] + $s);
                 activity_log('update', 'Site Settings updated', 'Total clients: ' . $clients);
                 flash('Settings saved.');
+            }
+            break;
+
+        case 'blog':
+            $do = (string) ($_POST['do'] ?? '');
+            $id = (string) ($_POST['id'] ?? '');
+            if ($do === 'delete-post') {
+                $gone = blog_delete($id);
+                if ($gone) {
+                    activity_log('delete', 'Blog post deleted', (string) ($gone['title'] ?? ''));
+                    flash('The post “' . ($gone['title'] ?? '') . '” was deleted.');
+                }
+                break;
+            }
+            if ($do === 'save-post') {
+                $in = $_POST;
+                unset($in['image']); // the image path only ever comes from a real upload
+                $note = '';
+                $file = $_FILES['image'] ?? null;
+                if ($file && ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                    $up = admin_save_upload($file);
+                    if (is_array($up)) {
+                        $in['image'] = $up['path'];
+                    } else {
+                        $note = ' Note: ' . $up;
+                    }
+                }
+                [$saved, $error] = blog_save($in, $id !== '' ? $id : null);
+                if ($error !== null) {
+                    flash($error);
+                    $back = admin_url('blog', $id !== '' ? ['edit' => $id] : ['new' => 1]);
+                    break;
+                }
+                $live = blog_is_public($saved);
+                activity_log($id !== '' ? 'update' : 'work', 'Blog post ' . ($id !== '' ? 'updated' : 'added'), $saved['title']);
+                flash('Saved. ' . ($live ? '“' . $saved['title'] . '” is live on the website.' : '“' . $saved['title'] . '” is saved as a draft (not on the website).') . $note);
+                $back = admin_url('blog', ['edit' => $saved['id']]);
             }
             break;
 

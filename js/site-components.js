@@ -56,7 +56,7 @@
   }
 
   function header(data, page) {
-    var activePage = page === "service-detail" ? "services" : page;
+    var activePage = page === "service-detail" ? "services" : page === "blog-post" ? "blog" : page;
     var nav = (data.nav || []).map(function (item) {
       var active = item.page === activePage;
       var attrs = active ? ' class="active" aria-current="page"' : "";

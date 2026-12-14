@@ -115,6 +115,12 @@
   pages["terms-and-conditions"] = legalPage("terms-and-conditions");
   pages.disclaimer = legalPage("disclaimer");
 
+  // Blog list and articles (js/blog.js, loaded only on the blog templates)
+  if (window.SiteBlog) {
+    pages.blog = function () { return window.SiteBlog.list(data, pageData); };
+    pages["blog-post"] = function () { return window.SiteBlog.post(data, pageData); };
+  }
+
   pages["not-found"] = function () {
     var n = data.notFound;
     return '<section class="sub-hero not-found"><h1>' + rich(n.title) + "</h1><p>" + esc(n.text) + "</p>" +
@@ -153,6 +159,7 @@
   fill("header", C.header(data, page));
   if (main) main.innerHTML = (pages[page] || pages["not-found"])();
   heroTextColour();
+  if (window.SiteBlog && (page === "blog" || page === "blog-post")) window.SiteBlog.init(data, pageData);
 
   // "Other services" slider arrows: move by one card
   document.querySelectorAll(".osv-slider").forEach(function (s) {

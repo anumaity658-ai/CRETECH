@@ -23,10 +23,34 @@ window.SITE_CONFIG = {
     { "label": "Home", "href": "", "page": "home" },
     { "label": "About Us", "href": "about-us", "page": "about" },
     { "label": "Services", "href": "services", "page": "services", "dropdown": "services" },
+    { "label": "Blog", "href": "blog", "page": "blog" },
     { "label": "Work Process", "href": "process", "page": "process" },
     { "label": "Contact Us", "href": "contact-us", "page": "contact" }
   ],
   "headerCta": { "label": "Let’s Talk", "href": "contact-us" },
+
+  "blogPage": {
+    "hero": {
+      "eyebrow": "Our Blog",
+      "title": "Ideas, Strategies & Digital",
+      "script": "Insights",
+      "text": "Practical articles on web, design, SEO and digital growth for modern businesses.",
+      "image": "assets/images/hero/hero-2.jpg",
+      "imageAlt": "A website developer writing code at his desk, with website and app designs glowing on a glass screen"
+    },
+    "topicsLabel": "Explore by Topic:",
+    "allLabel": "All Posts",
+    "recentTitle": "Recent Articles",
+    "moreTitle": "More Blogs for You",
+    "readFull": "Read Full Article",
+    "readMore": "Read More",
+    "empty": { "title": "Our first articles are on the way", "text": "We are writing practical guides on websites, apps, design, SEO and online growth. Subscribe below and we will let you know when they go live." },
+    "emptyCategory": "No articles in this topic yet. Please check another topic.",
+    "promo": { "title": "From Ideas to Digital", "script": "Impact.", "text": "Website, app, design, SEO and content solutions that create real business results.", "button": { "label": "Work With Us", "href": "contact-us" } },
+    "newsletter": { "title": "Stay in the Loop", "text": "Get the latest insights on web, design, SEO and digital growth straight to your inbox.", "placeholder": "Enter your email address", "button": "Subscribe", "note": "No spam. Unsubscribe at any time." },
+    "relatedTitle": "You May Also Like",
+    "backLabel": "Back to Blog"
+  },
 
   "footerLinks": {
     "quick": [
@@ -60,6 +84,7 @@ window.SITE_CONFIG = {
       "home": { "title": "Website Development & SEO Agency in Noida | Squared Creation", "description": "Website development, app development, SEO and digital marketing agency in Noida, India. Custom websites, apps, UI/UX and Google Ads for growing businesses.", "keywords": "website development company in Noida, web design agency India, app development company, SEO services Noida, digital marketing agency India, UI/UX design, Google Ads agency" },
       "about": { "title": "About Us | Squared Creation - Web & Digital Agency, Noida", "description": "Squared Creation is a Noida-based team of developers, designers and marketers building websites, apps and online growth for startups and businesses.", "keywords": "about Squared Creation, web development agency Noida, digital agency India, website design team, IT services company Noida" },
       "services": { "title": "Web Development, SEO & Marketing Services | Squared Creation", "description": "15 services under one roof: website and app development, UI/UX, SEO, Google Ads, social media, content writing, hosting, security and maintenance.", "keywords": "web development services, digital marketing services India, SEO services, app development services, website maintenance services, graphic design services" },
+      "blog": { "title": "Blog: Web, Design, SEO & Digital Growth Tips | Squared Creation", "description": "Practical articles on website development, app development, UI/UX design, SEO and digital marketing to help small businesses grow online.", "keywords": "web development blog, SEO tips, digital marketing blog, UI/UX design articles, small business growth tips" },
       "process": { "title": "Our Web Development Process | Squared Creation", "description": "See how Squared Creation plans, designs, develops, tests and launches your website or app: a clear, transparent 7-step process with updates at every stage.", "keywords": "web development process, website design process, app development process, how we work" },
       "contact": { "title": "Contact Us | Free Website Quote | Squared Creation", "description": "Contact Squared Creation in Noida for website development, apps, SEO or digital marketing. Share your project and get a reply within 24 hours.", "keywords": "contact web development company, website quote, hire web developer Noida, digital marketing enquiry, free consultation" },
       "privacy-policy": { "title": "Privacy Policy | Squared Creation", "description": "Read how Squared Creation collects, uses and protects the personal information you share through our website, contact form and email enquiries." },

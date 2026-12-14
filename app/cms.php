@@ -108,6 +108,8 @@ function cms_pages(): array
         'service-detail'       => ['template' => 'service-detail.html',   'path' => '{slug}-services'],
         'process'              => ['template' => 'process.html',          'path' => 'process'],
         'contact'              => ['template' => 'contact.html',          'path' => 'contact-us'],
+        'blog'                 => ['template' => 'blog.html',             'path' => 'blog'],
+        'blog-post'            => ['template' => 'blog-post.html',        'path' => 'blog/{slug}'],
         'privacy-policy'       => ['template' => 'privacy-policy.html',   'path' => 'privacy-policy'],
         'terms-and-conditions' => ['template' => 'terms-and-conditions.html', 'path' => 'terms-and-conditions'],
         'disclaimer'           => ['template' => 'disclaimer.html',       'path' => 'disclaimer'],

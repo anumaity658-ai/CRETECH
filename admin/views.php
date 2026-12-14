@@ -51,6 +51,7 @@ function admin_pages(): array
         'search' => ['Search', 'search', false, 'dashboard'],
         'service' => ['Edit Service', 'layers', false, 'services'],
         'history' => ['Saved Versions', 'refresh', false, 'dashboard'],
+        'subscribers' => ['Newsletter Subscribers', 'mail', false, 'blog'],
     ];
 }
 
@@ -220,6 +221,7 @@ function page_intro(string $page): string
         'about' => 'Edit text and photos of the About page.',
         'services' => 'Every service has its own form. Below: the Services page itself.',
         'blog' => 'Write and manage blog posts.',
+        'subscribers' => 'People who signed up for the blog newsletter.',
         'contact' => 'Edit text, details and photos of the Contact page.',
         'layout' => 'Menu, header button and footer links.',
         'style' => 'Brand colours and fonts used on the website.',
@@ -508,11 +510,152 @@ function page_history(array $me): void
 
 function page_blog(array $me): void
 {
+    require_once __DIR__ . '/../app/blog.php';
+    $editId = (string) ($_GET['edit'] ?? '');
+    if ($editId !== '' || isset($_GET['new'])) {
+        blog_editor($editId !== '' ? blog_by_id($editId) : null);
+        return;
+    }
+    $posts = blog_all();
+    $subs = count(array_filter(store_read('subscribers'), static fn ($s) => is_array($s) && ($s['status'] ?? '') === 'confirmed'));
     ?>
-    <div class="card panel blank">
-      <?= icon('blog', 'ic big-ic') ?>
-      <h2>No blog posts yet</h2>
-      <p>The website does not have a blog section yet. Once the blog is added to the website, posts will be written and managed here.</p>
+    <div class="card panel">
+      <div class="panel-head">
+        <h2><?= icon('blog', 'ic head-ic') ?> Blog posts</h2>
+        <span class="blog-actions">
+          <a class="btn ghost sm" href="<?= h(admin_url('subscribers')) ?>"><?= icon('mail') ?> Subscribers (<?= $subs ?>)</a>
+          <a class="btn sm" href="<?= h(admin_url('blog', ['new' => 1])) ?>"><?= icon('plus') ?> Write a new post</a>
+        </span>
+      </div>
+      <p class="note"><?= icon('info') ?> <span>Only posts set to <b>Published</b> appear on the website (<a href="<?= h(site_base()) ?>/blog" target="_blank" rel="noopener">/blog</a>). Drafts stay here. Dates are kept for order only and are never shown on the website.</span></p>
+      <?php if (!$posts): ?>
+        <p class="empty"><?= icon('info') ?> No posts yet. Click “Write a new post” to add the first one.</p>
+      <?php else: ?>
+      <div class="table-wrap">
+        <table class="tbl blog-tbl">
+          <thead><tr><th>Post</th><th>Topic</th><th>Status</th><th>Last change</th><th></th></tr></thead>
+          <tbody>
+          <?php foreach ($posts as $p): $public = blog_is_public($p); ?>
+            <tr>
+              <td><div class="blog-post-cell">
+                <?php if (!empty($p['image'])): ?><img src="<?= h(site_base() . '/' . $p['image']) ?>" alt="" loading="lazy"><?php else: ?><span class="blog-noimg"><?= icon('image') ?></span><?php endif; ?>
+                <span><b><?= h($p['title'] ?? '') ?></b><small>/blog/<?= h($p['slug'] ?? '') ?></small></span>
+              </div></td>
+              <td><?= h(blog_category_label((string) ($p['category'] ?? ''))) ?></td>
+              <td>
+                <span class="blog-st <?= $public ? 'on' : '' ?>"><?= ($p['status'] ?? '') === 'published' ? (!empty($p['hidden']) ? 'Published (hidden)' : 'Published') : 'Draft' ?></span>
+                <?php if (!empty($p['featured'])): ?><span class="blog-st feat">Featured</span><?php endif; ?>
+              </td>
+              <td class="dt"><?= h(when((string) ($p['updated_at'] ?? $p['created_at'] ?? ''))) ?></td>
+              <td class="blog-row-actions">
+                <a class="ghost" href="<?= h(admin_url('blog', ['edit' => $p['id']])) ?>">Edit</a>
+                <?php if ($public): ?><a class="link-btn" href="<?= h(site_base() . '/blog/' . $p['slug']) ?>" target="_blank" rel="noopener">View</a><?php endif; ?>
+              </td>
+            </tr>
+          <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+      <?php endif; ?>
+    </div>
+    <?php
+}
+
+function blog_editor(?array $p): void
+{
+    $isNew = $p === null;
+    $p = $p ?? ['status' => 'draft', 'category' => 'website-development'];
+    $action = admin_url('blog', $isNew ? [] : ['edit' => $p['id']]);
+    ?>
+    <p class="blog-back"><a href="<?= h(admin_url('blog')) ?>">← All posts</a></p>
+    <div class="card panel blog-form-panel">
+      <div class="panel-head"><h2><?= icon('blog', 'ic head-ic') ?> <?= $isNew ? 'New blog post' : 'Edit blog post' ?></h2></div>
+      <form method="post" action="<?= h($action) ?>" class="form blog-form" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
+        <input type="hidden" name="do" value="save-post">
+        <?php if (!$isNew): ?><input type="hidden" name="id" value="<?= h($p['id']) ?>"><?php endif; ?>
+
+        <label>Title <small>(the main heading of the article)</small><input name="title" required maxlength="160" value="<?= h($p['title'] ?? '') ?>"></label>
+        <div class="blog-2col">
+          <label>Topic<select name="category"><?php foreach (BLOG_CATEGORIES as $k => $l): ?><option value="<?= h($k) ?>"<?= ($p['category'] ?? '') === $k ? ' selected' : '' ?>><?= h($l) ?></option><?php endforeach; ?></select></label>
+          <label>Web address <small>(blank = made from the title)</small><input name="slug" maxlength="90" pattern="[a-z0-9-]*" placeholder="e.g. website-cost-in-india" value="<?= h($p['slug'] ?? '') ?>"></label>
+        </div>
+        <label>Short description <small>(shown on the blog cards and to Google, about 1–2 lines)</small><textarea name="excerpt" rows="3" maxlength="320"><?= h($p['excerpt'] ?? '') ?></textarea></label>
+
+        <div class="blog-image-field">
+          <?php if (!empty($p['image'])): ?><img src="<?= h(site_base() . '/' . $p['image']) ?>" alt=""><?php endif; ?>
+          <label>Featured image <small>(JPG, PNG or WebP, max 8 MB. Best: 1600 × 1000 px, a picture about this topic.<?= !empty($p['image']) ? ' Leave empty to keep the current one.' : '' ?>)</small><input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
+          <label>Image description <small>(for Google and screen readers)</small><input name="imageAlt" maxlength="160" value="<?= h($p['imageAlt'] ?? '') ?>"></label>
+        </div>
+
+        <label>Article <small>(the full text)</small><textarea name="body" rows="22" class="blog-body"><?= h($p['body'] ?? '') ?></textarea></label>
+        <details class="blog-help">
+          <summary><?= icon('info') ?> How to format the article</summary>
+          <ul>
+            <li>Empty line = new paragraph</li>
+            <li><code>## Heading</code> &nbsp; <code>### Smaller heading</code></li>
+            <li><code>- point</code> for a bullet list, <code>1. point</code> for a numbered list</li>
+            <li><code>**bold**</code> &nbsp; <code>*italic*</code> &nbsp; <code>&gt; quote</code></li>
+            <li><code>[link text](https://squaredcreation.com/seo-services)</code></li>
+          </ul>
+        </details>
+
+        <details class="blog-help"<?= ($p['seoTitle'] ?? '') !== '' || ($p['seoDescription'] ?? '') !== '' ? ' open' : '' ?>>
+          <summary><?= icon('search') ?> Google title & description (optional)</summary>
+          <label>Google title <small>(blank = the post title)</small><input name="seoTitle" maxlength="90" value="<?= h($p['seoTitle'] ?? '') ?>"></label>
+          <label>Google description <small>(blank = the short description)</small><textarea name="seoDescription" rows="2" maxlength="170"><?= h($p['seoDescription'] ?? '') ?></textarea></label>
+        </details>
+
+        <div class="blog-publish">
+          <label>Status<select name="status"><option value="draft"<?= ($p['status'] ?? '') !== 'published' ? ' selected' : '' ?>>Draft (not on the website)</option><option value="published"<?= ($p['status'] ?? '') === 'published' ? ' selected' : '' ?>>Published (live on the website)</option></select></label>
+          <label class="blog-check"><input type="checkbox" name="featured" value="1"<?= !empty($p['featured']) ? ' checked' : '' ?>> Featured post <small>(the big card at the top of the blog; otherwise the newest post)</small></label>
+          <label class="blog-check"><input type="checkbox" name="hidden" value="1"<?= !empty($p['hidden']) ? ' checked' : '' ?>> Hide from the website <small>(keeps it published but not shown)</small></label>
+        </div>
+
+        <div class="blog-buttons">
+          <button class="btn" type="submit"><?= icon('check') ?> Save post</button>
+          <?php if (!$isNew && blog_is_public($p)): ?><a class="btn ghost" href="<?= h(site_base() . '/blog/' . $p['slug']) ?>" target="_blank" rel="noopener"><?= icon('eye') ?> View on website</a><?php endif; ?>
+        </div>
+      </form>
+      <?php if (!$isNew): ?>
+      <form method="post" action="<?= h(admin_url('blog')) ?>" class="blog-delete" data-confirm="Delete “<?= h($p['title'] ?? '') ?>” for ever? This cannot be undone.">
+        <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>"><input type="hidden" name="do" value="delete-post"><input type="hidden" name="id" value="<?= h($p['id']) ?>">
+        <button class="link-btn" type="submit">Delete this post</button>
+      </form>
+      <?php endif; ?>
+    </div>
+    <?php
+}
+
+function page_subscribers(array $me): void
+{
+    require_once __DIR__ . '/../app/newsletter.php';
+    $rows = array_reverse(subscribers_all());
+    $labels = ['confirmed' => 'Confirmed', 'pending' => 'Waiting for confirmation', 'unsubscribed' => 'Unsubscribed'];
+    $count = static fn (string $st) => count(array_filter($rows, static fn ($r) => ($r['status'] ?? '') === $st));
+    ?>
+    <p class="blog-back"><a href="<?= h(admin_url('blog')) ?>">← Blog posts</a></p>
+    <div class="card panel">
+      <div class="panel-head">
+        <h2><?= icon('mail', 'ic head-ic') ?> Newsletter subscribers</h2>
+        <?php if ($rows): ?><a class="btn ghost sm" href="<?= h(admin_url('subscribers', ['export' => 'csv'])) ?>"><?= icon('arrow') ?> Download list (CSV)</a><?php endif; ?>
+      </div>
+      <p class="note"><?= icon('info') ?> <span>People who sign up on the blog get an email with a confirmation link. Only <b>Confirmed</b> addresses should receive newsletters. Every email must carry the person’s unsubscribe link (included in the CSV).</span></p>
+      <p class="blog-counts"><span class="blog-st on"><?= $count('confirmed') ?> confirmed</span> <span class="blog-st"><?= $count('pending') ?> waiting</span> <span class="blog-st"><?= $count('unsubscribed') ?> unsubscribed</span></p>
+      <?php if (!$rows): ?>
+        <p class="empty"><?= icon('info') ?> No subscribers yet. Sign-ups from the blog page will appear here.</p>
+      <?php else: ?>
+      <div class="table-wrap">
+        <table class="tbl svc-tbl">
+          <thead><tr><th>Email</th><th>Status</th><th>Signed up</th></tr></thead>
+          <tbody>
+          <?php foreach ($rows as $r): ?>
+            <tr><td><?= h($r['email'] ?? '') ?></td><td><span class="blog-st <?= ($r['status'] ?? '') === 'confirmed' ? 'on' : '' ?>"><?= h($labels[$r['status'] ?? ''] ?? '') ?></span></td><td class="dt"><?= h(when((string) ($r['created_at'] ?? ''))) ?></td></tr>
+          <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+      <?php endif; ?>
     </div>
     <?php
 }

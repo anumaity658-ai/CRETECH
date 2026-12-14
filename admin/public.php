@@ -3,6 +3,8 @@
  * Public endpoints used by the website (no login needed):
  *   GET  admin/public.php?action=data     -> site content as JSON
  *   POST admin/public.php?action=enquiry  -> contact form submission
+ *   POST admin/public.php?action=subscribe -> newsletter sign-up (sends a confirmation email)
+ *   GET  admin/public.php?action=confirm|unsubscribe&t=<token> -> links from that email
  */
 declare(strict_types=1);
 
@@ -79,6 +81,45 @@ if ($action === 'enquiry' && $method === 'POST') {
         $reply(false, (string) ($messages['error'] ?? 'Your message could not be sent.'), 500);
     }
     $reply(true, (string) ($messages['success'] ?? 'Thank you!'));
+}
+
+/* ---------- Newsletter (blog pages) ---------- */
+
+if ($action === 'subscribe' && $method === 'POST') {
+    require_once __DIR__ . '/../app/newsletter.php';
+    $email = strtolower(clean_text((string) ($_POST['email'] ?? ''), 150));
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        json_reply(['ok' => false, 'message' => 'Please enter a valid email address.'], 422);
+    }
+    // hidden field that people never fill (bots do): answer like a success so bots learn nothing
+    if (trim((string) ($_POST['sc_hp'] ?? '')) !== '') {
+        json_reply(['ok' => true, 'message' => 'Almost done! Please check your inbox and click the link to confirm your subscription.']);
+    }
+    $problem = form_token_problem((string) ($_POST['token'] ?? ''), 'newsletter', 0, 86400);
+    if ($problem === 'expired') {
+        json_reply(['ok' => false, 'message' => 'This page has been open for a long time. Please reload it and try again.'], 419);
+    }
+    if ($problem !== null) {
+        json_reply(['ok' => false, 'message' => 'Something went wrong. Please reload the page and try again.'], 400);
+    }
+    if (newsletter_rate_limited()) {
+        json_reply(['ok' => false, 'message' => 'Too many tries. Please wait a while and try again.'], 429);
+    }
+    try {
+        [$result, $message] = newsletter_subscribe($email);
+    } catch (Throwable $e) {
+        error_log('Newsletter save failed: ' . $e->getMessage());
+        [$result, $message] = ['error', 'Something went wrong on our side. Please try again later.'];
+    }
+    json_reply(['ok' => $result !== 'error', 'already' => $result === 'already', 'message' => $message], $result === 'error' ? 500 : 200);
+}
+
+if (($action === 'confirm' || $action === 'unsubscribe') && $method === 'GET') {
+    require_once __DIR__ . '/../app/newsletter.php';
+    $email = newsletter_set_status((string) ($_GET['t'] ?? ''), $action === 'confirm' ? 'confirmed' : 'unsubscribed');
+    $state = $email === null ? 'invalid' : ($action === 'confirm' ? 'confirmed' : 'unsubscribed');
+    header('Location: ' . url_to('blog') . '?newsletter=' . $state . '#newsletter', true, 303);
+    exit;
 }
 
 json_reply(['ok' => false, 'message' => 'Not found'], 404);
