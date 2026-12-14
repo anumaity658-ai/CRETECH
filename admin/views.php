@@ -597,8 +597,24 @@ function blog_editor(?array $p): void
             <li><code>- point</code> for a bullet list, <code>1. point</code> for a numbered list</li>
             <li><code>**bold**</code> &nbsp; <code>*italic*</code> &nbsp; <code>&gt; quote</code></li>
             <li><code>[link text](https://squaredcreation.com/seo-services)</code></li>
+            <li>Table: paste it from Word / Google Docs, or write <code>| Type | Cost |</code> one row per line (first row = headings)</li>
+            <li>Highlighted box: <code>!! Your important note</code></li>
+            <li>Picture inside the article: upload it below, then copy its line into the article where it should appear</li>
+            <li>Text before the first <code>##</code> heading shows as the <b>Introduction</b>. Every <code>##</code> / <code>###</code> heading appears in “In This Blog”.</li>
           </ul>
         </details>
+
+        <div class="blog-image-field">
+          <label>Pictures inside the article <small>(optional, several at once, JPG / PNG / WebP, max 8 MB each)</small><input type="file" name="media[]" accept="image/jpeg,image/png,image/webp" multiple></label>
+          <?php if (!empty($p['media'])): ?>
+          <p class="blog-media-note">Copy a line into the article (on its own line). Change the description and the caption in quotes.</p>
+          <ul class="blog-media">
+            <?php foreach ((array) $p['media'] as $m): ?>
+            <li><img src="<?= h(site_base() . '/' . $m) ?>" alt="" loading="lazy"><input readonly value="<?= h('![Picture description](' . $m . ' "Caption")') ?>"></li>
+            <?php endforeach; ?>
+          </ul>
+          <?php endif; ?>
+        </div>
 
         <details class="blog-help"<?= ($p['seoTitle'] ?? '') !== '' || ($p['seoDescription'] ?? '') !== '' ? ' open' : '' ?>>
           <summary><?= icon('search') ?> Google title & description (optional)</summary>

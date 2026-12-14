@@ -157,7 +157,7 @@ if ($post) {
             }
             if ($do === 'save-post') {
                 $in = $_POST;
-                unset($in['image']); // the image path only ever comes from a real upload
+                unset($in['image'], $in['media_add']); // image paths only ever come from a real upload
                 $note = '';
                 $file = $_FILES['image'] ?? null;
                 if ($file && ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
@@ -166,6 +166,21 @@ if ($post) {
                         $in['image'] = $up['path'];
                     } else {
                         $note = ' Note: ' . $up;
+                    }
+                }
+                // pictures for inside the article (several at once)
+                $many = $_FILES['media'] ?? null;
+                if ($many && is_array($many['name'] ?? null)) {
+                    foreach (array_keys($many['name']) as $k) {
+                        if (($many['error'][$k] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+                            continue;
+                        }
+                        $one = admin_save_upload(['name' => $many['name'][$k], 'type' => $many['type'][$k], 'tmp_name' => $many['tmp_name'][$k], 'error' => $many['error'][$k], 'size' => $many['size'][$k]]);
+                        if (is_array($one)) {
+                            $in['media_add'][] = $one['path'];
+                        } else {
+                            $note .= ' Note: ' . $one;
+                        }
                     }
                 }
                 [$saved, $error] = blog_save($in, $id !== '' ? $id : null);

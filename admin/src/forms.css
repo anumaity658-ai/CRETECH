@@ -153,3 +153,8 @@
 }
 .blog-form-panel { max-width: 900px; }
 .blog-tbl td:first-child, .blog-tbl th:first-child { padding-left: 12px; }
+.blog-media-note { margin: 0; font-size: 12.5px; color: var(--muted); }
+.blog-media { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.blog-media li { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; }
+.blog-media img { width: 64px; height: 42px; border-radius: 7px; object-fit: cover; }
+.blog-media input { height: 36px; font-size: 12.5px; font-family: ui-monospace, Consolas, monospace; }

@@ -48,8 +48,15 @@ window.SITE_CONFIG = {
     "emptyCategory": "No articles in this topic yet. Please check another topic.",
     "promo": { "title": "From Ideas to Digital", "script": "Impact.", "text": "Website, app, design, SEO and content solutions that create real business results.", "button": { "label": "Work With Us", "href": "contact-us" } },
     "newsletter": { "title": "Stay in the Loop", "text": "Get the latest insights on web, design, SEO and digital growth straight to your inbox.", "placeholder": "Enter your email address", "button": "Subscribe", "note": "No spam. Unsubscribe at any time." },
-    "relatedTitle": "You May Also Like",
-    "backLabel": "Back to Blog"
+    "article": {
+      "relatedTitle": "Related Articles",
+      "tocTitle": "In This Blog",
+      "cta": { "title": "Need help with any service?", "script": "Let’s talk.", "text": "Looking for the right technical or digital solution for your business? Let’s discuss your requirements.", "button": { "label": "Get a Free Consultation", "href": "contact-us" } },
+      "shareLabel": "Share This Blog:",
+      "prev": "Previous Blog",
+      "next": "Next Blog",
+      "othersTitle": "Other Blogs"
+    }
   },
 
   "footerLinks": {

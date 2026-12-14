@@ -220,29 +220,193 @@
       promo(t) + newsletter(t, pageData.newsletterToken) + "</div>";
   }
 
+  /* ---------- Article page (one template for every post) ---------- */
+
+  var SOCIAL = {
+    fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>',
+    home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2 2.6 11h2.7v9h5.1v-5.6h3.2V20h5.1v-9h2.7z"/></svg>',
+    down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
+  function articleTexts(t) {
+    var a = t.article || {};
+    return {
+      related: a.relatedTitle || "Related Articles",
+      toc: a.tocTitle || "In This Blog",
+      cta: a.cta || {},
+      share: a.shareLabel || "Share This Blog:",
+      prev: a.prev || "Previous Blog",
+      next: a.next || "Next Blog",
+      others: a.othersTitle || "Other Blogs"
+    };
+  }
+
   function post(data, pageData) {
     var t = texts(data), p = pageData.post;
     if (!p) return "";
+    var a = articleTexts(t), cta = a.cta;
+    var url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href.split("#")[0];
+    var enc = encodeURIComponent, title = p.title || "";
+
+    var hero = '<section class="bl-phero">' +
+      (p.image ? '<img class="bl-phero-img" src="' + esc(image(p.image, 1900)) + '" alt="' + esc(p.imageAlt || title) + '" fetchpriority="high" decoding="async">' : "") +
+      '<div class="bl-phero-in"><h1 class="bl-phero-title">' + esc(title) + "</h1>" +
+      (p.excerpt ? '<p class="bl-phero-text">' + esc(p.excerpt) + "</p>" : "") + "</div></section>";
+
+    var crumbs = '<nav class="bl-pcrumbs bl-wrap" aria-label="Breadcrumb"><ol>' +
+      '<li><a href="./">' + SOCIAL.home + "Home</a></li>" +
+      '<li><a href="blog">Blog</a></li>' +
+      '<li><span aria-current="page">' + esc(title) + "</span></li></ol></nav>";
+
     var related = (p.related || []).length
-      ? '<section class="bl-related">' + heading(t.relatedTitle || "You May Also Like") + '<div class="bl-grid">' + p.related.map(function (r) { return card(t, r); }).join("") + "</div></section>"
+      ? '<section class="bl-sbox bl-rel-box" aria-labelledby="bl-rel-h"><h2 class="bl-sbox-title" id="bl-rel-h">' + esc(a.related) + '</h2><ul class="bl-rel">' +
+        p.related.map(function (r) {
+          return '<li><a href="' + postHref(r) + '">' + picture(r, "bl-rel-img", "92px") +
+            '<span class="bl-rel-t">' + esc(r.title) + "</span>" + ICON.arrow.replace("<svg ", '<svg class="bl-go" ') + "</a></li>";
+        }).join("") + "</ul></section>"
       : "";
-    return '<div class="bl-page bl-article-page">' +
-      '<header class="bl-art-head"><div class="bl-art-head-in">' +
-      '<nav class="bl-crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><a href="blog">Blog</a>' +
-      (p.categoryLabel ? '<span aria-hidden="true">/</span><a href="blog?topic=' + encodeURIComponent(p.category) + '">' + esc(p.categoryLabel) + "</a>" : "") + "</nav>" +
-      badge(p) + '<h1 class="bl-art-title">' + esc(p.title) + "</h1>" +
-      (p.excerpt ? '<p class="bl-art-lead">' + esc(p.excerpt) + "</p>" : "") + "</div></header>" +
-      (p.image ? '<figure class="bl-art-figure">' + picture(p, "bl-art-img", "(max-width: 1100px) 100vw, 1040px", true) + "</figure>" : "") +
-      '<article class="bl-art-body">' + (p.html || "") + "</article>" +
-      '<div class="bl-art-foot"><a class="bl-back" href="blog">' + ICON.left + " " + esc(t.backLabel || "Back to Blog") + "</a></div>" +
-      '<div class="bl-wrap">' + related + "</div>" +
-      promo(t) + newsletter(t, pageData.newsletterToken) + "</div>";
+
+    var toc = (p.toc || []).length
+      ? '<nav class="bl-sbox bl-toc" aria-label="' + esc(a.toc) + '"><button class="bl-toc-head" type="button" aria-expanded="false"><span class="bl-sbox-title">' + esc(a.toc) + "</span>" + SOCIAL.down + "</button><ol>" +
+        p.toc.map(function (h) {
+          return '<li class="lv' + h.level + '"><a href="#' + esc(h.id) + '" data-toc="' + esc(h.id) + '">' + esc(h.text) + "</a></li>";
+        }).join("") + "</ol></nav>"
+      : "";
+
+    var box = '<section class="bl-cta" aria-labelledby="bl-cta-h"><h2 class="bl-cta-title" id="bl-cta-h">' + esc(cta.title || "Need help with any service?") +
+      ' <span class="bl-script">' + esc(cta.script || "Let’s talk.") + "</span></h2>" +
+      '<p class="bl-cta-text">' + esc(cta.text || "Looking for the right technical or digital solution for your business? Let’s discuss your requirements.") + "</p>" +
+      '<a class="bl-btn" href="' + link((cta.button || {}).href || "contact-us") + '">' + esc((cta.button || {}).label || "Get a Free Consultation") + " " + ICON.arrow + "</a></section>";
+
+    function pn(target, label, cls, before, after) {
+      return target
+        ? '<a class="bl-btn ' + cls + '" href="' + postHref(target) + '" title="' + esc(target.title) + '">' + before + esc(label) + after + "</a>"
+        : '<span class="bl-btn ' + cls + ' is-off" aria-disabled="true">' + before + esc(label) + after + "</span>";
+    }
+    var foot = '<div class="bl-pfoot">' +
+      '<div class="bl-share"><span class="bl-share-label">' + esc(a.share) + "</span>" +
+      '<a class="bl-sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=' + enc(url) + '" target="_blank" rel="noopener" aria-label="Share on Facebook">' + SOCIAL.fb + "</a>" +
+      '<a class="bl-sh-x" href="https://twitter.com/intent/tweet?url=' + enc(url) + "&text=" + enc(title) + '" target="_blank" rel="noopener" aria-label="Share on X">' + SOCIAL.x + "</a>" +
+      '<a class="bl-sh-wa" href="https://wa.me/?text=' + enc(title + " " + url) + '" target="_blank" rel="noopener" aria-label="Share on WhatsApp">' + SOCIAL.wa + "</a>" +
+      '<button class="bl-sh-ig" type="button" data-share-ig aria-label="Share on Instagram">' + SOCIAL.ig + "</button>" +
+      '<p class="bl-share-msg" role="status"></p></div>' +
+      (p.prev || p.next ? '<div class="bl-pn">' + pn(p.prev, a.prev, "bl-btn-line", ICON.left + " ", "") + pn(p.next, a.next, "", "", " " + ICON.arrow) + "</div>" : "") + "</div>";
+
+    var others = (p.others || []).length
+      ? '<section class="bl-others" aria-labelledby="bl-oth-h"><div class="bl-wrap">' + heading(a.others).replace("<h2", '<h2 id="bl-oth-h"') +
+        '<div class="bl-car"><button class="bl-car-btn prev" type="button" aria-label="Previous blogs" disabled>' + ICON.left + "</button>" +
+        '<div class="bl-car-track">' + p.others.map(function (o) {
+          return '<a class="bl-ocard" href="' + postHref(o) + '">' + picture(o, "bl-ocard-img", "(max-width: 600px) 78vw, (max-width: 900px) 45vw, 300px") +
+            '<span class="bl-ocard-t">' + esc(o.title) + "</span></a>";
+        }).join("") + "</div>" +
+        '<button class="bl-car-btn next" type="button" aria-label="More blogs">' + ICON.right + "</button></div></div></section>"
+      : "";
+
+    return '<div class="bl-page bl-article-page">' + hero + crumbs +
+      '<div class="bl-wrap bl-playout"><article class="bl-art-body">' + (p.html || "") + "</article>" +
+      '<aside class="bl-side">' + related + toc + box + "</aside></div>" +
+      '<div class="bl-wrap">' + foot + "</div>" + others + "</div>";
+  }
+
+  // behaviour of the article page: "In This Blog", sticky sidebar, share, carousel
+  function initArticle() {
+    var page = document.querySelector(".bl-article-page");
+    if (!page) return;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // In This Blog: smooth jump, folding on phones, the current section highlighted
+    var toc = page.querySelector(".bl-toc");
+    if (toc) {
+      var head = toc.querySelector(".bl-toc-head");
+      head.addEventListener("click", function () {
+        if (getComputedStyle(head).cursor !== "pointer") return; // only folds on phones / tablets
+        var open = toc.classList.toggle("open");
+        head.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      var links = [].slice.call(toc.querySelectorAll("[data-toc]"));
+      var targets = links.map(function (l) { return document.getElementById(l.getAttribute("data-toc")); });
+      links.forEach(function (l, i) {
+        l.addEventListener("click", function (e) {
+          var el = targets[i];
+          if (!el) return;
+          e.preventDefault();
+          el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+          if (history.replaceState) history.replaceState(history.state, "", "#" + el.id);
+        });
+      });
+      var ticking = false;
+      function mark() {
+        ticking = false;
+        var on = -1;
+        targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top < 140) on = i; });
+        links.forEach(function (l, i) { l.classList.toggle("on", i === on); });
+      }
+      window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
+      mark();
+    }
+
+    // sidebar stays in view while reading, but only when all of it fits on the screen
+    var side = page.querySelector(".bl-side");
+    // (taller than the screen: it scrolls with the page until its end is in view, then stays)
+    function sticky() {
+      if (!side) return;
+      side.classList.remove("is-sticky");
+      side.style.top = "";
+      var art = page.querySelector(".bl-art-body");
+      if (innerWidth <= 900 || !art || art.offsetHeight <= side.offsetHeight) return;
+      side.classList.add("is-sticky");
+      if (side.offsetHeight + 44 > innerHeight) side.style.top = (innerHeight - side.offsetHeight - 22) + "px";
+    }
+    sticky();
+    window.addEventListener("resize", sticky);
+    window.addEventListener("load", sticky);
+
+    // Instagram has no web share link: use the phone's share sheet, or copy the link
+    var ig = page.querySelector("[data-share-ig]"), msg = page.querySelector(".bl-share-msg");
+    if (ig) ig.addEventListener("click", function () {
+      var url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href.split("#")[0];
+      var title = (page.querySelector(".bl-phero-title") || {}).textContent || document.title;
+      function say(t) { msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { msg.textContent = ""; }, 6000); }
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { say("Link copied. Paste it in your Instagram story, bio or message."); }, function () { say(url); });
+      } else {
+        say(url);
+      }
+    });
+
+    // Other Blogs: arrows move one card set, swipe / drag works natively
+    var car = page.querySelector(".bl-car");
+    if (car) {
+      var track = car.querySelector(".bl-car-track"), prev = car.querySelector(".prev"), next = car.querySelector(".next");
+      function state() {
+        var max = track.scrollWidth - track.clientWidth - 2;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max;
+      }
+      function move(dir) {
+        var card = track.querySelector(".bl-ocard");
+        var step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+        var per = Math.max(1, Math.floor((track.clientWidth + 4) / step));
+        track.scrollBy({ left: dir * step * per, behavior: reduce ? "auto" : "smooth" });
+      }
+      prev.addEventListener("click", function () { move(-1); });
+      next.addEventListener("click", function () { move(1); });
+      track.addEventListener("scroll", function () { requestAnimationFrame(state); }, { passive: true });
+      window.addEventListener("resize", state);
+      state();
+    }
   }
 
   /* ---------- Public: behaviour ---------- */
 
   function init(data, pageData) {
     var t = texts(data);
+    initArticle();
     var box = document.querySelector("[data-bl-list]");
 
     // topic filter and page numbers: change the list in place, keep the address shareable
