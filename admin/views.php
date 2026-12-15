@@ -584,7 +584,7 @@ function blog_editor(?array $p): void
 
         <div class="blog-image-field">
           <?php if (!empty($p['image'])): ?><img src="<?= h(site_base() . '/' . $p['image']) ?>" alt=""><?php endif; ?>
-          <label>Featured image <small>(JPG, PNG or WebP, max 8 MB. Best: 1600 × 1000 px, a picture about this topic.<?= !empty($p['image']) ? ' Leave empty to keep the current one.' : '' ?>)</small><input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
+          <label>Banner image <small>(one picture for laptop and phone: <b>3072 × 864 px</b>, JPG, max 8 MB. Keep the left part plain with no text, the title sits there; put the main things on the right.<?= !empty($p['image']) ? ' Leave empty to keep the current one.' : '' ?>)</small><input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
           <label>Image description <small>(for Google and screen readers)</small><input name="imageAlt" maxlength="160" value="<?= h($p['imageAlt'] ?? '') ?>"></label>
         </div>
 
