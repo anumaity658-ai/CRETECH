@@ -46,10 +46,6 @@
   content: ""; position: absolute; z-index: -1; inset: var(--hh) 0 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(253, 244, 235, .92) 0%, rgba(253, 244, 235, .74) 30%, rgba(253, 244, 235, 0) 56%);
 }
-.bl-hero::after { /* soft orange wave at the bottom edge */
-  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: -1px; height: 46px; pointer-events: none;
-  background: radial-gradient(120% 100% at 0% 100%, rgba(255, 138, 61, .32), rgba(255, 138, 61, 0) 60%), linear-gradient(180deg, rgba(255, 250, 246, 0), var(--cream));
-}
 .bl-hero-in { width: min(1240px, 87%); margin: 0 auto; }
 .bl-eyebrow { display: flex; align-items: center; gap: 12px; font: 700 15px/1 Manrope, sans-serif; color: var(--ink); }
 .bl-eyebrow::before { content: ""; width: 34px; height: 3px; border-radius: 3px; background: var(--o); }
@@ -230,10 +226,6 @@
 .bl-phero::before {
   content: ""; position: absolute; z-index: -1; inset: var(--hh) 0 0; pointer-events: none;
   background: linear-gradient(90deg, #fdf4eb 0%, #fdf4eb 34%, rgba(253, 244, 235, .82) 44%, rgba(253, 244, 235, .3) 54%, rgba(253, 244, 235, 0) 64%);
-}
-.bl-phero::after {
-  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: -1px; height: 40px; pointer-events: none;
-  background: radial-gradient(120% 100% at 0% 100%, rgba(255, 138, 61, .3), rgba(255, 138, 61, 0) 60%), linear-gradient(180deg, rgba(255, 250, 246, 0), var(--cream));
 }
 .bl-phero-in { width: min(1240px, 87%); margin: 0 auto; padding: clamp(28px, 3vw, 44px) 0 clamp(34px, 3.4vw, 52px); }
 .bl-phero-title { max-width: min(12.4em, 42vw); font: 800 clamp(30px, 3vw, 50px)/1.14 Manrope, sans-serif; letter-spacing: -.02em; color: var(--ink); }
@@ -451,7 +443,6 @@
   .bl-phero { display: block; min-height: 0; background: linear-gradient(180deg, var(--cream3), var(--cream)); }
   .bl-phero-img { position: static; display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; background: var(--ivory); }
   .bl-phero::before { display: none; }
-  .bl-phero::after { height: 24px; }
   .bl-phero-in { padding: 24px 0 18px; }
   .bl-phero-title, .bl-phero-text { max-width: none; }
   .bl-playout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
