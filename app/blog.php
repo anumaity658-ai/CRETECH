@@ -72,6 +72,8 @@ function blog_card(array $post): array
         'image' => (string) ($post['image'] ?? ''),
         'imageAlt' => (string) (($post['imageAlt'] ?? '') ?: ($post['title'] ?? '')),
         'featured' => !empty($post['featured']),
+        // the banner picture already has the title written on it (default for old posts)
+        'imageText' => !array_key_exists('imageText', $post) || !empty($post['imageText']),
     ];
 }
 
@@ -361,6 +363,7 @@ function blog_save(array $in, ?string $id): array
             'excerpt' => clean_text((string) ($in['excerpt'] ?? ''), 320),
             'body' => clean_text((string) ($in['body'] ?? ''), 60000, true),
             'imageAlt' => clean_text((string) ($in['imageAlt'] ?? ''), 160),
+            'imageText' => !empty($in['imageText']),
             'seoTitle' => clean_text((string) ($in['seoTitle'] ?? ''), 90),
             'seoDescription' => clean_text((string) ($in['seoDescription'] ?? ''), 170),
             'status' => $status,

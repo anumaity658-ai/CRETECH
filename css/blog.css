@@ -92,7 +92,7 @@
   background: var(--ivory); box-shadow: 0 22px 48px rgba(168, 103, 79, .18); border: 1px solid var(--line);
 }
 .bl-feat-media { position: absolute; inset: 0; z-index: -2; }
-.bl-feat-img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+.bl-feat-img { width: 100%; height: 100%; object-fit: cover; object-position: right center; transition: transform .7s ease; }
 .bl-feat:hover .bl-feat-img { transform: scale(1.04); }
 .bl-feat::before { /* warm shade behind the text so it stays readable on any uploaded picture */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -112,7 +112,7 @@
 }
 .bl-recent-item:hover { transform: translateY(-2px); border-color: var(--glow); box-shadow: 0 12px 26px rgba(168, 103, 79, .14); }
 .bl-recent-thumb { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--ivory); display: block; }
-.bl-recent-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bl-recent-img { width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block; }
 .bl-recent-txt { display: grid; gap: 8px; justify-items: start; min-width: 0; }
 .bl-recent-title { font: 700 15.5px/1.35 Manrope, sans-serif; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
@@ -126,7 +126,7 @@
 }
 .bl-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(168, 103, 79, .17); }
 .bl-card-media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ivory); }
-.bl-card-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.bl-card-img { width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block; transition: transform .6s ease; }
 .bl-card:hover .bl-card-img { transform: scale(1.05); }
 .bl-card-body { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; flex: 1; padding: 18px 20px 20px; }
 .bl-card-body .bl-badge { margin-top: -34px; box-shadow: 0 6px 14px rgba(42, 23, 18, .12); }
@@ -217,19 +217,20 @@
 
 /* ---------- Article page (one template for every post) ---------- */
 /* hero: the post's own banner image, title + short description on the left */
+/* same as the service banners: picture 3072 x 864 (32:9) shown whole and clear, no fade over it;
+   the left part of the picture stays plain so the title can sit on it */
 .bl-phero {
   position: relative; isolation: isolate; display: flex; align-items: center;
-  padding-top: var(--hh); min-height: calc(var(--hh) + clamp(270px, 23vw, 360px));
+  padding-top: var(--hh); height: calc(var(--hh) + 100vw * 9 / 32);
   background: var(--cream3); overflow: hidden;
 }
-.bl-phero-img { position: absolute; z-index: -2; top: var(--hh); left: 0; width: 100%; height: calc(100% - var(--hh)); object-fit: cover; object-position: 78% 50%; }
-.bl-phero::before {
-  content: ""; position: absolute; z-index: -1; inset: var(--hh) 0 0; pointer-events: none;
-  background: linear-gradient(90deg, #fdf4eb 0%, #fdf4eb 34%, rgba(253, 244, 235, .82) 44%, rgba(253, 244, 235, .3) 54%, rgba(253, 244, 235, 0) 64%);
-}
+.bl-phero-img { position: absolute; z-index: -2; top: var(--hh); left: 0; width: 100%; height: calc(100% - var(--hh)); object-fit: cover; object-position: right center; }
 .bl-phero-in { width: min(1240px, 87%); margin: 0 auto; padding: clamp(28px, 3vw, 44px) 0 clamp(34px, 3.4vw, 52px); }
 .bl-phero-title { max-width: min(12.4em, 42vw); font: 800 clamp(30px, 3vw, 50px)/1.14 Manrope, sans-serif; letter-spacing: -.02em; color: var(--ink); }
 .bl-phero-text { max-width: min(30em, 40vw); margin-top: 16px; font-size: clamp(15.5px, 1.2vw, 18.5px); line-height: 1.6; color: var(--txt); }
+
+/* the picture already has the title on it: show the picture alone, the title stays for Google and screen readers */
+.bl-phero.has-text .bl-phero-in { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* breadcrumb */
 .bl-pcrumbs { padding: 18px 0 0; }
@@ -278,7 +279,7 @@
 .bl-rel { margin: 12px 0 0; padding: 0; list-style: none; }
 .bl-rel li + li { border-top: 1px solid var(--line); }
 .bl-rel a { display: grid; grid-template-columns: 92px minmax(0, 1fr) 18px; align-items: center; gap: 14px; padding: 12px 0; }
-.bl-rel-img { width: 92px; aspect-ratio: 16 / 11; border-radius: 10px; object-fit: cover; background: var(--ivory); }
+.bl-rel-img { width: 92px; aspect-ratio: 16 / 11; border-radius: 10px; object-fit: cover; object-position: right center; background: var(--ivory); }
 .bl-rel-img.bl-noimg { display: grid; place-items: center; color: var(--o); }
 .bl-rel-img.bl-noimg svg { width: 26px; height: 26px; }
 .bl-rel-t { font: 700 14.5px/1.35 Manrope, sans-serif; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -329,7 +330,7 @@
 .bl-car-track::-webkit-scrollbar { display: none; }
 .bl-ocard { scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: #fff; box-shadow: 0 12px 28px rgba(196, 110, 50, .09); transition: transform .25s ease, box-shadow .25s ease; }
 .bl-ocard:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(196, 110, 50, .15); }
-.bl-ocard-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--ivory); }
+.bl-ocard-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: right center; background: var(--ivory); }
 .bl-ocard-img.bl-noimg { display: grid; place-items: center; color: var(--o); }
 .bl-ocard-img.bl-noimg svg { width: 40px; height: 40px; }
 .bl-ocard-t { padding: 16px 18px 20px; font: 800 16px/1.35 Manrope, sans-serif; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -440,11 +441,15 @@
 /* article page: one column below 900px; "In This Blog" first (folded), then the article, related posts and the CTA */
 @media (max-width: 900px) {
   /* the whole banner picture (never cut), the title below it */
-  .bl-phero { display: block; min-height: 0; background: linear-gradient(180deg, var(--cream3), var(--cream)); }
-  .bl-phero-img { position: static; display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; background: var(--ivory); }
-  .bl-phero::before { display: none; }
-  .bl-phero-in { padding: 24px 0 18px; }
+  /* like the service banners on phones: text on top, the clear picture part under it */
+  .bl-phero { flex-direction: column; align-items: stretch; height: auto; background: linear-gradient(160deg, var(--cream3), var(--cream2)); }
+  .bl-phero-in { order: 1; }
+  .bl-phero-img { order: 2; position: static; display: block; width: 100%; height: auto; aspect-ratio: 2.05; object-fit: cover; object-position: right center; }
+  .bl-phero-in { padding: 24px 0 22px; }
   .bl-phero-title, .bl-phero-text { max-width: none; }
+  /* picture with its own title: the whole picture, never cut */
+  .bl-phero.has-text { background: var(--cream3); }
+  .bl-phero.has-text .bl-phero-img { aspect-ratio: auto; object-fit: fill; }
   .bl-playout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .bl-side { display: contents; }
   .bl-toc { order: 1; }
@@ -474,3 +479,7 @@
 
 /* when there are no other posts yet, keep space above the footer */
 .bl-article-page > .bl-wrap:last-child { padding-bottom: clamp(48px, 5vw, 80px); }
+/* phones: the title on the picture gets small, so the title is written above the whole picture too (like the hero videos) */
+@media (max-width: 600px) {
+  .bl-phero.has-text .bl-phero-in { position: static; width: calc(100% - 36px); height: auto; margin: 0 auto; padding: 22px 0 18px; overflow: visible; clip: auto; white-space: normal; }
+}

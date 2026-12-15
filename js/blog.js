@@ -251,7 +251,7 @@
     var url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href.split("#")[0];
     var enc = encodeURIComponent, title = p.title || "";
 
-    var hero = '<section class="bl-phero">' +
+    var hero = '<section class="bl-phero' + (p.image && p.imageText ? ' has-text' : '') + '">' +
       (p.image ? '<img class="bl-phero-img" src="' + esc(image(p.image, 1900)) + '" alt="' + esc(p.imageAlt || title) + '" fetchpriority="high" decoding="async">' : "") +
       '<div class="bl-phero-in"><h1 class="bl-phero-title">' + esc(title) + "</h1>" +
       (p.excerpt ? '<p class="bl-phero-text">' + esc(p.excerpt) + "</p>" : "") + "</div></section>";
