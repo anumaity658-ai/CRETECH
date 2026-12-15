@@ -584,8 +584,7 @@ function blog_editor(?array $p): void
 
         <div class="blog-image-field">
           <?php if (!empty($p['image'])): ?><img src="<?= h(site_base() . '/' . $p['image']) ?>" alt=""><?php endif; ?>
-          <label>Banner image <small>(one picture for laptop and phone: <b>3072 × 864 px</b>, JPG, max 8 MB. Put the main things on the right half, phones show that part.<?= !empty($p['image']) ? ' Leave empty to keep the current one.' : '' ?>)</small><input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
-          <label class="blog-check"><input type="checkbox" name="imageText" value="1"<?= (!array_key_exists('imageText', $p) || !empty($p['imageText'])) ? ' checked' : '' ?>> The title is already written on the image <small>(untick if the image is plain, then the website writes the title over it)</small></label>
+          <label>Banner image <small>(one picture for laptop and phone: <b>3072 × 864 px</b>, JPG, max 8 MB. The blog title is written at the bottom of the picture, so keep the bottom area simple.<?= !empty($p['image']) ? ' Leave empty to keep the current one.' : '' ?>)</small><input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
           <label>Image description <small>(for Google and screen readers)</small><input name="imageAlt" maxlength="160" value="<?= h($p['imageAlt'] ?? '') ?>"></label>
         </div>
 

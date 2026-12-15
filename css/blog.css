@@ -216,21 +216,22 @@
 .bl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- Article page (one template for every post) ---------- */
-/* hero: the post's own banner image, title + short description on the left */
-/* same as the service banners: picture 3072 x 864 (32:9) shown whole and clear, no fade over it;
-   the left part of the picture stays plain so the title can sit on it */
+/* hero: the post's own banner picture 3072 x 864 (32:9) shown whole, the blog title in white
+   at the bottom of the picture on a dark shade */
 .bl-phero {
-  position: relative; isolation: isolate; display: flex; align-items: center;
+  position: relative; isolation: isolate; display: flex; align-items: flex-end;
   padding-top: var(--hh); height: calc(var(--hh) + 100vw * 9 / 32);
   background: var(--cream3); overflow: hidden;
 }
 .bl-phero-img { position: absolute; z-index: -2; top: var(--hh); left: 0; width: 100%; height: calc(100% - var(--hh)); object-fit: cover; object-position: right center; }
-.bl-phero-in { width: min(1240px, 87%); margin: 0 auto; padding: clamp(28px, 3vw, 44px) 0 clamp(34px, 3.4vw, 52px); }
-.bl-phero-title { max-width: min(12.4em, 42vw); font: 800 clamp(30px, 3vw, 50px)/1.14 Manrope, sans-serif; letter-spacing: -.02em; color: var(--ink); }
-.bl-phero-text { max-width: min(30em, 40vw); margin-top: 16px; font-size: clamp(15.5px, 1.2vw, 18.5px); line-height: 1.6; color: var(--txt); }
-
-/* the picture already has the title on it: show the picture alone, the title stays for Google and screen readers */
-.bl-phero.has-text .bl-phero-in { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bl-phero::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(to top, rgba(22,15,10,.85), rgba(22,15,10,0)); pointer-events: none; }
+.bl-phero-in { width: min(1240px, 87%); margin: 0 auto; padding: 0 0 clamp(20px, 2.4vw, 40px); }
+.bl-phero-title { max-width: min(24em, 78vw); font: 800 clamp(24px, 2.5vw, 42px)/1.14 Manrope, sans-serif; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+.bl-phero-text { display: none; }
+/* a post without a picture: dark title on cream */
+.bl-phero.no-img { height: auto; min-height: calc(var(--hh) + 180px); }
+.bl-phero.no-img::after { content: none; }
+.bl-phero.no-img .bl-phero-title { color: var(--ink); text-shadow: none; }
 
 /* breadcrumb */
 .bl-pcrumbs { padding: 18px 0 0; }
@@ -414,10 +415,6 @@
   .bl-news-row .bl-btn { width: 100%; }
   .bl-news-msg { text-align: center; padding-left: 0; }
 
-  .bl-phero-in { width: calc(100% - 36px); }
-  .bl-phero-title { max-width: none; font-size: clamp(26px, 7.4vw, 32px); }
-  .bl-phero-text { max-width: none; }
-  .bl-phero-text { margin-top: 10px; font-size: 15px; }
   .bl-pcrumbs { padding-top: 14px; }
   .bl-pcrumbs ol { font-size: 13px; }
   .bl-pcrumbs [aria-current] { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -440,16 +437,13 @@
 }
 /* article page: one column below 900px; "In This Blog" first (folded), then the article, related posts and the CTA */
 @media (max-width: 900px) {
-  /* the whole banner picture (never cut), the title below it */
-  /* like the service banners on phones: text on top, the clear picture part under it */
-  .bl-phero { flex-direction: column; align-items: stretch; height: auto; background: linear-gradient(160deg, var(--cream3), var(--cream2)); }
-  .bl-phero-in { order: 1; }
-  .bl-phero-img { order: 2; position: static; display: block; width: 100%; height: auto; aspect-ratio: 2.05; object-fit: cover; object-position: right center; }
-  .bl-phero-in { padding: 24px 0 22px; }
-  .bl-phero-title, .bl-phero-text { max-width: none; }
-  /* picture with its own title: the whole picture, never cut */
-  .bl-phero.has-text { background: var(--cream3); }
-  .bl-phero.has-text .bl-phero-img { aspect-ratio: auto; object-fit: fill; }
+  /* phones / tablets: the whole picture (never cut), the title right under it on a dark strip, part of the banner */
+  .bl-phero { flex-direction: column; align-items: stretch; height: auto; }
+  .bl-phero::after { content: none; }
+  .bl-phero-img { position: static; display: block; width: 100%; height: auto; }
+  .bl-phero-in { width: 100%; margin: 0; padding: 18px max(18px, 6.5%) 20px; background: #191C1D; }
+  .bl-phero-title { max-width: none; font-size: clamp(22px, 5.6vw, 30px); }
+  .bl-phero.no-img .bl-phero-in { background: none; }
   .bl-playout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .bl-side { display: contents; }
   .bl-toc { order: 1; }
@@ -479,7 +473,3 @@
 
 /* when there are no other posts yet, keep space above the footer */
 .bl-article-page > .bl-wrap:last-child { padding-bottom: clamp(48px, 5vw, 80px); }
-/* phones: the title on the picture gets small, so the title is written above the whole picture too (like the hero videos) */
-@media (max-width: 600px) {
-  .bl-phero.has-text .bl-phero-in { position: static; width: calc(100% - 36px); height: auto; margin: 0 auto; padding: 22px 0 18px; overflow: visible; clip: auto; white-space: normal; }
-}
