@@ -13,6 +13,7 @@ require_once __DIR__ . '/app/security.php';
 require_once __DIR__ . '/app/urls.php';
 require_once __DIR__ . '/app/seo.php';
 require_once __DIR__ . '/app/tracking.php';
+require_once __DIR__ . '/app/ssr.php';
 
 send_security_headers();
 
@@ -66,7 +67,7 @@ $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JS
 $dataScript = '<script>window.SITE_DATA=' . json_encode($data, $jsonFlags)
     . ';window.PAGE_DATA=' . json_encode($pageData, $jsonFlags) . ';</script>';
 
-$head = '<base href="' . h(url_base()) . '">' . "\n" . seo_head($route, $data);
+$head = '<base href="' . h(url_base()) . '">' . "\n" . ssr_head() . "\n" . seo_head($route, $data);
 
 // Start downloading the first hero photo straight away (it is the largest thing on the homepage).
 $firstSlide = $data['home']['heroSlides'][0] ?? null;
@@ -120,6 +121,8 @@ foreach (['css/cms.css', 'css/style.css', 'js/site-components.js', 'js/script.js
     // ?v= changes whenever the source changes, so browsers never mix an old cached file with new content.
     $html = str_replace('"' . $asset . '"', '"' . $use . '?v=' . substr($md5, 0, 8) . '"', $html);
 }
+// the page's words as plain HTML for search engines that do not run JavaScript (app/ssr.php)
+$html = str_replace('data-slot="page">', 'data-slot="page">' . "\n" . ssr_main($route, $data, $pageData), $html);
 $html = str_replace(
     ['<!--HEAD-->', '<!--BODY-START-->', '<!--DATA-->', '<script src="content/site-config.js"></script>'],
     [$head, tracking_body(), $dataScript, ''],

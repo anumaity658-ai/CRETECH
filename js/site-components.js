@@ -95,7 +95,7 @@
   function heroSlide(slide, index, total, sharedStats) {
     var first = index === 0;
     var heading = first ? "h1" : "h2"; // one h1 per page
-    var lines = (slide.titleLines || []).map(function (l) { return '<span class="hero-line">' + esc(l) + "</span>"; }).join("");
+    var lines = (slide.titleLines || []).map(function (l) { return '<span class="hero-line">' + esc(l) + "</span>"; }).join(" ");
     // The script word is the highlighted part of the heading (accent colour + gold sweep).
     var script = slide.script ? '<span class="hero-script">' + SCRIPT_SPARK + "<span>" + esc(slide.script) + "</span>" + SCRIPT_SWASH + "</span>" : "";
     var stats = (slide.stats || sharedStats || []).map(function (s) {
@@ -121,7 +121,7 @@
       ' aria-hidden="' + (first ? "false" : "true") + '">' + img +
       '<div class="hero-content">' +
       (slide.label ? '<p class="hero-label">' + esc(slide.label) + "</p>" : "") +
-      "<" + heading + ' class="hero-title">' + lines + script + "</" + heading + ">" +
+      "<" + heading + ' class="hero-title">' + lines + (script ? " " : "") + script + "</" + heading + ">" +
       (slide.intro ? '<p class="hero-intro">' + esc(slide.intro) + "</p>" : "") +
       (buttons ? '<div class="hero-buttons">' + buttons + "</div>" : "") +
       (stats ? '<ul class="hero-stats">' + stats + "</ul>" : "") +
